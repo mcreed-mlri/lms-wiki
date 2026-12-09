@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#1E3A5F">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10151C">
-  <meta name="description" content="Shared operating reference: legal sign-offs, Brightspace setup, course content model, naming, versioning, learner notices, decisions, glossary, and admin quick tasks.">
+  <meta name="description" content="Team reference: legal sign-offs, Brightspace setup, naming, versioning, learner notices, decisions, glossary and admin tasks.">
   <link rel="canonical" href="https://mcreed-mlri.github.io/lms-wiki/team-wiki.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LACE Platform Wiki">
@@ -79,13 +79,13 @@
 <main id="main">
 
   <h1>Training Unit: LMS Platform</h1>
-  <p class="page-subtitle">Home base for the LACE Team Wiki and related platform reference pages.</p>
+  <p class="page-subtitle">The team's shared rules and reference for the LACE platform.</p>
 
   <section class="guide-section app-home" id="home">
     <h2>Operating reference</h2>
-    <p>Use this page for the shared operating reference. Legal sign-offs, Brightspace setup rules, course content model, naming, versioning, learner notices, decisions, glossary, and admin quick tasks all live here. For the cross-page map and current status, see the <a href="index.html">platform home page</a>.</p>
+    <p>For current status and the map of all pages, see the <a href="index.html">platform home page</a>.</p>
     <div class="note">
-      <p><strong>Which source wins:</strong> for anything about the Training Hub, the <code>lms-discovery</code> repo and its <a href="https://lms-discovery.vercel.app/wiki/">Hub Design Overview</a> supersede this wiki. If they conflict, follow the Hub and update this page.</p>
+      <p><strong>Which source wins:</strong> for the Training Hub, the <code>lms-discovery</code> repo and its <a href="https://lms-discovery.vercel.app/wiki/">Hub Design Overview</a> win over this page. Full rule on the <a href="index.html">home page</a>.</p>
     </div>
 
     <div class="home-quick-ref">
@@ -108,19 +108,15 @@
     <h2>Project North Star</h2>
 
     <div class="tip">
-      <strong>Purpose:</strong> LACE strengthens legal aid by strengthening learning. The project should expand access to high-quality, practical, evidence-informed training for advocates across Massachusetts.
+      <strong>Purpose:</strong> LACE strengthens legal aid by strengthening learning. The full mission is on the <a href="index.html#home">home page</a>.
     </div>
-
-    <p>MLRI is building a shared learning infrastructure for the legal aid community. Brightspace provides the LMS foundation; the LACE frontend and course model should make training easier to discover, navigate, revisit, and use in real practice.</p>
 
     <h3>Learning Model</h3>
     <ul>
       <li>Practical, skills-based legal training.</li>
-      <li>Short multimedia learning experiences.</li>
-      <li>Self-paced and asynchronous participation.</li>
-      <li>Evidence-informed adult learning approaches.</li>
-      <li>Shared resources that attorneys and advocates can use in practice.</li>
-      <li>Long-term, readily available access to legal knowledge and practice tools.</li>
+      <li>Short, self-paced multimedia lessons.</li>
+      <li>Evidence-informed adult learning.</li>
+      <li>Resources advocates can keep using in practice.</li>
     </ul>
 
     <h3>Initial Pilot Topics</h3>
@@ -130,7 +126,7 @@
       <li>Trial Skills.</li>
     </ul>
 
-    <p><strong>Design implication:</strong> the platform should feel accessible, practice-centered, trustworthy, and built for legal aid work, not like a generic corporate LMS.</p>
+    <p><strong>Design implication:</strong> the platform should feel built for legal aid practice, not like a generic corporate LMS.</p>
   </section>
 
   <section class="guide-section" id="legal-signoffs">
@@ -140,7 +136,7 @@
       <strong>Core risk:</strong> non-lawyers must not receive access or completion language that suggests authority to practice law.
     </div>
 
-    <p><strong>Routing input:</strong> audience rules should account for LegalServer fields where available, especially Zip Code and Legal Problem Code from the Coordinated Intake Handbook.</p>
+    <p><strong>Routing input:</strong> audience rules should use LegalServer fields where available, especially Zip Code and Legal Problem Code (from the Coordinated Intake Handbook).</p>
 
     <h3>User Types &amp; Access Matrix <span class="status proposed">Needs sign-off</span></h3>
     <div class="table-wrap" id="user-types-matrix">
@@ -201,7 +197,7 @@
             <td><strong>D2L wrap-up</strong></td>
             <td>August 2026</td>
             <td>D2L implementation</td>
-            <td>Trainings and closure call done; MLRI moved to Standard Support. Vanity URL and custom email templates wait on the center name.</td>
+            <td>Trainings and closure call done; MLRI is on Standard Support. Vanity URL and custom email templates wait on the center name.</td>
             <td><span class="status done">Done</span></td>
           </tr>
           <tr>
@@ -243,7 +239,7 @@
       </table>
     </div>
 
-    <p><strong>Current status:</strong> see <a href="november-2026-status.html">November 2026 Status</a>. <strong>Technical build:</strong> see <a href="marlana.html#current-phase">Current Phase</a>, <a href="marlana.html#lace-hub-dashboard">LACE Learning Hub dashboard plan</a>, <a href="marlana.html#brightspace-manager">Brightspace Manager</a>, and <a href="mlri-architecture.html">LACE Architecture</a>.</p>
+    <p><strong>Current status:</strong> <a href="november-2026-status.html">November 2026 Status</a>. <strong>Technical build:</strong> <a href="marlana.html#current-phase">Current Phase</a> and <a href="mlri-architecture.html">LACE Architecture</a>.</p>
   </section>
 
   <section class="guide-section" id="course-content-model">
@@ -261,7 +257,7 @@
         <tbody>
           <tr>
             <td><strong>Custom HTML course files</strong></td>
-            <td>Primary learner experience: pages, activities, navigation, visuals, and interaction patterns.</td>
+            <td>What learners see: pages, activities, navigation and visuals.</td>
             <td>LACE build</td>
           </tr>
           <tr>
@@ -271,12 +267,12 @@
           </tr>
           <tr>
             <td><strong>Brightspace</strong></td>
-            <td>LMS infrastructure: hosting, enrollment, access, completion, notices, and records.</td>
+            <td>Hosting, enrollment, access, completion, notices and records.</td>
             <td>Brightspace admins</td>
           </tr>
           <tr>
             <td><strong>Native Brightspace tools</strong></td>
-            <td>Optional support tools, used only when they are simpler than custom HTML.</td>
+            <td>Optional. Use only when simpler than custom HTML.</td>
             <td>Case-by-case</td>
           </tr>
         </tbody>
@@ -286,105 +282,89 @@
     <h3>Content Rule</h3>
     <ul>
       <li><strong>Default:</strong> build course content as custom HTML files.</li>
-      <li><strong>Use Brightspace-native tools only when they solve a specific need:</strong> quizzes, assignments, discussions, surveys, email automation, or LMS-tracked activities.</li>
-      <li><strong>Do not treat Creator+ / H5P as the course authoring model.</strong> Those features are optional references, not the foundation.</li>
-      <li><strong>Avoid sub-modules.</strong> Use document templates, accordions, and tabs instead; top-level modules should match the course schedule.</li>
+      <li><strong>Use Brightspace-native tools only for a specific need:</strong> quizzes, assignments, discussions, surveys, email automation or LMS-tracked activities.</li>
+      <li><strong>Creator+ / H5P are not the authoring model.</strong> They are optional.</li>
+      <li><strong>Avoid sub-modules.</strong> Use document templates, accordions and tabs instead. Top-level modules match the course schedule.</li>
     </ul>
 
-    <p><strong>Completion rule:</strong> a video visit is insufficient for completion. Use at least one verification action such as a check-in, quiz, reflection, or manual mark-complete.</p>
+    <p><strong>Completion rule:</strong> watching a video is not enough for completion. Add at least one check: a check-in, quiz, reflection or manual mark-complete.</p>
 
-    <p>Technical implementation details live in <a href="marlana.html#marlie-phase-0">Phase 0: In-Course HTML Wrappers</a>. Optional Brightspace-native feature notes remain in <a href="brightspace-interactive-guide.html">Brightspace Native Tools Reference</a>.</p>
+    <p>Technical details: <a href="marlana.html#marlie-phase-0">Phase 0: In-Course HTML Wrappers</a>. Native tool notes: <a href="brightspace-interactive-guide.html">Brightspace Native Tools Reference</a>.</p>
   </section>
 
   <section class="guide-section" id="solo-course-workflow">
     <h2>Solo Course Workflow</h2>
 
     <div class="tip">
-      <strong>Operating model:</strong> one central course owner builds, uploads, and maintains a curated evergreen catalog. Brightspace is the deployment, access, tracking, and records layer; local Git is the source of truth.
+      <strong>Operating model:</strong> one central course owner builds, uploads and maintains an evergreen catalog. Local Git is the source of truth. Brightspace handles delivery, access, tracking and records.
     </div>
 
     <div class="solo-flow" aria-label="Solo Brightspace course workflow">
       <div class="flow-step">
         <span class="flow-num">1</span>
         <h3>Build Locally</h3>
-        <p>Write course HTML, scripts, styles, and assets in the local repo. Test the course before anything touches Brightspace.</p>
+        <p>Write and test course HTML, scripts, styles and assets in the local repo before anything goes to Brightspace.</p>
         <strong>Storage: Local IDE / Git</strong>
       </div>
       <div class="flow-step">
         <span class="flow-num">2</span>
         <h3>Version Shared Wrapper</h3>
-        <p>Keep LACE navigation, shared CSS, config loaders, logos, and brand assets in versioned shared folders.</p>
+        <p>Keep shared LACE navigation, CSS, config loaders and brand assets in versioned shared folders.</p>
         <strong>Storage: Organization / Public Files</strong>
       </div>
       <div class="flow-step">
         <span class="flow-num">3</span>
         <h3>Upload Course Content</h3>
-        <p>Upload course-specific pages, images, downloads, and media into the Course Offering's Manage Files area.</p>
+        <p>Upload the course's pages, images, downloads and media to the Course Offering's Manage Files.</p>
         <strong>Storage: Course Manage Files</strong>
       </div>
       <div class="flow-step">
         <span class="flow-num">4</span>
         <h3>Create Trackable Topics</h3>
-        <p>Create Content or Course Builder nodes that point to each learner-trackable HTML file.</p>
+        <p>Create a Content or Course Builder topic for each HTML file you want tracked.</p>
         <strong>Storage: Brightspace Content</strong>
       </div>
       <div class="flow-step">
         <span class="flow-num">5</span>
         <h3>Sync Metadata</h3>
-        <p>Use the Brightspace API to cache course title, description, Org Unit ID, status, audience, and launch URLs.</p>
+        <p>Use the Brightspace API to cache title, description, Org Unit ID, status, audience and launch URLs.</p>
         <strong>Storage: Supabase learning_items</strong>
       </div>
       <div class="flow-step optional">
         <span class="flow-num">6</span>
         <h3>Reuse Later</h3>
-        <p>Use the LOR only after repeated legal chunks become painful to maintain manually.</p>
+        <p>Use the LOR only once repeated legal content gets painful to maintain by hand.</p>
         <strong>Storage: LOR, Phase 2+</strong>
       </div>
     </div>
 
     <h3>Working Procedure</h3>
     <ol class="steps">
-      <li><strong>Draft the course locally.</strong> Create one folder per course, keep each legal micro-module as a discrete HTML file, and use the Brightspace/LACE content style rule of Lato at 19px.</li>
-      <li><strong>Commit before upload.</strong> Treat Git as the personal history and rollback point. Brightspace should receive finished files, not become the editing workspace.</li>
-      <li><strong>Keep shared infrastructure versioned.</strong> Use shared wrapper paths such as <code>lace-wrapper/v1/course-nav.js</code> and <code>lace-wrapper/v1/course-style.css</code>. Do not casually overwrite one global file that every live course depends on.</li>
-      <li><strong>Upload course-specific content to Manage Files.</strong> Keep predictable folders such as <code>pages</code>, <code>images</code>, <code>downloads</code>, and <code>media</code> inside the Course Offering.</li>
-      <li><strong>Create official Brightspace topics.</strong> Every page that should count for progress, completion, reporting, or resume links should exist as a real Content topic.</li>
-      <li><strong>Clean up both layers when removing content.</strong> If a file is deleted from Manage Files, remove or replace the matching Content/Course Builder topic too.</li>
-      <li><strong>Sync only approved metadata to Supabase.</strong> Store the Course Offering Org Unit ID, course title, description, status, category, audience, and Brightspace launch/resume URL in <code>learning_items</code>.</li>
-      <li><strong>Use clean-view launch links.</strong> Append <code>d2l_body_type=3</code> to Brightspace topic links so LACE navigation can own the learner viewport while Brightspace still records activity.</li>
+      <li><strong>Draft the course locally.</strong> One folder per course, one HTML file per micro-module. Content style: Lato at 19px.</li>
+      <li><strong>Commit before upload.</strong> Git is the history and rollback point. Upload finished files; don't edit in Brightspace.</li>
+      <li><strong>Version shared files.</strong> Use paths such as <code>lace-wrapper/v1/course-nav.js</code> and <code>lace-wrapper/v1/course-style.css</code>. Don't overwrite a global file every live course depends on.</li>
+      <li><strong>Upload course content to Manage Files.</strong> Use the folders <code>pages</code>, <code>images</code>, <code>downloads</code> and <code>media</code> inside the Course Offering.</li>
+      <li><strong>Create Brightspace topics.</strong> Any page that counts for progress, completion, reporting or resume links needs a real Content topic.</li>
+      <li><strong>Clean up both layers when removing content.</strong> If you delete a file from Manage Files, remove or replace its Content/Course Builder topic too.</li>
+      <li><strong>Sync only approved metadata to Supabase.</strong> In <code>learning_items</code>, store the Course Offering Org Unit ID, title, description, status, category, audience and Brightspace launch/resume URL.</li>
+      <li><strong>Use clean-view launch links.</strong> Add <code>d2l_body_type=3</code> to Brightspace topic links. LACE navigation then fills the screen while Brightspace still records activity.</li>
     </ol>
 
     <div class="note">
       <strong>Implementation ask for D2L:</strong> "Please show the minimum repeatable workflow for one central admin creating evergreen self-paced legal trainings using custom HTML. I do not need a university-scale instructor workflow. I need source-controlled local HTML, shared wrapper assets, course-level files, Content topics for tracking, and API-readable metadata."
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Stage</th><th>Action</th><th>Storage Location</th><th>Rule</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Build</strong></td><td>Write and test HTML, JS, CSS, images, and downloads.</td><td>Local IDE / Git</td><td>Source of truth.</td></tr>
-          <tr><td><strong>System</strong></td><td>Host versioned LACE wrapper logic and brand assets.</td><td>Organization / Public Files</td><td>Version before changing live courses.</td></tr>
-          <tr><td><strong>Content</strong></td><td>Host course-specific module files.</td><td>Manage Files, Course Offering level</td><td>One offering owns its content files.</td></tr>
-          <tr><td><strong>Tracking</strong></td><td>Create learner-visible nodes for pages and activities.</td><td>Content / Course Builder</td><td>Trackable pages need official topics.</td></tr>
-          <tr><td><strong>Sync</strong></td><td>Cache metadata and launch URLs.</td><td>Supabase <code>learning_items</code></td><td>Fast Learning Hub discovery; Brightspace remains record source.</td></tr>
-          <tr><td><strong>Reusable</strong></td><td>Store repeated legal chunks.</td><td>LOR, optional Phase 2</td><td>Use only when reuse creates real savings.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
     <h3>Growth Rule: One Course Family, Many Jurisdiction Offerings</h3>
 
     <div class="warning">
-      <strong>Do not build one giant all-state course.</strong> As LACE expands, each state should have its own published Course Offering when law, procedure, forms, deadlines, or referral resources differ. Reuse shared source files where appropriate, but keep learner-facing legal guidance jurisdiction-specific.
+      <strong>Do not build one giant all-state course.</strong> Give each state its own Course Offering when law, procedure, forms, deadlines or referral resources differ. Shared source files are fine, but legal guidance learners see must be state-specific.
     </div>
 
-    <p>Think of each course as three layers:</p>
+    <p>Each course has three layers:</p>
     <ul>
-      <li><strong>Core concept layer:</strong> reusable learning that applies across states, such as client interviewing, issue spotting, trauma-informed practice, litigation skills, legal aid values, and general workflow concepts.</li>
-      <li><strong>State-specific law and procedure layer:</strong> statutes, court rules, deadlines, agency procedures, forms, local practice norms, referral resources, and certificate/CLE language.</li>
-      <li><strong>Local implementation layer:</strong> partner access rules, local contacts, office workflows, manager/reporting needs, and required completion rules.</li>
+      <li><strong>Core concept layer:</strong> applies in any state, such as client interviewing, issue spotting, trauma-informed practice and litigation skills.</li>
+      <li><strong>State-specific law and procedure layer:</strong> statutes, court rules, deadlines, agency procedures, forms, local practice, referral resources and certificate/CLE language.</li>
+      <li><strong>Local implementation layer:</strong> partner access rules, local contacts, office workflows, reporting needs and completion rules.</li>
     </ul>
 
     <pre>courses/
@@ -405,16 +385,16 @@
           <tr><th>Concept</th><th>Use It For</th><th>Example</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Course Family</strong></td><td>The broad training topic shared across jurisdictions.</td><td><code>eviction-defense</code></td></tr>
-          <tr><td><strong>Jurisdiction</strong></td><td>The state or legal system whose law/procedure controls the learner guidance.</td><td><code>MA</code>, <code>CT</code>, <code>RI</code></td></tr>
-          <tr><td><strong>Course Offering</strong></td><td>The learner-facing Brightspace course for one jurisdiction and version.</td><td><code>Eviction Defense Fundamentals - MA</code></td></tr>
-          <tr><td><strong>Shared Source</strong></td><td>Reusable explanations, skills pages, graphics, checklists, or activities that are not state-specific.</td><td><code>courses/eviction-defense/_shared/</code></td></tr>
-          <tr><td><strong>State Variant</strong></td><td>The state-specific source files, config, forms, deadlines, and local resources.</td><td><code>courses/eviction-defense/ma/</code></td></tr>
+          <tr><td><strong>Course Family</strong></td><td>Broad topic shared across states.</td><td><code>eviction-defense</code></td></tr>
+          <tr><td><strong>Jurisdiction</strong></td><td>The state whose law and procedure apply.</td><td><code>MA</code>, <code>CT</code>, <code>RI</code></td></tr>
+          <tr><td><strong>Course Offering</strong></td><td>The Brightspace course learners take, for one state and version.</td><td><code>Eviction Defense Fundamentals - MA</code></td></tr>
+          <tr><td><strong>Shared Source</strong></td><td>Reusable material that is not state-specific.</td><td><code>courses/eviction-defense/_shared/</code></td></tr>
+          <tr><td><strong>State Variant</strong></td><td>State-specific files, config, forms, deadlines and local resources.</td><td><code>courses/eviction-defense/ma/</code></td></tr>
         </tbody>
       </table>
     </div>
 
-    <p><strong>Supabase metadata rule:</strong> include fields such as <code>course_family</code>, <code>jurisdiction</code>, <code>law_variant</code>, <code>audience</code>, and <code>brightspace_org_unit_id</code> in the catalog sync model so LACE can show the right course to the right learner as the platform expands.</p>
+    <p><strong>Supabase metadata rule:</strong> the catalog sync includes <code>course_family</code>, <code>jurisdiction</code>, <code>law_variant</code>, <code>audience</code> and <code>brightspace_org_unit_id</code>, so LACE can show each learner the right course.</p>
   </section>
 
   <section class="guide-section" id="org-hierarchy">
@@ -443,10 +423,10 @@
         </thead>
         <tbody>
           <tr><td><strong>MLRI</strong></td><td>Top Brightspace site.</td></tr>
-          <tr><td><strong>Massachusetts</strong></td><td>Current jurisdiction layer; leaves room for future expansion.</td></tr>
+          <tr><td><strong>Massachusetts</strong></td><td>Current state layer; leaves room to expand.</td></tr>
           <tr><td><strong>Training Area</strong></td><td>Broad catalog category: Legal Skills or Substantive Law.</td></tr>
           <tr><td><strong>Program</strong></td><td>Topic cluster, such as Housing Law or Intro to Legal Skills.</td></tr>
-          <tr><td><strong>Course Template</strong></td><td>Administrative container for all versions of a course.</td></tr>
+          <tr><td><strong>Course Template</strong></td><td>Admin container for all versions of a course.</td></tr>
           <tr><td><strong>Course Offering</strong></td><td>Learner-facing course. Enroll learners here.</td></tr>
           <tr><td><strong>Section</strong></td><td>Optional subdivision for cohorts or scheduled runs.</td></tr>
         </tbody>
@@ -456,7 +436,7 @@
     <section class="subsection" id="brightspace-map">
       <h3>Brightspace Platform Map</h3>
 
-      <p>The five branches below are a click-to-explore version of the Brightspace structure. Open a branch for a quick look, or use the full interactive map for the complete view with plain-language notes on every item.</p>
+      <p>Open a branch for a quick look, or use the full interactive map for notes on every item.</p>
 
       <div class="bs-tree bs-compact" id="bs-mini-tree">
         <details class="bs-branch bs-c1">
@@ -467,7 +447,7 @@
           </summary>
           <div class="bs-body">
             <ul class="bs-leaves">
-              <li><strong>Org &rsaquo; Training Area &rsaquo; Program &rsaquo; Course Template &rsaquo; Course Offering &rsaquo; Section</strong> &mdash; where courses sit in the site tree.</li>
+              <li><strong>Org &rsaquo; Training Area &rsaquo; Program &rsaquo; Course Template &rsaquo; Course Offering &rsaquo; Section</strong>: where courses sit in the site tree.</li>
             </ul>
           </div>
         </details>
@@ -479,8 +459,8 @@
           </summary>
           <div class="bs-body">
             <ul class="bs-leaves">
-              <li><strong>Storage Layer</strong> &mdash; Manage Files holds the files.</li>
-              <li><strong>Structure Layer</strong> &mdash; Course Builder, Modules, Topics, and HTML Templates form the outline that points at them.</li>
+              <li><strong>Storage Layer</strong>: Manage Files holds the files.</li>
+              <li><strong>Structure Layer</strong>: Course Builder, Modules, Topics and HTML Templates form the outline that points to them.</li>
             </ul>
           </div>
         </details>
@@ -492,8 +472,8 @@
           </summary>
           <div class="bs-body">
             <ul class="bs-leaves">
-              <li><strong>Identity Management</strong> &mdash; User Attributes, Learning Groups, Classlist.</li>
-              <li><strong>Role Types</strong> &mdash; Learner, Instructor, Manager, Administrator.</li>
+              <li><strong>Identity Management</strong>: User Attributes, Learning Groups, Classlist.</li>
+              <li><strong>Role Types</strong>: Learner, Instructor, Manager, Administrator.</li>
             </ul>
           </div>
         </details>
@@ -505,8 +485,8 @@
           </summary>
           <div class="bs-body">
             <ul class="bs-leaves">
-              <li><strong>Extensibility</strong> &mdash; Manage Extensibility, OAuth 2.0, Authorization Scopes.</li>
-              <li><strong>Integration Tools</strong> &mdash; LTI Advantage, Integration Hub, Valence SDKs.</li>
+              <li><strong>Extensibility</strong>: Manage Extensibility, OAuth 2.0, Authorization Scopes.</li>
+              <li><strong>Integration Tools</strong>: LTI Advantage, Integration Hub, Valence SDKs.</li>
             </ul>
           </div>
         </details>
@@ -518,7 +498,7 @@
           </summary>
           <div class="bs-body">
             <ul class="bs-leaves">
-              <li><strong>Visual TOC, Creator+, Intelligent Agents, Release Conditions</strong> &mdash; optional tools; custom HTML stays the default.</li>
+              <li><strong>Visual TOC, Creator+, Intelligent Agents, Release Conditions</strong>: optional; custom HTML stays the default.</li>
             </ul>
           </div>
         </details>
@@ -527,7 +507,7 @@
       <p><a class="bs-cta" href="brightspace-map.html">Open the full interactive Brightspace map</a></p>
 
       <div class="note">
-        <strong>Sanity check:</strong> the map is directionally correct and useful for team orientation. The main adjustment is vocabulary: Brightspace's official default org unit types are Organization, Department, Semester, Course Template, Course Offering, Group, and Section. LACE labels such as Training Area and Program are planning/catalog labels that may be implemented as Departments, custom org unit types, or Learning Hub-side categories.
+        <strong>Vocabulary note:</strong> Brightspace's default org unit types are Organization, Department, Semester, Course Template, Course Offering, Group and Section. Training Area and Program are LACE planning labels. They may be built as Departments, custom org unit types or Hub-side categories.
       </div>
 
       <div class="table-wrap">
@@ -539,37 +519,27 @@
             <tr>
               <td><strong>Organizational Hierarchy</strong></td>
               <td>Where Brightspace places courses in the site tree.</td>
-              <td>Use this for setup, reporting, and enrollment boundaries; do not confuse it with MLRI's staff org chart.</td>
-            </tr>
-            <tr>
-              <td><strong>Course Template</strong></td>
-              <td>Reusable parent/library for related Course Offerings.</td>
-              <td>Keep shared setup or copied components here; learners should normally be enrolled in Course Offerings, not Templates.</td>
-            </tr>
-            <tr>
-              <td><strong>Course Offering</strong></td>
-              <td>The active learner environment.</td>
-              <td>This is the real course run: enrollments, content visits, completions, grades, and learner progress live here.</td>
+              <td>Sets setup, reporting and enrollment boundaries. Not MLRI's staff org chart.</td>
             </tr>
             <tr>
               <td><strong>Content &amp; File Management</strong></td>
               <td>Manage Files stores files; Content/Course Builder stores the outline nodes that point to them.</td>
-              <td>When retiring a page, clean up both the stored file and the Content/Course Builder topic that references it.</td>
+              <td>When retiring a page, remove both the file and its topic.</td>
             </tr>
             <tr>
               <td><strong>Users &amp; Permissions</strong></td>
               <td>Roles control what a person can do; enrollments and classlists connect people to Course Offerings.</td>
-              <td>User Attributes and Learning Groups are useful for routing, automation, and reporting but need a controlled naming plan.</td>
+              <td>User Attributes and Learning Groups help with routing, automation and reporting, but need a naming plan.</td>
             </tr>
             <tr>
               <td><strong>Developer &amp; Integration Layer</strong></td>
-              <td>Manage Extensibility, OAuth 2.0, scopes, LTI, and Valence/API tools are integration plumbing.</td>
-              <td>Use this layer for LACE Learning Hub sync, external tools, service-user access, and approved API reads.</td>
+              <td>Manage Extensibility, OAuth 2.0, scopes, LTI and Valence/API: the integration plumbing.</td>
+              <td>Used for Hub sync, external tools, service-user access and approved API reads.</td>
             </tr>
             <tr>
               <td><strong>Course Design &amp; Navigation</strong></td>
-              <td>Tools that shape the learner path and automate activity-based nudges.</td>
-              <td>For LACE, custom HTML remains the default; use Visual TOC, Creator+, Intelligent Agents, and Release Conditions only when they solve a specific need.</td>
+              <td>Tools that shape the learner path and send activity-based nudges.</td>
+              <td>Custom HTML is the default. Use Visual TOC, Creator+, Intelligent Agents and Release Conditions only for a specific need.</td>
             </tr>
           </tbody>
         </table>
@@ -595,7 +565,7 @@
       </table>
     </div>
 
-    <p><strong>Version numbers track major revisions only.</strong> Typos, links, formatting, and wording fixes do not create a new version.</p>
+    <p><strong>Version numbers track major revisions only.</strong> Fixing typos, links, formatting or wording is not a new version.</p>
   </section>
 
   <section class="guide-section" id="training-areas">
@@ -609,13 +579,13 @@
         <tbody>
           <tr>
             <td><strong>Legal Skills</strong></td>
-            <td>Writing, research, client communication, advocacy, ethics, case workflows.</td>
+            <td>Writing, research, client communication, advocacy, ethics, case workflow.</td>
             <td>Area-specific law.</td>
           </tr>
           <tr>
             <td><strong>Substantive Law</strong></td>
             <td>Housing, benefits, immigration, family law, consumer law, other practice areas.</td>
-            <td>General skills that apply across practice areas.</td>
+            <td>Skills that apply across practice areas.</td>
           </tr>
         </tbody>
       </table>
@@ -625,7 +595,7 @@
       <strong>When in doubt:</strong> if it helps any attorney, use Legal Skills. If it depends on a specific practice area, use Substantive Law.
     </div>
 
-    <p>Adding a new Training Area changes catalog navigation. Record that decision in the <a href="#decision-log">Decision Log</a>.</p>
+    <p>A new Training Area changes catalog navigation, so record it in the <a href="#decision-log">Decision Log</a>.</p>
   </section>
 
   <section class="guide-section" id="versioning">
@@ -687,7 +657,7 @@
       <li><strong>Required retake:</strong> learner must complete the new version by a stated date.</li>
     </ul>
 
-    <p><strong>For now:</strong> Brightspace email is the available channel. Critical updates may also need direct team outreach. Future dashboard banners are tracked in <a href="marlana.html#lace-hub-dashboard">LACE Learning Hub</a>.</p>
+    <p><strong>For now:</strong> use Brightspace email. Critical updates may also need direct outreach. Future dashboard banners: <a href="marlana.html#lace-hub-dashboard">LACE Learning Hub</a>.</p>
   </section>
 
   <section class="guide-section" id="user-management">
@@ -701,7 +671,7 @@
         <tbody>
           <tr><td><strong>Learner</strong></td><td>Takes courses. No admin access.</td></tr>
           <tr><td><strong>Instructor / Course Author</strong></td><td>Creates or edits course content.</td></tr>
-          <tr><td><strong>Manager</strong></td><td>Optional reporting role for people who need to monitor assigned learner progress.</td></tr>
+          <tr><td><strong>Manager</strong></td><td>Optional. Monitors assigned learners' progress.</td></tr>
           <tr><td><strong>Course Administrator</strong></td><td>Manages enrollments, sections, and course settings.</td></tr>
           <tr><td><strong>Org Administrator</strong></td><td>Full Brightspace access. Use sparingly.</td></tr>
         </tbody>
@@ -710,14 +680,14 @@
 
     <h3>Rules</h3>
     <ul>
-      <li><strong>Assign least privilege.</strong> Give the role needed for the job.</li>
+      <li><strong>Least privilege.</strong> Give only the role the job needs.</li>
       <li><strong>Plan attributes before automation.</strong> User Attributes can drive Learning Groups, enrollments, due dates, and reporting.</li>
-      <li><strong>Confirm automation source.</strong> Decide which User Attributes come from SIS/LegalServer and which stay manual before freezing Learning Groups.</li>
-      <li><strong>Use Learning Groups deliberately.</strong> Decide which groups are automatic and which require manual control.</li>
-      <li><strong>Separate auth patterns.</strong> Use logged-in OAuth for user-context work; use a Service User/headless OAuth path for administrative sync and data harvesting.</li>
-      <li><strong>Use Manager access only where reporting is needed.</strong> A learner cannot have two direct managers, though higher-level manager relationships are possible.</li>
-      <li><strong>Enroll learners in Course Offerings.</strong> Do not enroll them in templates.</li>
-      <li><strong>Archive, do not delete.</strong> Deleting can remove completion history or break reporting assumptions.</li>
+      <li><strong>Confirm automation source.</strong> Before freezing Learning Groups, decide which User Attributes come from SIS/LegalServer and which stay manual.</li>
+      <li><strong>Learning Groups:</strong> decide which are automatic and which are manual.</li>
+      <li><strong>Separate auth patterns.</strong> Logged-in OAuth for work as a user; Service User/headless OAuth for admin sync and data harvesting.</li>
+      <li><strong>Use Manager access only where reporting is needed.</strong> A learner can't have two direct managers, but higher-level managers are possible.</li>
+      <li><strong>Enroll learners in Course Offerings,</strong> not templates.</li>
+      <li><strong>Archive, do not delete.</strong> Deleting can remove completion history or break reporting.</li>
       <li><strong>Document offboarding.</strong> Record date and reason.</li>
     </ul>
 
@@ -742,7 +712,7 @@
   <section class="guide-section" id="decision-log">
     <h2>Decision Log</h2>
 
-    <p><strong>Open decisions</strong> live in <a href="marlana.html#open-decisions">Marlie's Workspace</a>. Resolved decisions live here.</p>
+    <p>Resolved decisions. <strong>Open decisions</strong> are in <a href="marlana.html#open-decisions">Marlie's Workspace</a>.</p>
 
     <div class="table-wrap">
       <table>
@@ -753,7 +723,7 @@
           <tr id="decision-training-area-layer">
             <td>Add Training Area between Massachusetts and Program.</td>
             <td>2026-05-13</td>
-            <td>Gives learners and admins a clean catalog grouping.</td>
+            <td>Clean catalog grouping for learners and admins.</td>
           </tr>
           <tr id="decision-program-template-offering">
             <td>Use Program &rarr; Course Template &rarr; Course Offering.</td>
@@ -768,12 +738,12 @@
           <tr id="decision-pilot-spring-2027">
             <td>Move the pilot to spring 2027. Run expert interviews and surveys (CTA) first and build content from them.</td>
             <td>2026-10</td>
-            <td>Content should come from expert research before learners see it. Replaces the September/October 2026 pilots.</td>
+            <td>Build content from expert research before learners see it. Replaces the September/October 2026 pilots.</td>
           </tr>
           <tr id="decision-program-term">
             <td>Use "Program" as the umbrella term (Program 1: Pretrial and Trial Skills).</td>
             <td>2026-10-22</td>
-            <td>Matches the term used in the 4C/ID mapping memo (pretrial-trial-skills DEC-001).</td>
+            <td>Matches the 4C/ID mapping memo (pretrial-trial-skills DEC-001).</td>
           </tr>
           <tr id="decision-no-state-names">
             <td>Public materials name no state except inside MLRI's name, and do not mention expansion plans.</td>
@@ -815,51 +785,51 @@
         </thead>
         <tbody>
           <tr id="glossary-offering"><td><strong>Course Offering</strong></td><td>Learner-facing course. Enroll learners here.</td></tr>
-          <tr id="glossary-template"><td><strong>Course Template</strong></td><td>Reusable parent/library for related Course Offerings. It can hold shared setup or copied components, but settings do not automatically inherit into every Offering.</td></tr>
+          <tr id="glossary-template"><td><strong>Course Template</strong></td><td>Parent for related Course Offerings. Can hold shared setup, but settings do not automatically pass down to Offerings.</td></tr>
           <tr id="glossary-section"><td><strong>Section</strong></td><td>Optional cohort or scheduled-run subdivision inside an Offering.</td></tr>
-          <tr id="glossary-program"><td><strong>Program</strong></td><td>LACE planning label for a group of related Course Templates; implementation may be a Department/custom org unit or a Training Hub catalog category. Also the agreed curriculum umbrella term (Oct 2026), e.g. Program 1: Pretrial and Trial Skills.</td></tr>
-          <tr id="glossary-training-area"><td><strong>Training Area</strong></td><td>LACE planning label for broad catalog categories such as Legal Skills or Substantive Law.</td></tr>
-          <tr id="glossary-org"><td><strong>Org</strong></td><td>D2L term for the top Brightspace site/container, not MLRI's staff org chart.</td></tr>
+          <tr id="glossary-program"><td><strong>Program</strong></td><td>LACE planning label for a group of related Course Templates (may be built as a Department, custom org unit or Hub catalog category). Also the agreed curriculum umbrella term (Oct 2026), e.g. Program 1: Pretrial and Trial Skills.</td></tr>
+          <tr id="glossary-training-area"><td><strong>Training Area</strong></td><td>LACE planning label for broad categories: Legal Skills or Substantive Law.</td></tr>
+          <tr id="glossary-org"><td><strong>Org</strong></td><td>D2L term for the top Brightspace site, not MLRI's staff org chart.</td></tr>
           <tr id="glossary-org-unit"><td><strong>Org Unit</strong></td><td>Brightspace structure object such as Organization, Department, Semester, Course Template, Course Offering, Group, or Section.</td></tr>
-          <tr id="glossary-department"><td><strong>Department</strong></td><td>Default Brightspace org unit type that can sit above Course Templates; may be the closest official match for some LACE Training Area or Program labels.</td></tr>
-          <tr id="glossary-semester"><td><strong>Semester</strong></td><td>Default Brightspace org unit type often used to group time-based Course Offerings; LACE may not need a visible semester layer for evergreen courses.</td></tr>
-          <tr id="glossary-group"><td><strong>Group</strong></td><td>Brightspace subdivision used for learner grouping; Sections are a special course-related grouping concept.</td></tr>
+          <tr id="glossary-department"><td><strong>Department</strong></td><td>Default org unit type that can sit above Course Templates. Possibly the closest match for Training Area or Program.</td></tr>
+          <tr id="glossary-semester"><td><strong>Semester</strong></td><td>Default org unit type for time-based Offerings. LACE may not need it for evergreen courses.</td></tr>
+          <tr id="glossary-group"><td><strong>Group</strong></td><td>Brightspace learner grouping. Sections are a course-specific kind of grouping.</td></tr>
           <tr id="glossary-discover"><td><strong>Discover</strong></td><td>Brightspace's built-in catalog/self-enrollment page.</td></tr>
-          <tr id="glossary-manage-files"><td><strong>Manage Files</strong></td><td>Brightspace storage area for course files such as HTML, CSS, images, and documents.</td></tr>
-          <tr id="glossary-course-builder"><td><strong>Course Builder / Content</strong></td><td>Brightspace course outline layer made of modules and topics. Topics can point to files stored in Manage Files.</td></tr>
-          <tr id="glossary-brightspace-manager"><td><strong>Brightspace Manager</strong></td><td>LACE-built admin command center and course builder. It centralizes sync health, course drafts, file checks, integrity review, and publishing workflows so the Training Hub can stay focused on learner, supervisor, and program views. It is the only tool that writes to Brightspace or to Supabase catalog data.</td></tr>
-          <tr id="glossary-training-hub"><td><strong>Legal Aid Training Hub</strong></td><td>The learner-facing platform ("Training Hub" when short), named November 17, 2026. Formerly the LACE Learning Hub. Handles discovery, browsing and search, and hands learners off to courses in Brightspace.</td></tr>
-          <tr id="glossary-team-demo-site"><td><strong>Team site / Demo site</strong></td><td>The two Training Hub deployments. The team site requires staff login on every page. The demo site never asks for login and offers new learner, returning learner and supervisor views for stakeholders.</td></tr>
-          <tr id="glossary-cta"><td><strong>CTA (Cognitive Task Analysis)</strong></td><td>Research method for capturing how experts actually do a task, through surveys, interviews, flowcharts and validation. Used to build the Pretrial and Trial Skills program.</td></tr>
+          <tr id="glossary-manage-files"><td><strong>Manage Files</strong></td><td>Brightspace storage for course files (HTML, CSS, images, documents).</td></tr>
+          <tr id="glossary-course-builder"><td><strong>Course Builder / Content</strong></td><td>Course outline of modules and topics. Topics can point to files in Manage Files.</td></tr>
+          <tr id="glossary-brightspace-manager"><td><strong>Brightspace Manager</strong></td><td>LACE-built admin tool and course builder: sync health, drafts, file checks, integrity review and publishing. Keeps admin work out of the Training Hub. It is the only tool that writes to Brightspace or to Supabase catalog data.</td></tr>
+          <tr id="glossary-training-hub"><td><strong>Legal Aid Training Hub</strong></td><td>The learner platform ("Training Hub" for short), named November 17, 2026. Formerly the LACE Learning Hub. Learners find courses here and are handed off to Brightspace to take them.</td></tr>
+          <tr id="glossary-team-demo-site"><td><strong>Team site / Demo site</strong></td><td>The two Training Hub deployments. The team site requires staff login on every page. The demo site never asks for login and shows stakeholders new learner, returning learner and supervisor views.</td></tr>
+          <tr id="glossary-cta"><td><strong>CTA (Cognitive Task Analysis)</strong></td><td>Research method that captures how experts actually do a task (surveys, interviews, flowcharts, validation). Used to build the Pretrial and Trial Skills program.</td></tr>
           <tr id="glossary-4cid"><td><strong>4C/ID</strong></td><td>Four-Component Instructional Design: learning tasks built around whole tasks, supportive information, procedural information and part-task practice. The design model for the first program.</td></tr>
           <tr id="glossary-whole-task"><td><strong>Whole Task / Task Class</strong></td><td>4C/ID terms. A whole task is a realistic piece of work (the top-level one is the lifecycle of a trial). Task classes group learning tasks from easy to hard.</td></tr>
-          <tr id="glossary-module"><td><strong>Module</strong></td><td>Content outline container used to organize topics inside a Course Offering.</td></tr>
-          <tr id="glossary-topic"><td><strong>Topic</strong></td><td>Individual Content item such as a page, file, activity, link, quiz, or assignment.</td></tr>
+          <tr id="glossary-module"><td><strong>Module</strong></td><td>Container for topics in a Course Offering.</td></tr>
+          <tr id="glossary-topic"><td><strong>Topic</strong></td><td>One Content item: a page, file, activity, link, quiz or assignment.</td></tr>
           <tr id="glossary-completion"><td><strong>Completion</strong></td><td>Brightspace record that a learner finished a Course Offering.</td></tr>
           <tr id="glossary-enrollment"><td><strong>Enrollment</strong></td><td>Connection between a learner and a Course Offering.</td></tr>
-          <tr id="glossary-standard-support"><td><strong>Standard Support</strong></td><td>D2L support model after implementation ends. <strong>MLRI has been on Standard Support since the August 2026 wrap-up.</strong> The team can still submit support tickets, use help resources, and administer Brightspace, but should not expect a dedicated implementation manager for architecture guidance or tenant-level setup.</td></tr>
-          <tr id="glossary-vanity-url"><td><strong>Vanity URL</strong></td><td>Custom learner-facing Brightspace web address. Waiting on the center name (Nov 2026). D2L needs the desired URL before providing DNS records; SSL can be D2L-managed through AWS Certificate Manager or supplied by MLRI as an existing wildcard certificate.</td></tr>
+          <tr id="glossary-standard-support"><td><strong>Standard Support</strong></td><td>D2L support after implementation. <strong>MLRI has been on Standard Support since the August 2026 wrap-up.</strong> We can file tickets, use help resources and run Brightspace, but there is no dedicated implementation manager for architecture or tenant-level setup.</td></tr>
+          <tr id="glossary-vanity-url"><td><strong>Vanity URL</strong></td><td>Custom Brightspace web address for learners. Waiting on the center name (Nov 2026). D2L needs the URL before giving DNS records. SSL can be D2L-managed (AWS Certificate Manager) or MLRI's existing wildcard certificate.</td></tr>
           <tr id="glossary-community-of-practice"><td><strong>Community of Practice</strong></td><td>Shared space with role-based access; under review for audience routing.</td></tr>
           <tr id="glossary-intelligent-agents"><td><strong>Intelligent Agents</strong></td><td>Brightspace automation for emails and learner activity triggers.</td></tr>
-          <tr id="glossary-release-conditions"><td><strong>Release Conditions</strong></td><td>Brightspace rules that show content or trigger activity only after a learner meets specific conditions.</td></tr>
-          <tr id="glossary-manage-extensibility"><td><strong>Manage Extensibility</strong></td><td>Brightspace admin area for registering and managing integrations, OAuth applications, and related API access.</td></tr>
-          <tr id="glossary-oauth-scopes"><td><strong>OAuth Scopes</strong></td><td>Permission boundaries that define which Brightspace API routes an approved integration may access.</td></tr>
-          <tr id="glossary-valence"><td><strong>Valence</strong></td><td>D2L's Brightspace API framework used by external applications and SDKs.</td></tr>
-          <tr id="glossary-integrationhub"><td><strong>IntegrationHub</strong></td><td>Brightspace tool-deployment/integration area; use exact setup language from D2L when configuring a specific tool.</td></tr>
-          <tr id="glossary-lti-13"><td><strong>LTI 1.3</strong></td><td>Learning Tools Interoperability standard for third-party tool integrations, including anonymous marking workflows and proactive tool readiness via Context Copy Notice.</td></tr>
-          <tr id="glossary-lti-asset-processor"><td><strong>LTI Asset Processor</strong></td><td>LTI service extension used for workflows such as sharing anonymous assignment status with supported third-party tools.</td></tr>
-          <tr id="glossary-context-copy-notice"><td><strong>Context Copy Notice</strong></td><td>LTI 1.3 readiness signal that lets tools discover service endpoints before first launch in copied or destination courses.</td></tr>
-          <tr id="glossary-service-user"><td><strong>Service User</strong></td><td>Dedicated non-human Brightspace account for headless/server-to-server integration work such as catalog sync or administrative data harvesting.</td></tr>
-          <tr id="glossary-user-attributes"><td><strong>User Attributes</strong></td><td>Brightspace profile metadata that can support Learning Groups, automation, access, and reports; confirm the custom attribute set and 50-attribute capacity with D2L before relying on automation.</td></tr>
-          <tr id="glossary-learning-groups"><td><strong>Learning Groups</strong></td><td>Brightspace groups that can be managed manually or automatically from User Attributes, with possible due dates and reporting implications.</td></tr>
-          <tr id="glossary-manager-dashboard"><td><strong>Manager Dashboard</strong></td><td>Optional Brightspace reporting view for users with manager access.</td></tr>
+          <tr id="glossary-release-conditions"><td><strong>Release Conditions</strong></td><td>Rules that show content or trigger activity only after a learner meets set conditions.</td></tr>
+          <tr id="glossary-manage-extensibility"><td><strong>Manage Extensibility</strong></td><td>Admin area for registering integrations, OAuth apps and API access.</td></tr>
+          <tr id="glossary-oauth-scopes"><td><strong>OAuth Scopes</strong></td><td>Limits on which Brightspace API routes an approved integration can use.</td></tr>
+          <tr id="glossary-valence"><td><strong>Valence</strong></td><td>D2L's Brightspace API framework, used by external apps and SDKs.</td></tr>
+          <tr id="glossary-integrationhub"><td><strong>IntegrationHub</strong></td><td>Brightspace area for deploying integrations. Follow D2L's exact setup steps for each tool.</td></tr>
+          <tr id="glossary-lti-13"><td><strong>LTI 1.3</strong></td><td>Learning Tools Interoperability: the standard for third-party tools, including anonymous marking and Context Copy Notice.</td></tr>
+          <tr id="glossary-lti-asset-processor"><td><strong>LTI Asset Processor</strong></td><td>LTI extension, e.g. for sharing anonymous assignment status with supported tools.</td></tr>
+          <tr id="glossary-context-copy-notice"><td><strong>Context Copy Notice</strong></td><td>LTI 1.3 signal that lets tools find service endpoints before first launch in copied courses.</td></tr>
+          <tr id="glossary-service-user"><td><strong>Service User</strong></td><td>Non-human Brightspace account for server-to-server work such as catalog sync or admin data harvesting.</td></tr>
+          <tr id="glossary-user-attributes"><td><strong>User Attributes</strong></td><td>Profile fields that can drive Learning Groups, automation, access and reports. Confirm the custom attribute set and 50-attribute limit with D2L before relying on automation.</td></tr>
+          <tr id="glossary-learning-groups"><td><strong>Learning Groups</strong></td><td>Groups managed by hand or automatically from User Attributes. Can affect due dates and reporting.</td></tr>
+          <tr id="glossary-manager-dashboard"><td><strong>Manager Dashboard</strong></td><td>Optional reporting view for users with manager access.</td></tr>
           <tr id="glossary-evergreen"><td><strong>Evergreen Course</strong></td><td>Course that stays live and is updated over time.</td></tr>
           <tr id="glossary-major-update"><td><strong>Major Update</strong></td><td>Change that affects what the course teaches; requires a new version.</td></tr>
           <tr id="glossary-minor-update"><td><strong>Minor Update</strong></td><td>Change that does not affect learning outcomes; edit in place.</td></tr>
           <tr id="glossary-archived"><td><strong>Archived Offering</strong></td><td>Old hidden Offering kept for records.</td></tr>
-          <tr id="glossary-view-archive"><td><strong>View Archive</strong></td><td>Brightspace archive area formerly described in some notes as Recycle Bin; use current Archive terminology in SOPs.</td></tr>
-          <tr id="glossary-data-purge-export"><td><strong>Data Purge Export</strong></td><td>Data Purge terminology now uses Export instead of Archive for purge output locations.</td></tr>
-          <tr id="glossary-upl"><td><strong>UPL</strong></td><td>Unauthorized practice of law; key risk for non-lawyer access and certificates.</td></tr>
+          <tr id="glossary-view-archive"><td><strong>View Archive</strong></td><td>Brightspace archive area (older notes call it Recycle Bin). Use Archive terms in SOPs.</td></tr>
+          <tr id="glossary-data-purge-export"><td><strong>Data Purge Export</strong></td><td>Data Purge now says Export, not Archive, for purge output.</td></tr>
+          <tr id="glossary-upl"><td><strong>UPL</strong></td><td>Unauthorized practice of law. Key risk for non-lawyer access and certificates.</td></tr>
         </tbody>
       </table>
     </div>
