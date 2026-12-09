@@ -76,6 +76,29 @@
     var nav = sidebar.querySelector('nav');
     var mq = window.matchMedia('(max-width: 800px)');
 
+    /* ── Training Hub link and precedence rule ──
+       Every page gets the same closing nav section: a link to the Hub's
+       design overview (served by lms-discovery, staff sign-in required) and
+       the rule that the Hub's repo wins when it and this wiki disagree. */
+    if (nav && !nav.querySelector('.hub-precedence')) {
+      var hubLabel = document.createElement('span');
+      hubLabel.className = 'section-label';
+      hubLabel.textContent = 'Training Hub';
+
+      var hubLink = document.createElement('a');
+      hubLink.href = 'https://lms-discovery.vercel.app/wiki/';
+      hubLink.className = 'external';
+      hubLink.textContent = 'Hub Design Overview';
+
+      var hubNote = document.createElement('p');
+      hubNote.className = 'hub-precedence';
+      hubNote.textContent = 'If this wiki and the Training Hub (lms-discovery) disagree, the Hub wins.';
+
+      nav.appendChild(hubLabel);
+      nav.appendChild(hubLink);
+      nav.appendChild(hubNote);
+    }
+
     if (header && nav && !document.getElementById('sidebar-search')) {
       var searchWrap = document.createElement('div');
       searchWrap.className = 'sidebar-search';
