@@ -7,6 +7,10 @@
   --bg:      #F4F6F9;
   --white:   #FFFFFF;
   --border:  #D0D7E2;
+  --border-strong: #B9C4D4;
+  --table-head-bg: #F1F4F8;
+  --row-hover: #F7F9FC;
+  --edge-shade: rgba(30, 58, 95, 0.22);
   --text:    #222831;
   --muted:   #5A6478;
   --ph-bg:   #EEF1F6;
@@ -32,8 +36,8 @@
   --radius-pill: 999px;
 
   /* Navy-tinted elevation ramp */
-  --shadow-sm: none;
-  --shadow-md: none;
+  --shadow-sm: 0 1px 2px rgba(30, 58, 95, 0.06), 0 1px 1px rgba(30, 58, 95, 0.04);
+  --shadow-md: 0 4px 12px rgba(30, 58, 95, 0.08), 0 1px 3px rgba(30, 58, 95, 0.06);
   --shadow-lg: 0 12px 28px rgba(30, 58, 95, 0.12), 0 4px 10px rgba(30, 58, 95, 0.06);
   --shadow-xl: 0 24px 56px rgba(15, 23, 42, 0.18), 0 8px 20px rgba(30, 58, 95, 0.10);
 
@@ -104,6 +108,12 @@
     --bg:      #10151C;
     --white:   #181F29;  /* panel and card surface */
     --border:  #2E3947;
+    --border-strong: #3D4A5C;
+    --table-head-bg: #1E2733;
+    --row-hover: #1C2430;
+    --edge-shade: rgba(0, 0, 0, 0.6);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
     --text:    #E2E7EE;
     --muted:   #A4AFBE;
     --ph-bg:   #1C2430;
@@ -138,6 +148,12 @@
   --bg:      #10151C;
   --white:   #181F29;  /* panel and card surface */
   --border:  #2E3947;
+  --border-strong: #3D4A5C;
+  --table-head-bg: #1E2733;
+  --row-hover: #1C2430;
+  --edge-shade: rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
   --text:    #E2E7EE;
   --muted:   #A4AFBE;
   --ph-bg:   #1C2430;
@@ -1227,6 +1243,15 @@ ul.task-list li.done span.label {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+
+/* Soft inner edge where a wide table has more to scroll (set by sidebar.js) */
+.table-wrap.has-more-right { box-shadow: var(--shadow-sm), inset -14px 0 12px -12px var(--edge-shade); }
+.table-wrap.has-more-left { box-shadow: var(--shadow-sm), inset 14px 0 12px -12px var(--edge-shade); }
+.table-wrap.has-more-left.has-more-right {
+  box-shadow: var(--shadow-sm), inset 14px 0 12px -12px var(--edge-shade), inset -14px 0 12px -12px var(--edge-shade);
 }
 
 table {
@@ -1236,7 +1261,7 @@ table {
 }
 
 th {
-  background: var(--white);
+  background: var(--table-head-bg);
   color: var(--navy);
   text-align: left;
   padding: 0.7rem 0.9rem;
@@ -1244,17 +1269,100 @@ th {
   position: sticky;
   top: 0;
   z-index: 2;
-  box-shadow: inset 0 -1px 0 var(--border);
+  box-shadow: inset 0 -1px 0 var(--border-strong);
 }
 
 td {
-  padding: 0.6rem 0.9rem;
+  padding: 0.65rem 0.9rem;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
   line-height: 1.5;
 }
 
+tbody tr { transition: background-color var(--dur-fast) var(--ease); }
+tbody tr:hover { background: var(--row-hover); }
 tbody tr:last-child td { border-bottom: none; }
+
+/* Phones: each row becomes a card with "Header / value" pairs.
+   sidebar.js adds .table-stack and the data-label on each cell. */
+@media (max-width: 640px) {
+  .table-wrap.table-stack {
+    overflow: visible;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .table-stack table,
+  .table-stack tbody,
+  .table-stack tr,
+  .table-stack td {
+    display: block;
+    width: 100%;
+  }
+
+  /* Header row is replaced by the per-cell labels; keep it for screen readers. */
+  .table-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .table-stack tbody tr {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin: 0 0 0.75rem;
+    overflow: hidden;
+  }
+
+  .table-stack tbody tr:hover { background: var(--white); }
+  .table-stack tbody tr:last-child { margin-bottom: 0; }
+
+  .table-stack td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 0.95rem;
+    overflow-wrap: anywhere;
+  }
+
+  .table-stack td:last-child { border-bottom: none; }
+
+  .table-stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+    margin-bottom: 0.15rem;
+  }
+
+  /* First cell is the card title: tinted strip, no label. */
+  .table-stack td:first-child {
+    background: var(--table-head-bg);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.7rem 0.95rem;
+    border-bottom-color: var(--border-strong);
+  }
+
+  .table-stack td:first-child::before { display: none; }
+
+  /* Empty cells add nothing on a card. */
+  .table-stack td:empty { display: none; }
+
+  .table-stack td pre { white-space: pre-wrap; }
+  .table-stack td > :is(.status, .badge):first-child { margin-left: 0; }
+}
 
 
 
@@ -1625,6 +1733,27 @@ ul.bs-leaves li strong { color: var(--navy); }
   .bs-branch > .bs-body { padding-left: 1.6rem; }
 }
 
+/* ── Surface elevation ────────────────────────────
+   Cards, panels and callouts sit slightly above the page so they read
+   as solid surfaces rather than outlines. */
+.home-link-card,
+.home-panel,
+.home-priority,
+.reference-figure,
+.roadmap-phase-card,
+.tip, .note, .warning, .danger {
+  box-shadow: var(--shadow-sm);
+}
+
+.home-link-card {
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.home-link-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
 /* ── Print styles ────────────────────────────── */
 @media print {
   #sidebar { display: none !important; }
@@ -1670,7 +1799,7 @@ ul.bs-leaves li strong { color: var(--navy); }
   }
 
   .sidebar-toggle {
-    top: 0.85rem;
+    top: 0.6rem;
     left: 0.65rem;
   }
 
@@ -1686,6 +1815,25 @@ ul.bs-leaves li strong { color: var(--navy); }
     width: 100%;
   }
   body { flex-direction: column; }
+
+  /* Solid bar behind the menu button so it never sits on top of text. */
+  body:has(#sidebar)::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.2rem;
+    z-index: 95;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: saturate(1.4) blur(8px);
+    -webkit-backdrop-filter: saturate(1.4) blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  html { scroll-padding-top: 4rem; }
+
+  #main { padding-top: 4.25rem; padding-bottom: 2.5rem; }
 
   .page-subtitle {
     margin-bottom: 1.75rem;
