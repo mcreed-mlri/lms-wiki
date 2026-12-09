@@ -77,17 +77,17 @@
 <main id="main">
 
   <h1>Marlie's Workspace</h1>
-  <p class="page-subtitle">Executive scan for the platform build: wrapper, Brightspace API, LACE Learning Hub dashboards, data layer, reporting, and decisions in flight.</p>
+  <p class="page-subtitle">Technical detail for the platform build: wrapper, Brightspace API, LACE Learning Hub dashboards, data layer, reporting and open decisions.</p>
 
   <section class="guide-section" id="home">
     <h2>Executive Scan</h2>
 
     <div class="tip">
-      This page is the technical source of truth behind the Team Wiki. Keep the Team Wiki short; keep implementation detail here.
+      Implementation detail lives here so the Team Wiki can stay short.
     </div>
 
     <div class="note">
-      <strong>Current status:</strong> see <a href="november-2026-status.html">November 2026 Status</a> for the spring 2027 pilot, the Training Hub name, what shipped since July, the native app plan and open decisions. The <a href="august-2026-priority-tasks.html">August 2026 Priority Tasks</a> page is now historical. Historical context on June work is in the <a href="june-2026-priority-tasks.html">June 2026 Priority Tasks</a> archive.
+      <strong>Current status:</strong> <a href="november-2026-status.html">November 2026 Status</a>. The <a href="august-2026-priority-tasks.html">August</a> and <a href="june-2026-priority-tasks.html">June</a> task pages are historical.
     </div>
 
     <div class="table-wrap">
@@ -110,46 +110,46 @@
           </tr>
           <tr>
             <td><strong>Brightspace API</strong></td>
-            <td>Learner login works end-to-end on the test site (OAuth → session → <code>/api/me</code>, token refresh). Production Brightspace site is not live yet. Brightspace Manager still uses a person's refresh-token chain; the service-user flow is the next milestone.</td>
-            <td>Service-user (client credentials) registration, then validate metadata sync into <code>learning_items</code>. Monday: "Brightspace API integration established", due Jan 15, 2027 (Waiting/paused).</td>
+            <td>Learner login works end-to-end on the test site (OAuth → session → <code>/api/me</code>, token refresh). Production site not live yet. Brightspace Manager still uses a personal refresh-token chain; the service-user flow is next.</td>
+            <td>Register the service user (client credentials), then validate metadata sync into <code>learning_items</code>. Monday: "Brightspace API integration established", due Jan 15, 2027 (Waiting/paused).</td>
             <td><span class="status in-progress">In progress</span></td>
           </tr>
           <tr>
             <td><strong>Legal Aid Training Hub</strong> (formerly LACE Learning Hub)</td>
-            <td>Redesigned in November with the design firm. Team site (login on every page) and demo site (new learner, returning learner, supervisor views). Catalog and dashboards are still sample data.</td>
+            <td>Redesigned in November with the design firm: team site (login on every page) and demo site (new learner, returning learner, supervisor views). Catalog and dashboards still use sample data.</td>
             <td>Work through the pre-pilot production-readiness list; swap in real catalog and <code>/api/me/dashboard</code> data. Monday: "Training Hub experience developed and launched", due Jan 22, 2027.</td>
             <td><span class="status in-progress">In progress</span></td>
           </tr>
           <tr>
             <td><strong>Brightspace Manager &amp; Admin MCP</strong></td>
-            <td>Command center for sync monitoring and operations, plus Course Studio and the shared Curriculum Map. Restyled to match the Training Hub (Nov 19 to 21). Evaluation and learner pages still use mock data.</td>
+            <td>Sync monitoring and operations, plus Course Studio and the shared Curriculum Map. Restyled to match the Training Hub (Nov 19 to 21). Evaluation and learner pages still use mock data.</td>
             <td>Integrity Checker v1, service-user sync, live data for evaluation and learner pages. Monday: "Brightspace manager and admin tools ready", due Mar 5, 2027.</td>
             <td><span class="status in-progress">In progress</span></td>
           </tr>
           <tr>
             <td><strong>Attributes and groups</strong></td>
-            <td>User Attributes and Learning Groups will shape access, due dates, automation, and reports.</td>
-            <td>Freeze a clean attributes/groups plan before relying on automation.</td>
+            <td>User Attributes and Learning Groups will drive access, due dates, automation and reports.</td>
+            <td>Freeze the attributes/groups plan before relying on automation.</td>
             <td><span class="status proposed">Needs decisions</span></td>
           </tr>
           <tr>
             <td><strong>Open decisions</strong></td>
             <td>Center name, UPL matrix, native-app sign-in, domain, login page, audience routing, sections, catalog path.</td>
-            <td>Resolve before external pilot configuration hardens.</td>
+            <td>Resolve before pilot configuration is locked in.</td>
             <td><span class="status proposed">Needs decisions</span></td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <p style="color: var(--muted); font-size: 0.85rem; margin-top: 2rem;"><em>Last updated: 2026-11-25</em></p>
+    <p style="color: var(--muted); font-size: 0.85rem; margin-top: 2rem;"><em>Last updated: 2026-12-09</em></p>
 
     <div class="tip">
-      <strong>November 2026 status.</strong> The pilot moved to <strong>spring 2027</strong> (decided October 2026); the team is running expert research (CTA) for Pretrial and Trial Skills first. The platform is now the <strong>Legal Aid Training Hub</strong> (Nov 17). Monday.com due dates were reset on Oct 21 to January to March 2027. A native iPhone and Android app is planned for April/May 2027. Details: <a href="november-2026-status.html">November 2026 Status</a>.
+      <strong>November 2026 status.</strong> Pilot moved to <strong>spring 2027</strong> (decided October 2026), with expert research (CTA) for Pretrial and Trial Skills first. Platform renamed <strong>Legal Aid Training Hub</strong> (Nov 17). Monday.com due dates reset Oct 21 to January to March 2027. Native iPhone and Android app planned for April/May 2027.
     </div>
 
     <div class="note">
-      <strong>July 2026 status (historical).</strong> D2L granted an extension to <strong>August 2026</strong> for trainings, the vanity URL, and remaining wrap-up items. The Learning Hub gained real Brightspace login (OAuth → session → <code>/api/me</code>, with token refresh), locked-down API routes, a written Supabase RLS migration, and local operations runbooks (credentials, rotation, rollback; assumption-by-assumption test plan, including the unresolved 10-vs-50 user-attribute limit question for D2L). See <a href="august-2026-priority-tasks.html">August 2026 Priority Tasks</a> for current status.
+      <strong>July 2026 status (historical).</strong> D2L extended trainings, the vanity URL and wrap-up to <strong>August 2026</strong>. The Hub gained real Brightspace login, locked-down API routes, a written Supabase RLS migration, and local runbooks (credentials, rotation, rollback, and a test plan that includes the open 10-vs-50 user-attribute limit question for D2L).
     </div>
   </section>
 
@@ -166,25 +166,25 @@
             <td><strong>Phase 0: Wrapper</strong></td>
             <td>Prove the in-course learner experience without API dependency.</td>
             <td>Template package, LACE nav, clean-view URLs, local/LMS tracking mode.</td>
-            <td>Finish demo course setup and decide completion rules; video page visits are not enough by themselves.</td>
+            <td>Finish demo course setup and decide completion rules; video page visits alone are not enough.</td>
           </tr>
           <tr>
             <td><strong>Phase 1: API</strong></td>
             <td>Connect Brightspace to the custom frontend.</td>
-            <td>Supabase health route, Brightspace OAuth, <code>whoami</code>, and Brightspace Manager diagnostics are working. Hub login works on the test site; Supabase migrations written (Sep 2026).</td>
-            <td>Create the Brightspace Service User, least-privilege role, OAuth Client Credentials registration, JWKS URL, scopes, API version, and sync route.</td>
+            <td>Supabase health route, Brightspace OAuth, <code>whoami</code> and Brightspace Manager diagnostics work. Hub login works on the test site; Supabase migrations written (Sep 2026).</td>
+            <td>Create the Service User, least-privilege role, OAuth Client Credentials registration, JWKS URL, scopes, API version and sync route.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <p><strong>Bottom line:</strong> the wrapper can carry course delivery now. API work unlocks real progress, dashboard data, SSO, and cross-system reporting. Current status is tracked in <a href="november-2026-status.html">November 2026 Status</a>.</p>
+    <p><strong>Bottom line:</strong> the wrapper can carry course delivery now. Real progress, dashboard data, SSO and cross-system reporting need the API work.</p>
   </section>
 
   <section class="guide-section" id="roadblocks">
     <h2>Roadblocks <span class="status blocked">Active</span></h2>
 
-    <p>Use this section as the short list of dependencies that are blocking the next serious build moves. Keep it practical: what is blocked, what decision unlocks it, who/what is needed, and what can still move while we wait.</p>
+    <p>Dependencies blocking the next build steps, what clears them, and what can move while we wait.</p>
 
     <div class="roadblock-board" aria-label="Roadblock dependency diagram">
       <div class="roadblock-lane">
@@ -193,7 +193,7 @@
           <span class="roadblock-label">External dependency
           </span>
           <h3>Official org name</h3>
-          <p>Needed before the learner-facing Brightspace identity and URL can be finalized.</p>
+          <p>Needed to finalize the learner-facing Brightspace identity and URL.</p>
         </div>
         
         <div class="roadblock-arrow" aria-hidden="true">
@@ -205,7 +205,7 @@
           <span class="roadblock-label">Blocked setup
           </span>
           <h3>Official Brightspace URL</h3>
-          <p>D2L needs the final URL/domain path before DNS and production-facing links harden.</p>
+          <p>D2L needs the final domain before DNS and production links can be set.</p>
         </div>
         
         <div class="roadblock-arrow" aria-hidden="true">
@@ -217,7 +217,7 @@
           <span class="roadblock-label">Delayed work
           </span>
           <h3>Learning Hub polish</h3>
-          <p>Deep links, login language, dashboard URLs, and launch docs should wait for the official address.</p>
+          <p>Deep links, login copy, dashboard URLs and launch docs wait for the official address.</p>
         </div>
       </div>
 
@@ -227,7 +227,7 @@
           <span class="roadblock-label">External dependency
           </span>
           <h3>Service User API path</h3>
-          <p>Need a non-human Brightspace identity with least-privilege permissions for background sync.</p>
+          <p>A non-human, least-privilege Brightspace identity for background sync.</p>
         </div>
         
         <div class="roadblock-arrow" aria-hidden="true">
@@ -251,7 +251,7 @@
           <span class="roadblock-label">Delayed work
           </span>
           <h3>API-backed Hub data</h3>
-          <p>Course metadata sync, dashboard progress, and stable manager/program reporting depend on this.</p>
+          <p>Course metadata sync, dashboard progress and manager/program reporting depend on this.</p>
         </div>
       </div>
     </div>
@@ -264,23 +264,23 @@
         <tbody>
           <tr>
             <td><strong>Official org name</strong></td>
-            <td>Official Brightspace URL, production link language, final Learning Hub launch paths, branding rollout, direct-entry homepage, and public-facing docs.</td>
-            <td>Confirm the exact organization/platform name to use in Brightspace and learner-facing materials.</td>
-            <td>Keep refining local Learning Hub UI, content structure, accessibility, wrapper behavior, and non-final copy.</td>
+            <td>Official Brightspace URL, production link copy, Learning Hub launch paths, branding, direct-entry homepage, public docs.</td>
+            <td>Confirm the exact organization/platform name for Brightspace and learner materials.</td>
+            <td>Local Learning Hub UI, content structure, accessibility, wrapper behavior, non-final copy.</td>
             <td><span class="status blocked">Waiting</span></td>
           </tr>
           <tr>
             <td><strong>Brightspace Service User API</strong></td>
-            <td>Production-safe API sync, catalog metadata harvesting, dashboard data, Brightspace Manager diagnostics, and recurring background jobs.</td>
-            <td>Create the Service User, assign least-privilege role, confirm Org Unit enrollment, register the server-side app, host JWKS, and verify scopes/API version.</td>
-            <td>Keep local Supabase schema work, mock dashboard states, route contracts, wrapper launch patterns, and API documentation moving.</td>
+            <td>Production API sync, catalog metadata harvesting, dashboard data, Brightspace Manager diagnostics, recurring background jobs.</td>
+            <td>Create the Service User, assign a least-privilege role, confirm Org Unit enrollment, register the server-side app, host JWKS, verify scopes/API version.</td>
+            <td>Local Supabase schema, mock dashboard states, route contracts, wrapper launch patterns, API docs.</td>
             <td><span class="status blocked">Waiting</span></td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <p><strong>Working rule:</strong> do not treat these as reasons to stop everything. Treat them as the line between prototype polish and production hardening.</p>
+    <p><strong>Working rule:</strong> these don't stop everything. They mark the line between prototype polish and production hardening.</p>
   </section>
 
   <section class="guide-section" id="marlie-program-timeline">
@@ -307,18 +307,18 @@
       </table>
     </div>
 
-    <p style="color: var(--muted); font-size: 0.85rem;"><em>Snapshot of my active and upcoming work, synced from the Monday.com LMS board on 2026-11-25 (due dates reset Oct 21, 2026).</em></p>
+    <p style="color: var(--muted); font-size: 0.85rem;"><em>Synced from the Monday.com LMS board on 2026-11-25 (due dates reset Oct 21, 2026).</em></p>
   </section>
 
   <section class="guide-section" id="marlies-roadmap">
     <h2>Platform Roadmap & Timeline</h2>
 
     <div class="warning">
-      <strong>July 2026 snapshot.</strong> The month-by-month board below predates the October decision to move the pilot to spring 2027 and has not been redrawn. Use <a href="#marlie-program-timeline">My Timeline</a> and <a href="november-2026-status.html#dates">November 2026 Status &rarr; Dates</a> for current dates.
+      <strong>July 2026 snapshot.</strong> This board predates the October move of the pilot to spring 2027 and has not been redrawn. For current dates use <a href="#marlie-program-timeline">My Timeline</a> or <a href="november-2026-status.html#dates">November 2026 Status &rarr; Dates</a>.
     </div>
 
     <div class="note">
-      <strong>Two tracks, one vision:</strong> the wrapper delivers the in-course experience now. LACE Learning Hub adds API-backed dashboards, data, and reporting over time.
+      <strong>Two tracks:</strong> the wrapper delivers the in-course experience now; LACE Learning Hub adds API-backed dashboards, data and reporting over time.
     </div>
 
     <div class="roadmap-container">
@@ -367,7 +367,7 @@
               <a href="#lace-hub-dashboard" class="timeline-block active">
                 <span class="timeline-block-phase">Phase 1-2</span>
                 <span class="timeline-block-title">Outreach Prep</span>
-                <span class="timeline-block-desc">Coordination of custom learner outreach & templates.</span>
+                <span class="timeline-block-desc">Learner outreach and templates.</span>
                 <span class="timeline-block-status">Active</span>
               </a>
             </div>
@@ -458,7 +458,7 @@
             <h3>In-Course HTML Wrappers</h3>
           </div>
           <div class="phase-card-content">
-            <p>Prove the custom visual experience inside Brightspace using Clean View and configurations.</p>
+            <p>Prove the custom experience inside Brightspace using Clean View.</p>
             <ul class="phase-deliverables">
               <li>Course-Template files built</li>
               <li>Shared course-nav.js & course-style.css</li>
@@ -483,7 +483,7 @@
             <h3>Connect to Brightspace</h3>
           </div>
           <div class="phase-card-content">
-            <p>Integrate LACE Learning Hub with D2L Valence API utilizing secure authentication.</p>
+            <p>Connect LACE Learning Hub to the D2L Valence API with secure auth.</p>
             <ul class="phase-deliverables">
               <li>Headless OAuth & Service User setup</li>
               <li>JWKS / public key hosting</li>
@@ -508,7 +508,7 @@
             <h3>Custom Data Layer</h3>
           </div>
           <div class="phase-card-content">
-            <p>Deploy Supabase to house independent user engagement data, catalog items, and logs.</p>
+            <p>Supabase holds our own engagement data, catalog items and logs.</p>
             <ul class="phase-deliverables">
               <li>Connect Supabase database</li>
               <li>Define engagement & events tables</li>
@@ -533,7 +533,7 @@
             <h3>Reporting & Evaluation</h3>
           </div>
           <div class="phase-card-content">
-            <p>Introduce the dashboard metrics for program coordinators, managers, and staff analytics.</p>
+            <p>Dashboard metrics for program coordinators, managers and staff.</p>
             <ul class="phase-deliverables">
               <li>Manager/staff dashboards</li>
               <li>Equity Analysis tracking</li>
@@ -559,25 +559,25 @@
         <tbody>
           <tr><td><strong>Brightspace</strong></td><td>Courses, enrollments, completions, grades, access, email triggers.</td><td>LMS records.</td></tr>
           <tr><td><strong>Custom HTML wrapper</strong></td><td>LACE learner experience inside a Brightspace Course Offering.</td><td>Course files and <code>course-config.js</code>.</td></tr>
-          <tr><td><strong>LACE Learning Hub</strong></td><td>Frontend dashboards, course discovery/resume experience, learner notices, and simple staff summaries.</td><td>API response per role/view.</td></tr>
-          <tr><td><strong>Brightspace Manager</strong></td><td>Admin command center and course builder for managing courses, sync, diagnostics, files, integrity checks, and publishing workflows.</td><td>Operational actions against Brightspace plus LACE-owned draft/course metadata.</td></tr>
+          <tr><td><strong>LACE Learning Hub</strong></td><td>Dashboards, course discovery and resume, learner notices, simple staff summaries.</td><td>API response per role/view.</td></tr>
+          <tr><td><strong>Brightspace Manager</strong></td><td>Admin command center and course builder: courses, sync, diagnostics, files, integrity checks, publishing.</td><td>Actions against Brightspace plus LACE-owned draft/course metadata.</td></tr>
           <tr><td><strong>Supabase</strong></td><td>Search, engagement, feedback, synced LMS data, and Learning Hub-owned records in the <code>learning_items</code> schema.</td><td>Custom data layer.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p style="color: var(--muted); font-size: 0.9rem;">Full picture: the <a href="mlri-architecture.html">architecture overview</a> shows the end-to-end flow, and the <a href="supabase-schema.html#what-belongs-where">Supabase schema</a> covers exactly which data lives where.</p>
+    <p style="color: var(--muted); font-size: 0.9rem;">End-to-end flow: <a href="mlri-architecture.html">architecture overview</a>. Which data lives where: <a href="supabase-schema.html#what-belongs-where">Supabase schema</a>.</p>
   </section>
 
   <section class="guide-section" id="marlie-phase-0">
     <h2>Phase 0: In-Course HTML Wrappers <span class="status done">Largely complete</span></h2>
 
     <div class="tip">
-      <strong>Clean View breakthrough:</strong> append <code>?ou={orgUnitId}&amp;d2l_body_type=3</code> to Brightspace topic URLs. This is the gold-standard wrapper pattern: Brightspace keeps hosting, access, and tracking, while standard navigation chrome drops away so LACE navigation and styling can own the viewport.
+      <strong>Clean View:</strong> append <code>?ou={orgUnitId}&amp;d2l_body_type=3</code> to Brightspace topic URLs. This is the standard wrapper pattern: Brightspace keeps hosting, access and tracking, but drops its navigation chrome so LACE navigation and styling own the viewport.
     </div>
 
     <div class="note">
-      <strong>Course Builder cleanup rule:</strong> Manage Files stores the actual files; Course Builder/Content stores the outline nodes that point to them. If a file is deleted from Manage Files, remove or replace the matching Course Builder node too, or Valence API outline responses may keep returning broken topics that the LACE Learning Hub discovery layer cannot safely load.
+      <strong>Course Builder cleanup rule:</strong> Manage Files stores the files; Course Builder/Content stores the outline nodes that point to them. If you delete a file in Manage Files, remove or replace its Course Builder node too, or Valence API outline responses may keep returning broken topics the Learning Hub cannot safely load.
     </div>
 
     <div class="table-wrap">
@@ -588,10 +588,10 @@
         <tbody>
           <tr><td><strong><code>Course-Template/</code></strong></td><td>Reusable package for every custom HTML course.</td></tr>
           <tr><td><strong><code>Home.html</code></strong></td><td>Single launch page for learners inside Brightspace.</td></tr>
-          <tr><td><strong><code>course-config.js</code></strong></td><td>Single source for title, modules, topics, file paths, LMS URLs, and deploy mode.</td></tr>
-          <tr><td><strong><code>course-nav.js</code></strong></td><td>Course menu, previous/next, topic state, and navigation behavior.</td></tr>
+          <tr><td><strong><code>course-config.js</code></strong></td><td>Single source for title, modules, topics, file paths, LMS URLs and deploy mode.</td></tr>
+          <tr><td><strong><code>course-nav.js</code></strong></td><td>Course menu, previous/next, topic state.</td></tr>
           <tr><td><strong><code>course-style.css</code></strong></td><td>Shared LACE visual system for course pages.</td></tr>
-          <tr><td><strong>Architecture B tracking</strong></td><td>Local dev uses files; LMS production uses official Brightspace topic URLs so Brightspace records each trackable learning chunk as an official visit/completion for compliance and CLE reports.</td></tr>
+          <tr><td><strong>Architecture B tracking</strong></td><td>Local dev uses files; LMS production uses official Brightspace topic URLs, so Brightspace records each trackable chunk as an official visit/completion for compliance and CLE reports.</td></tr>
         </tbody>
       </table>
     </div>
@@ -607,34 +607,34 @@
 
     <h3>Works Today</h3>
     <ol class="steps">
-      <li>Learner opens Brightspace Course Offering.</li>
+      <li>Learner opens the Brightspace Course Offering.</li>
       <li>Learner clicks the LACE launch link.</li>
-      <li>Custom HTML wrapper opens in clean Brightspace view using <code>d2l_body_type=3</code>.</li>
+      <li>Wrapper opens in clean view (<code>d2l_body_type=3</code>).</li>
       <li>Learner moves through LACE navigation.</li>
-      <li>Brightspace records official topic visits/completions, which can flow into Jurisdictional CLE reporting.</li>
+      <li>Brightspace records official topic visits/completions, which can feed Jurisdictional CLE reporting.</li>
     </ol>
 
-    <p><strong>Not Phase 0:</strong> OAuth, API-backed checkmarks, cross-course dashboard data, manager reporting, or custom catalog sync. Those start in Phase 1 and Phase 2.</p>
+    <p><strong>Not Phase 0:</strong> OAuth, API-backed checkmarks, cross-course dashboard data, manager reporting, custom catalog sync. Those start in Phases 1 and 2.</p>
   </section>
 
   <section class="guide-section" id="brightspace-native-fallback">
     <h2>Brightspace Native Fallback <span class="status proposed">Make presentable</span></h2>
 
     <div class="note">
-      <strong>Design stance:</strong> LACE Learning Hub remains the intended front door. Brightspace still needs to look intentional because learners may enter through Brightspace login, bookmarks, Pulse, emails, notifications, or admin links.
+      <strong>Design stance:</strong> LACE Learning Hub is the front door, but Brightspace still has to look intentional: learners may arrive through Brightspace login, bookmarks, Pulse, emails, notifications or admin links.
     </div>
 
-    <p>Treat the native Brightspace homepage as a fallback lobby, not the primary learning product. It does not need to be highly custom, but it cannot look empty, buried, or under construction.</p>
+    <p>Treat the native homepage as a fallback lobby. It doesn't need to be highly custom, but it can't look empty, buried or under construction.</p>
 
     <h3>Minimum Standard</h3>
     <ul class="task-list">
-      <li><label><input type="checkbox" disabled><span class="label">Move <strong>My Courses</strong>, <strong>Continue</strong>, or <strong>Start Here</strong> as high as Brightspace allows.</span></label></li>
-      <li><label><input type="checkbox" disabled><span class="label">Remove, hide, or collapse unused widgets such as placeholder announcements, social blocks, app promos, empty auditor widgets, and admin-only clutter.</span></label></li>
+      <li><label><input type="checkbox" disabled><span class="label">Move <strong>My Courses</strong>, <strong>Continue</strong> or <strong>Start Here</strong> as high as Brightspace allows.</span></label></li>
+      <li><label><input type="checkbox" disabled><span class="label">Remove or collapse unused widgets (placeholder announcements, social blocks, app promos, empty auditor widgets, admin-only clutter).</span></label></li>
       <li><label><input type="checkbox" disabled><span class="label">Add calm orientation copy: <em>Welcome to MLRI Learning. Use this page to access your assigned courses.</em></span></label></li>
-      <li><label><input type="checkbox" disabled><span class="label">Add a clear path back to LACE Learning Hub for search, recommendations, resume, and dashboards.</span></label></li>
-      <li><label><input type="checkbox" disabled><span class="label">Keep navbar links minimal: <strong>My Courses</strong>, <strong>LACE Hub</strong>, <strong>Help</strong>, and profile/account controls.</span></label></li>
-      <li><label><input type="checkbox" disabled><span class="label">Make each native course homepage consistent: banner, Start/Resume button, short course description, support link.</span></label></li>
-      <li><label><input type="checkbox" disabled><span class="label">Check mobile so the first task is reachable without scrolling through irrelevant widgets.</span></label></li>
+      <li><label><input type="checkbox" disabled><span class="label">Add a clear link back to LACE Learning Hub for search, recommendations, resume and dashboards.</span></label></li>
+      <li><label><input type="checkbox" disabled><span class="label">Keep navbar links to <strong>My Courses</strong>, <strong>LACE Hub</strong>, <strong>Help</strong> and profile/account controls.</span></label></li>
+      <li><label><input type="checkbox" disabled><span class="label">Make native course homepages consistent: banner, Start/Resume button, short description, support link.</span></label></li>
+      <li><label><input type="checkbox" disabled><span class="label">Check mobile: the first task should be reachable without scrolling past irrelevant widgets.</span></label></li>
     </ul>
 
     <h3>Light Wireframe</h3>
@@ -676,19 +676,19 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
           <tr><th>Entry Point</th><th>Use For</th><th>Standard</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>LACE Learning Hub</strong></td><td>Primary learner journey: discovery, resume, role-aware dashboards, pathways, recommendations, reporting views.</td><td>Best experience; product-quality.</td></tr>
-          <tr><td><strong>Brightspace native homepage</strong></td><td>Fallback entry when learners log in directly, follow system links, use Pulse, or need native LMS pages.</td><td>Clean, intentional, no under-construction feel.</td></tr>
-          <tr><td><strong>Wrapper / clean-view course pages</strong></td><td>High-touch custom course experience with LACE navigation, custom interactions, and attorney-specific reading/practice flow.</td><td>Use when custom UX earns its keep.</td></tr>
-          <tr><td><strong>Native sequence viewer</strong></td><td>Simple linear courses where Brightspace's full-screen viewer, side menu, print/download, and native completion display are enough.</td><td>Evaluate as a supported launch mode.</td></tr>
+          <tr><td><strong>LACE Learning Hub</strong></td><td>Main learner journey: discovery, resume, role-aware dashboards, pathways, recommendations, reporting views.</td><td>Product quality.</td></tr>
+          <tr><td><strong>Brightspace native homepage</strong></td><td>Fallback when learners log in directly, follow system links, use Pulse or need native LMS pages.</td><td>Clean and intentional.</td></tr>
+          <tr><td><strong>Wrapper / clean-view course pages</strong></td><td>High-touch custom courses with LACE navigation, custom interactions and attorney-specific reading/practice flow.</td><td>Use when custom UX earns its keep.</td></tr>
+          <tr><td><strong>Native sequence viewer</strong></td><td>Simple linear courses where Brightspace's full-screen viewer, side menu, print/download and native completion display are enough.</td><td>Evaluate as a supported launch mode.</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3>D2L Follow-Up</h3>
     <ul>
-      <li>Ask D2L to show every learner-facing content delivery mode available in <code>mlritest.brightspace.com</code>, including New Learner Experience, New Content Experience/Lessons, enhanced TOC, and <code>/d2l/le/sequenceLauncher/</code>.</li>
-      <li>Ask which homepage widgets can be removed, reordered, role-scoped, or replaced with custom widgets.</li>
-      <li>Ask which configuration variables control learner navigation, side nav persistence, enhanced TOC, completion display, and default course homepage behavior.</li>
+      <li>Ask D2L to show every learner-facing content delivery mode in <code>mlritest.brightspace.com</code>, including New Learner Experience, New Content Experience/Lessons, enhanced TOC, and <code>/d2l/le/sequenceLauncher/</code>.</li>
+      <li>Ask which homepage widgets can be removed, reordered, role-scoped or replaced with custom widgets.</li>
+      <li>Ask which config variables control learner navigation, side nav persistence, enhanced TOC, completion display and the default course homepage.</li>
     </ul>
   </section>
 
@@ -696,7 +696,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
     <h2>LACE Learning Hub: Unified Dashboards</h2>
 
     <div class="note">
-      <strong>One learner-facing product, role-based views.</strong> LACE Learning Hub is not the operations console. Learners, managers, and program staff see different learning/reporting views in the same app; Brightspace Manager owns course/admin operations.
+      <strong>One learner-facing product, role-based views.</strong> Learners, managers and program staff see different views in the same app. Course and admin operations belong in Brightspace Manager, not here.
     </div>
 
     <div class="table-wrap">
@@ -708,7 +708,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
           <tr><td><strong>Learner</strong></td><td>My courses, progress, completion %, last visited, continue learning link.</td><td>Phase 1</td></tr>
           <tr><td><strong>Manager</strong></td><td>Team progress, overdue/incomplete training, cohort view.</td><td>Phase 3</td></tr>
           <tr><td><strong>Program staff</strong></td><td>Completion, equity, drop-off, content performance, survey/feedback signals.</td><td>Phase 3</td></tr>
-          <tr><td><strong>Admin/reporting</strong></td><td>Simple staff summaries and reporting views that support learning operations.</td><td>Phase 3</td></tr>
+          <tr><td><strong>Admin/reporting</strong></td><td>Simple staff summaries and reporting for learning operations.</td><td>Phase 3</td></tr>
         </tbody>
       </table>
     </div>
@@ -721,16 +721,16 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
         </thead>
         <tbody>
           <tr><td>Enrollments, completions, grades</td><td>Brightspace API</td><td>Learner home, reporting, completion records.</td></tr>
-          <tr><td>Last accessed / time in course</td><td>Brightspace, stored in Supabase for Learning Hub views</td><td>Dashboard speed and reporting.</td></tr>
-          <tr><td>Search, clicks, ratings, feedback</td><td>LACE Learning Hub / Supabase</td><td>Content improvement, evaluation, and content-gap detection.</td></tr>
+          <tr><td>Last accessed / time in course</td><td>Brightspace, cached in Supabase for Learning Hub views</td><td>Dashboard speed and reporting.</td></tr>
+          <tr><td>Search, clicks, ratings, feedback</td><td>LACE Learning Hub / Supabase</td><td>Content improvement, evaluation, content gaps.</td></tr>
           <tr><td>Role and audience rules</td><td>Brightspace roles + LACE policy</td><td>UPL guardrails and view permissions.</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3>MVP API Shape</h3>
-    <p>Minimum Phase 1 target: one endpoint, such as <code>/api/me/dashboard</code>, returns the learner's identity, enrolled courses, completion status, last activity, and Brightspace deep links.</p>
-    <p><strong>Production link rule:</strong> dashboard and wrapper links should point to official Brightspace topic URLs, not local files, so learner activity remains visible to Brightspace compliance and CLE reporting.</p>
+    <p>Phase 1 minimum: one endpoint, such as <code>/api/me/dashboard</code>, returning the learner's identity, enrolled courses, completion status, last activity and Brightspace deep links.</p>
+    <p><strong>Production link rule:</strong> dashboard and wrapper links point to official Brightspace topic URLs, not local files, so learner activity stays visible to Brightspace compliance and CLE reporting.</p>
 
     <h3>Dashboard Open Questions</h3>
     <ul class="task-list">
@@ -745,10 +745,8 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
     <h2>Brightspace Manager <span class="status in-progress">In progress</span></h2>
 
     <div class="tip">
-      <strong>Product role:</strong> Brightspace Manager is the command center for the platform build. It handles administrative operations, course building, sync checks, file management, and publishing workflows so the learner-facing LACE Learning Hub can stay simpler.
+      <strong>Product role:</strong> Brightspace Manager is the staff/admin workbench behind the Learning Hub. It is where we build, audit and maintain courses and integration data (admin operations, course building, sync checks, files, publishing), so the learner-facing Hub can stay simple.
     </div>
-
-    <p>Think of Brightspace Manager as the staff/admin workbench behind the Learning Hub. The Learning Hub remains the front door for learners, managers, and program views; Brightspace Manager is where LACE builds, audits, and maintains the courses and integration data that power that experience.</p>
 
     <div class="table-wrap">
       <table>
@@ -756,19 +754,19 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
           <tr><th>Area</th><th>What Brightspace Manager Owns</th><th>Why It Simplifies the Learning Hub</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Command center</strong></td><td>Connection health, sync status, API diagnostics, integrity checks, and admin alerts.</td><td>Keeps operational troubleshooting out of the learner-facing Hub.</td></tr>
-          <tr><td><strong>Course builder</strong></td><td>Draft courses, module/topic structure, wrapper previews, exports, and future publish-to-Brightspace flows.</td><td>Gives course creation a dedicated workflow instead of mixing authoring controls into the Hub.</td></tr>
-          <tr><td><strong>Course inventory</strong></td><td>Brightspace course offerings, files, content outline, launch URLs, and Supabase <code>learning_items</code> mapping.</td><td>Creates one place to verify that Brightspace, Supabase, and the Hub are aligned.</td></tr>
-          <tr><td><strong>Admin boundaries</strong></td><td>Least-privilege roles, write safeguards, audit trail, dry-run sync, and confirmation steps for destructive or publishing actions.</td><td>Lets the Hub expose only the simple staff summaries and reporting views most users need.</td></tr>
+          <tr><td><strong>Command center</strong></td><td>Connection health, sync status, API diagnostics, integrity checks, and admin alerts.</td><td>Keeps troubleshooting out of the learner-facing Hub.</td></tr>
+          <tr><td><strong>Course builder</strong></td><td>Draft courses, module/topic structure, wrapper previews, exports, and future publish-to-Brightspace flows.</td><td>Course authoring gets its own workflow instead of living in the Hub.</td></tr>
+          <tr><td><strong>Course inventory</strong></td><td>Brightspace course offerings, files, content outline, launch URLs, and Supabase <code>learning_items</code> mapping.</td><td>One place to check that Brightspace, Supabase and the Hub agree.</td></tr>
+          <tr><td><strong>Admin boundaries</strong></td><td>Least-privilege roles, write safeguards, audit trail, dry-run sync, and confirmation steps for destructive or publishing actions.</td><td>The Hub only shows the simple staff summaries and reports most users need.</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3>Boundary With Learning Hub</h3>
     <ul>
-      <li><strong>Learning Hub:</strong> learner discovery, resume, progress display, manager/program dashboards, notices, and team-facing reporting summaries.</li>
-      <li><strong>Brightspace Manager:</strong> course authoring, Brightspace operations, sync/write controls, file inspection, draft-to-export workflows, and technical admin checks.</li>
-      <li><strong>Brightspace:</strong> official LMS record for enrollments, completion, grades, access, certificates, and hosted course content.</li>
+      <li><strong>Learning Hub:</strong> discovery, resume, progress, manager/program dashboards, notices, team reporting summaries.</li>
+      <li><strong>Brightspace Manager:</strong> course authoring, Brightspace operations, sync/write controls, file inspection, draft-to-export, technical admin checks.</li>
+      <li><strong>Brightspace:</strong> official record for enrollments, completion, grades, access, certificates and hosted course content.</li>
     </ul>
   </section>
 
@@ -776,7 +774,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
     <h2>Phase 1: Connect to Brightspace <span class="status in-progress">In progress</span></h2>
 
     <div class="tip">
-      <strong>Phase 1 auth model:</strong> use 3-legged OAuth for logged-in user context and a non-human Service User / headless OAuth path for administrative data harvesting and background catalog sync. Brightspace admin setup comes first: Service User, least-privilege role, Org Unit enrollment, OAuth registration, JWKS URL, and scopes.
+      <strong>Phase 1 auth model:</strong> 3-legged OAuth for logged-in user context; a non-human Service User with headless OAuth for admin data harvesting and background catalog sync. Brightspace admin setup comes first (steps below).
     </div>
 
     <div class="table-wrap">
@@ -785,12 +783,12 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
           <tr><th>Work</th><th>Done When</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>OAuth / API auth</strong></td><td><span class="status in-progress">Hardening</span> Create Service User, assign least-privilege role, enroll required Org Units, register headless/server-to-server app, host JWKS URL, and verify the minimum required scopes.</td></tr>
-          <tr><td><strong>Core data pull</strong></td><td><span class="status in-progress">Partial</span> <code>whoami</code> works; course metadata route should validate Course Offering <code>6703</code>.</td></tr>
+          <tr><td><strong>OAuth / API auth</strong></td><td><span class="status in-progress">Hardening</span> The Service User production path below is done and the minimum scopes are verified.</td></tr>
+          <tr><td><strong>Core data pull</strong></td><td><span class="status in-progress">Partial</span> <code>whoami</code> works; course metadata route still needs to validate Course Offering <code>6703</code>.</td></tr>
           <tr><td><strong>Supabase catalog proof</strong></td><td><span class="status done">Working locally</span> <code>learning_items</code> table is readable through the Learning Hub API; operational inspection belongs in Brightspace Manager.</td></tr>
           <tr><td><strong>Learner dashboard</strong></td><td><code>/api/me/dashboard</code> powers learner home with progress and resume links.</td></tr>
-          <tr><td><strong>SSO / login</strong></td><td>Learner has a coherent login path across Brightspace and the Learning Hub.</td></tr>
-          <tr><td><strong>Wrapper bridge</strong></td><td>Optional API-backed progress/checkmarks can be layered onto the wrapper later.</td></tr>
+          <tr><td><strong>SSO / login</strong></td><td>One coherent login path across Brightspace and the Learning Hub.</td></tr>
+          <tr><td><strong>Wrapper bridge</strong></td><td>Optional: API-backed progress/checkmarks added to the wrapper later.</td></tr>
         </tbody>
       </table>
     </div>
@@ -802,7 +800,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
       <li><code>GET /api/auth/brightspace/start</code> begins the OAuth consent flow.</li>
       <li><code>GET /api/health/brightspace/whoami</code> confirms the authorized Brightspace user.</li>
       <li><code>GET /api/health/brightspace/course?orgUnitId=6703</code> validates Eviction Defense course metadata.</li>
-      <li><code>GET /api/me/dashboard</code> should return learner identity, role permissions, enrollment status, completion %, and Brightspace resume links.</li>
+      <li><code>GET /api/me/dashboard</code> (target) returns learner identity, role permissions, enrollment status, completion % and Brightspace resume links.</li>
     </ul>
 
     <h3>Service User Production Path</h3>
@@ -810,27 +808,27 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
       <li>Create the non-human Brightspace Service User. Do not bind production sync to a personal admin account.</li>
       <li>Create a least-privilege role such as <code>Learning Hub Sync Service</code> with read-only metadata permissions.</li>
       <li>Enroll the Service User in the Org Units it needs for catalog sync.</li>
-      <li>Register the production OAuth app in Manage Extensibility using Client Credentials if available.</li>
-      <li>Associate the app with the Service User and publish an HTTPS JWKS URL for JWT assertion verification.</li>
+      <li>Register the production OAuth app in Manage Extensibility, using Client Credentials if available.</li>
+      <li>Link the app to the Service User and publish an HTTPS JWKS URL for JWT assertion verification.</li>
       <li>Implement the Next.js token request with short-lived JWT client assertions and <code>grant_type=client_credentials</code>.</li>
     </ol>
 
     <h3>Brightspace Meeting Notes</h3>
     <ul>
-      <li><strong>Brightspace test site:</strong> the MLRI test tenant is live at <a href="https://mlritest.brightspace.com/d2l/login" target="_blank" rel="noopener">mlritest.brightspace.com</a>. Use it for API testing, native homepage cleanup, wrapper upload tests, sequence viewer tests, roles, enrollments, and completion criteria.</li>
-      <li><strong>Vanity URL / custom domain:</strong> D2L needs the desired vanity URL before they can provide DNS records. <em>Update July 2026: extended to August 2026 along with trainings and other wrap-up items.</em> Cutover checklist lives in <code>c:\dev\INTEGRATION-PLAYBOOK.md</code>.</li>
-      <li><strong>SSL option 1:</strong> preferred default unless IT objects. Let D2L manage the SSL certificate and renewal through AWS Certificate Manager; IT adds the D2L-provided validation CNAME for automatic renewal.</li>
-      <li><strong>SSL option 2:</strong> use only if MLRI already has a valid wildcard certificate and is willing to send D2L the certificate and private key, then own renewals and replacement before expiry.</li>
-      <li><strong>API specialist follow-up:</strong> D2L is working to bring in an implementation specialist for Service User, Client Credentials/JWKS, API version, endpoint, and scope questions.</li>
-      <li><strong>API version verification:</strong> confirm the LMS API versions required for Org Unit metadata and Content ToC, and whether current spike versions LP <code>1.49</code> and LE <code>1.82</code> are appropriate for MLRI's instance.</li>
-      <li><strong>LTI 1.3 readiness:</strong> review LTI Asset Processor and LTI 1.3 standards for anonymous marking and tool-readiness workflows.</li>
-      <li><strong>Anonymous marking:</strong> Brightspace can share anonymous assignment status with LTI tools through the LTI Asset Processor; confirm <code>d2l.Tools.System.Features.AnonymousMarking</code> before depending on it.</li>
-      <li><strong>Context Copy Notice:</strong> LTI tools can receive service endpoints before first launch in copied/destination courses, which helps tool-readiness workflows.</li>
+      <li><strong>Brightspace test site:</strong> the MLRI test tenant is live at <a href="https://mlritest.brightspace.com/d2l/login" target="_blank" rel="noopener">mlritest.brightspace.com</a>. Use it for API testing, native homepage cleanup, wrapper uploads, sequence viewer, roles, enrollments and completion criteria.</li>
+      <li><strong>Vanity URL / custom domain:</strong> D2L needs the vanity URL before they can provide DNS records. <em>Update July 2026: extended to August 2026 with trainings and other wrap-up items.</em> Cutover checklist: <code>c:\dev\INTEGRATION-PLAYBOOK.md</code>.</li>
+      <li><strong>SSL option 1:</strong> preferred unless IT objects. D2L manages the certificate and renewal through AWS Certificate Manager; IT adds the D2L-provided validation CNAME for automatic renewal.</li>
+      <li><strong>SSL option 2:</strong> only if MLRI already has a valid wildcard certificate and will send D2L the certificate and private key, then own renewals and replacement before expiry.</li>
+      <li><strong>API specialist follow-up:</strong> D2L is working to bring in an implementation specialist for Service User, Client Credentials/JWKS, API version, endpoint and scope questions.</li>
+      <li><strong>API version verification:</strong> confirm which LMS API versions Org Unit metadata and Content ToC need, and whether the spike's LP <code>1.49</code> and LE <code>1.82</code> suit MLRI's instance.</li>
+      <li><strong>LTI 1.3 readiness:</strong> review LTI Asset Processor and LTI 1.3 standards for anonymous marking and tool readiness.</li>
+      <li><strong>Anonymous marking:</strong> Brightspace can share anonymous assignment status with LTI tools via the LTI Asset Processor; confirm <code>d2l.Tools.System.Features.AnonymousMarking</code> before depending on it.</li>
+      <li><strong>Context Copy Notice:</strong> LTI tools can receive service endpoints before first launch in copied/destination courses, which helps tool readiness.</li>
       <li><strong>New reporting data sets:</strong> Brightspace Email Log BDS and Intelligent Agent Objects BDS may support future email and automation audit reporting.</li>
       <li><strong>Custom HTML login page:</strong> Brightspace supports upload/setup; build a sample before the next meeting.</li>
       <li><strong>Intelligent Agents:</strong> useful for email reminders and learner activity triggers.</li>
-      <li><strong>Community of Practice:</strong> possible mechanism for role-specific access in one shared space.</li>
-      <li><strong>May 21 D2L note:</strong> User Attributes, Learning Groups, manager access, and completion criteria should be planned together because they drive automation and reporting.</li>
+      <li><strong>Community of Practice:</strong> a possible way to give role-specific access in one shared space.</li>
+      <li><strong>May 21 D2L note:</strong> plan User Attributes, Learning Groups, manager access and completion criteria together, because they drive automation and reporting.</li>
     </ul>
   </section>
 
@@ -839,7 +837,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
 
     <div class="note"><strong>November 2026:</strong> still set up and in use, but idle until there is course content to work with.</div>
 
-    <p>A Brightspace Admin MCP is configured in Claude Code, giving direct Brightspace API access from the development environment. This lets us query real Brightspace data, prototype integrations, and build reports without leaving the editor. Current permissions are read-only for testing; write scopes will be added as use cases are validated.</p>
+    <p>A Brightspace Admin MCP in Claude Code gives direct Brightspace API access from the editor, for querying real data, prototyping integrations and building reports. Permissions are read-only for testing; write scopes get added as use cases are validated.</p>
 
     <h3>Current Permissions (Testing Scope)</h3>
     <div class="table-wrap">
@@ -864,32 +862,32 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
 
     <h3>Use Cases: Current Permissions</h3>
     <ul>
-      <li><strong>Compliance / completion tracking</strong> — query grade values and enrollment data to surface who is current vs. overdue on required trainings, broken down by org unit. Replaces manual admin pulls.</li>
-      <li><strong>Personalized Learning Hub home</strong> — pull a learner's active enrollments and in-progress grade data when they open LACE to power a "pick up where you left off" view with live Brightspace data.</li>
-      <li><strong>Cohort-based recommendations</strong> — use <code>enrollment:orgunit</code> and <code>organizations:organization</code> to surface what peers in the same role or department have completed.</li>
-      <li><strong>Data Hub export pipeline</strong> — bulk exports via <code>datahub:dataexports</code> into a lightweight data store for dashboards and reports without hitting the live API on every query.</li>
-      <li><strong>Grade-gated content unlocking</strong> — check whether a learner passed a prerequisite before surfacing advanced content in the Learning Hub.</li>
+      <li><strong>Compliance / completion tracking:</strong> query grade values and enrollments to show who is current vs. overdue on required trainings, by org unit. Replaces manual admin pulls.</li>
+      <li><strong>Personalized Learning Hub home:</strong> pull a learner's active enrollments and in-progress grades when they open LACE, for a live "pick up where you left off" view.</li>
+      <li><strong>Cohort-based recommendations:</strong> use <code>enrollment:orgunit</code> and <code>organizations:organization</code> to show what peers in the same role or department have completed.</li>
+      <li><strong>Data Hub export pipeline:</strong> bulk exports via <code>datahub:dataexports</code> into a lightweight data store, so dashboards and reports don't hit the live API on every query.</li>
+      <li><strong>Grade-gated content unlocking:</strong> check that a learner passed a prerequisite before showing advanced content in the Learning Hub.</li>
     </ul>
 
     <h3>Use Cases: With Write Permissions</h3>
     <ul>
-      <li><strong>Automated enrollment management</strong> — highest-value near-term target. New hire onboarding auto-enrolls staff into required courses by role or org unit; no admin touch needed. Role changes and departures trigger enrollment updates automatically.</li>
-      <li><strong>Grade writeback</strong> — Learning Hub assessments and scenario exercises post scores back to the Brightspace gradebook so everything lives in one place.</li>
-      <li><strong>Badge and award issuance</strong> — issue credentials or completion badges automatically when a learner finishes a Learning Hub pathway, visible in their Brightspace profile.</li>
-      <li><strong>Content creation pipelines</strong> — push policy updates or templated course content across multiple courses at once; useful for SOPs and compliance content updates.</li>
-      <li><strong>Targeted announcements</strong> — combine enrollment data with announcement write access to send role-specific communications (e.g. nursing staff who haven't completed a required course by a deadline).</li>
-      <li><strong>Competency and outcome tracking</strong> — map Learning Hub activities to Brightspace learning outcomes for a fuller picture of staff development beyond course completion.</li>
+      <li><strong>Automated enrollment management:</strong> highest-value near-term target. New hires are auto-enrolled in required courses by role or org unit with no admin step; role changes and departures update enrollments automatically.</li>
+      <li><strong>Grade writeback:</strong> Learning Hub assessments and scenario exercises post scores to the Brightspace gradebook.</li>
+      <li><strong>Badge and award issuance:</strong> automatically issue credentials or completion badges when a learner finishes a Learning Hub pathway, visible in their Brightspace profile.</li>
+      <li><strong>Content creation pipelines:</strong> push policy updates or templated content to many courses at once (SOPs, compliance content).</li>
+      <li><strong>Targeted announcements:</strong> combine enrollment data with announcement write access for role-specific messages (e.g. nursing staff who haven't completed a required course by a deadline).</li>
+      <li><strong>Competency and outcome tracking:</strong> map Learning Hub activities to Brightspace learning outcomes to track staff development beyond course completion.</li>
     </ul>
 
     <h3>File and Content Management</h3>
-    <p>The content API supports creating and updating course topics and modules, uploading files to course offerings, and managing SCORM/xAPI package imports. The raw "Manage Files" area has limited API coverage; bulk file reorganization stays manual. The practical pattern for pushing updated policy docs or SOPs across multiple courses: store the canonical file in SharePoint or Drive, then use the content API to update the relevant course topics on change.</p>
-    <p>For consistent course styling, use a course template with the CSS already applied rather than trying to set a custom CSS file per course via the API. Course creation via API can specify a template, which brings the styling along automatically.</p>
+    <p>The content API can create and update course topics and modules, upload files to course offerings, and import SCORM/xAPI packages. "Manage Files" has limited API coverage, so bulk file reorganization stays manual. To push updated policy docs or SOPs to many courses: keep the canonical file in SharePoint or Drive, and use the content API to update the course topics when it changes.</p>
+    <p>For consistent styling, use a course template with the CSS applied instead of setting a CSS file per course via the API. API course creation can specify a template, which brings the styling with it.</p>
   </section>
 
   <section class="guide-section" id="marlie-phase-2">
     <h2>Phase 2: Own Data Layer <span class="status not-started">Not started</span></h2>
 
-    <p>Brightspace remains the system of record for compliance data: enrollments, visits, completions, certificates, and CLE reporting. Supabase is the LACE experience layer for search queries, click paths, UX feedback, reporting tables/views, and content-improvement signals.</p>
+    <p>Brightspace stays the system of record for compliance data (enrollments, visits, completions, certificates, CLE reporting). Supabase is the LACE experience layer: search queries, click paths, UX feedback, reporting tables/views and content-improvement signals.</p>
 
     <div class="table-wrap">
       <table>
@@ -897,8 +895,8 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
           <tr><th>Build</th><th>Captures</th><th>Used For</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Supabase backend</strong></td><td>Synced Brightspace data plus LACE-native events.</td><td>Fast dashboard reads, reporting, and a clean split from compliance records.</td></tr>
-          <tr><td><strong>Search tracking</strong></td><td>Queries, no-result searches, clicked results.</td><td>Catalog improvement and content gaps, such as repeated searches for topics with no useful result.</td></tr>
+          <tr><td><strong>Supabase backend</strong></td><td>Synced Brightspace data plus LACE-native events.</td><td>Fast dashboard reads, reporting, clean split from compliance records.</td></tr>
+          <tr><td><strong>Search tracking</strong></td><td>Queries, no-result searches, clicked results.</td><td>Catalog improvement and content gaps (repeated searches with no useful result).</td></tr>
           <tr><td><strong>Engagement events</strong></td><td>Resume clicks, resource views, activity paths.</td><td>Drop-off and learner support signals.</td></tr>
           <tr><td><strong>Feedback</strong></td><td>Ratings, comments, survey responses.</td><td>Course iteration and grant/program evidence.</td></tr>
         </tbody>
@@ -910,7 +908,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
     <h2>Phase 3: Reporting &amp; Evaluation <span class="status in-progress">In progress</span></h2>
 
     <div class="note">
-      <strong>Definition underway:</strong> pilot success criteria, key LMS metrics, and the end-of-course survey are being scoped now on the Monday Data &amp; Evaluation board. The dashboard build below starts during the August wrap-up.
+      <strong>Definition underway:</strong> pilot success criteria, key LMS metrics and the end-of-course survey are being scoped on the Monday Data &amp; Evaluation board. The dashboard build starts during the August wrap-up.
     </div>
 
     <div class="table-wrap">
@@ -920,7 +918,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
         </thead>
         <tbody>
           <tr><td><strong>Learner</strong></td><td>What changed? What should I review or retake?</td><td>Dashboard notices and next actions.</td></tr>
-          <tr><td><strong>Manager</strong></td><td>Who is complete, stuck, overdue, or needs support? Who has manager access?</td><td>Team dashboard; Brightspace manager role required.</td></tr>
+          <tr><td><strong>Manager</strong></td><td>Who is complete, stuck, overdue or needs support? Who has manager access?</td><td>Team dashboard; Brightspace manager role required.</td></tr>
           <tr><td><strong>Program</strong></td><td>Where are learners dropping off? Which content works?</td><td>Course and cohort reporting.</td></tr>
           <tr><td><strong>Equity / population insights</strong></td><td>Who is completing training, and who is not?</td><td>Evaluation and stakeholder reporting.</td></tr>
         </tbody>
@@ -950,9 +948,9 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
 
     <h3>Reusable Takeaways</h3>
     <ul>
-      <li><strong>Competency-grounded outcomes:</strong> define what good performance looks like, not only what topics are covered.</li>
-      <li><strong>Practice evidence:</strong> connect skills and assessments to real-world legal practice.</li>
-      <li><strong>Outcome-to-assessment chain:</strong> goals, terms, objectives, rubrics, and completion criteria should line up.</li>
+      <li><strong>Competency-grounded outcomes:</strong> define what good performance looks like, not just topics covered.</li>
+      <li><strong>Practice evidence:</strong> tie skills and assessments to real legal practice.</li>
+      <li><strong>Outcome-to-assessment chain:</strong> goals, terms, objectives, rubrics and completion criteria line up.</li>
       <li><strong>Incremental improvement:</strong> map the current curriculum, find gaps, and improve without implying a full reboot.</li>
     </ul>
   </section>
@@ -971,31 +969,31 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
           <tr id="vanity-url">
             <td><strong>Vanity URL / custom domain</strong></td>
             <td>What should the learner-facing domain be, and who owns it?</td>
-            <td>Send D2L the desired vanity URL so they can return DNS records (extended to August 2026). Preferred SSL path is D2L-managed AWS Certificate Manager renewal unless MLRI IT requires using an existing wildcard certificate. Still blocked upstream on the official org/platform name decision.</td>
+            <td>Send D2L the vanity URL so they can return DNS records (extended to August 2026). Preferred SSL: D2L-managed AWS Certificate Manager renewal, unless MLRI IT requires an existing wildcard certificate. Blocked on the official org/platform name.</td>
             <td><span class="status blocked">Needs URL · due Aug 2026</span></td>
           </tr>
           <tr id="brightspace-test-site">
             <td><strong>Brightspace test site</strong></td>
             <td>What capabilities and configuration options are enabled in the test tenant?</td>
-            <td>The MLRI test site is live at <a href="https://mlritest.brightspace.com/d2l/login" target="_blank" rel="noopener">mlritest.brightspace.com</a>. Confirm it mirrors production tools, config variables, APIs, roles, learner content experiences, and future vanity URL behavior.</td>
+            <td>Live (see <a href="https://mlritest.brightspace.com/d2l/login" target="_blank" rel="noopener">mlritest.brightspace.com</a>). Confirm it mirrors production tools, config variables, APIs, roles, learner content experiences and future vanity URL behavior.</td>
             <td><span class="status in-progress">Live; validate config</span></td>
           </tr>
           <tr id="phase-1-auth-model">
             <td><strong>Phase 1 auth model</strong></td>
             <td>What identity should background Brightspace catalog sync use?</td>
-            <td>Use a dedicated Service User with a least-privilege role and headless/server-to-server OAuth for administrative data harvesting if D2L confirms support; keep 3-legged OAuth for logged-in user-context calls.</td>
+            <td>If D2L confirms support: a dedicated Service User with a least-privilege role and headless/server-to-server OAuth for admin data harvesting. Keep 3-legged OAuth for logged-in user calls.</td>
             <td><span class="status in-progress">Awaiting API specialist</span></td>
           </tr>
           <tr id="custom-login">
             <td><strong>Custom HTML login page</strong></td>
             <td>How branded and instructional should the login page be?</td>
-            <td>First learner-facing moment; test Brightspace upload constraints before launch.</td>
+            <td>First thing learners see; test Brightspace upload limits before launch.</td>
             <td><span class="status proposed">Open</span></td>
           </tr>
           <tr>
             <td><strong>Versioning threshold</strong></td>
             <td>When do we create a new Offering vs. edit in place?</td>
-            <td>Resolved. The full rule (minor edits in place; major changes create a new Offering) lives in <a href="team-wiki.html#versioning">Team Wiki &rarr; Versioning</a>.</td>
+            <td>Resolved: minor edits in place; major changes create a new Offering. Full rule: <a href="team-wiki.html#versioning">Team Wiki &rarr; Versioning</a>.</td>
             <td><span class="status done">Guidance set</span></td>
           </tr>
           <tr>
@@ -1007,19 +1005,19 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
           <tr id="sections-vs-new-offerings-for-cohorts">
             <td><strong>Sections vs. separate Offerings</strong></td>
             <td>How should cohorts, orgs, or scheduled runs be separated?</td>
-            <td>Affects enrollment management, reporting, and admin overhead.</td>
+            <td>Affects enrollment management, reporting and admin overhead.</td>
             <td><span class="status proposed">Open</span></td>
           </tr>
           <tr id="user-attributes-learning-groups">
             <td><strong>User Attributes and Learning Groups</strong></td>
             <td>Which attributes and groups are official, and which groups should be automatic vs. manual?</td>
-            <td>Map User Types and LegalServer fields such as Zip Code and Legal Problem Code to Brightspace User Attributes, then use those attributes to drive Learning Group membership.</td>
+            <td>Map User Types and LegalServer fields (e.g. Zip Code, Legal Problem Code) to Brightspace User Attributes, then use those attributes to drive Learning Group membership.</td>
             <td><span class="status proposed">Open</span></td>
           </tr>
           <tr id="completion-definition">
             <td><strong>Completion definition</strong></td>
             <td>For videos, is completion a visit, watched video, check-in, quiz, reflection, or manual mark-complete?</td>
-            <td>Brightspace may track visits/time, but that is not the same as verified video completion.</td>
+            <td>Brightspace may track visits/time, which is not verified video completion.</td>
             <td><span class="status proposed">Open</span></td>
           </tr>
           <tr id="audience-routing">
