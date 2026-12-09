@@ -87,10 +87,10 @@
     <h2>Executive Summary</h2>
 
     <div class="note">
-      <strong>LACE's default course model is custom HTML.</strong> Brightspace hosts, enrolls, tracks, and reports. The tools below are optional Brightspace-native options, not the primary course-authoring model.
+      <strong>LACE's default course model is custom HTML.</strong> Brightspace hosts, enrolls, tracks and reports. The tools below are optional, not the main way we build courses.
     </div>
 
-    <p>Use this page when deciding whether a native Brightspace feature is worth using for a specific activity: quizzes, surveys, discussions, assignments, checklists, email automation, or simple H5P interactions.</p>
+    <p>Use this page to decide whether a native Brightspace tool is worth using for a specific activity.</p>
 
     <div class="table-wrap">
       <table>
@@ -98,42 +98,42 @@
           <tr><th>Need</th><th>Default</th><th>Consider Native Brightspace When</th></tr>
         </thead>
         <tbody>
-          <tr><td>Course pages and activities</td><td>Custom HTML</td><td>The interaction must be graded or tracked by Brightspace directly.</td></tr>
-          <tr><td>Knowledge checks</td><td>Custom HTML or lightweight quiz</td><td>You need LMS-gradebook scoring, attempts, or item-level reporting.</td></tr>
+          <tr><td>Course pages and activities</td><td>Custom HTML</td><td>Brightspace must grade or track the interaction directly.</td></tr>
+          <tr><td>Knowledge checks</td><td>Custom HTML or lightweight quiz</td><td>You need gradebook scoring, attempts or item-level reporting.</td></tr>
           <tr><td>Reflection / feedback</td><td>Custom HTML or survey form</td><td>You need responses stored in Brightspace.</td></tr>
-          <tr><td>Discussion</td><td>Custom HTML prompt + team facilitation</td><td>You need Brightspace-hosted threaded discussion.</td></tr>
-          <tr><td>Completion records</td><td>Brightspace completion tracking</td><td>Always use the LMS record as the source of truth.</td></tr>
+          <tr><td>Discussion</td><td>Custom HTML prompt + team facilitation</td><td>You need threaded discussion hosted in Brightspace.</td></tr>
+          <tr><td>Completion records</td><td>Brightspace completion tracking</td><td>Always. The LMS record is the source of truth.</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="intro-card">
       <h4>What Is Brightspace?</h4>
-      <p style="margin-bottom:0;">Brightspace (made by D2L) is the platform where you build online and blended training modules. Learners enrolled in your trainings can watch videos, complete activities, read materials, and interact with each other — all in one place.</p>
+      <p style="margin-bottom:0;">Brightspace (by D2L) is the platform that hosts our online and blended trainings. Enrolled learners watch videos, do activities, read materials and talk with each other there.</p>
     </div>
 
     <div class="intro-card">
       <h4>What Is Creator+?</h4>
-      <p style="margin-bottom:0;">Creator+ is an upgrade that gives your organization access to <strong>H5P</strong> — a library of interactive content tools. With H5P you can embed questions inside videos, create drag-and-drop exercises, build flashcard decks, and more, all without any coding.</p>
+      <p style="margin-bottom:0;">Creator+ is an add-on that gives us <strong>H5P</strong>, a library of interactive tools: questions inside videos, drag-and-drop exercises, flashcards and more, with no coding.</p>
     </div>
 
     <div class="intro-card">
       <h4>How Training Is Organized in Brightspace</h4>
-      <p>For LACE's operating structure, use the Team Wiki hierarchy: Training Area, Program, Course Template, Course Offering, optional Section.</p>
+      <p>LACE uses the Team Wiki hierarchy: Training Area, Program, Course Template, Course Offering, optional Section. Inside a course:</p>
       <ul>
-        <li><strong>Training Modules</strong> — the top-level container for a topic (e.g., "Eviction Defense Fundamentals")</li>
-        <li><strong>Units / Sections</strong> — chapters or topic groupings within the module</li>
-        <li><strong>Content Items</strong> — the individual pieces: videos, readings, activities, and interactive exercises</li>
+        <li><strong>Training Modules</strong>: the top-level container for a topic (e.g., "Eviction Defense Fundamentals")</li>
+        <li><strong>Units / Sections</strong>: chapters within the module</li>
+        <li><strong>Content Items</strong>: the individual videos, readings and activities</li>
       </ul>
-      <p style="margin-bottom:0;">See the <a href="team-wiki.html#course-content-model">Course Content Model</a> for the source of truth.</p>
+      <p style="margin-bottom:0;">The <a href="team-wiki.html#course-content-model">Course Content Model</a> is the source of truth.</p>
     </div>
 
       <div class="tip">
-        Throughout this guide, participants are referred to as <strong>learners</strong> and outcomes as <strong>training completions</strong>.
+        This guide calls participants <strong>learners</strong> and outcomes <strong>training completions</strong>.
       </div>
 
       <div class="note">
-        <strong>Manage Files vs. Course Builder:</strong> deleting a file from Manage Files does not automatically remove the course outline item that pointed to it. If a page is retired, remove the file and the Course Builder/Content node. If the page is still used, overwrite the file instead of deleting it.
+        <strong>Manage Files vs. Course Builder:</strong> deleting a file from Manage Files does not remove the course outline item that points to it. To retire a page, remove both the file and the Course Builder/Content node. If the page is still in use, overwrite the file instead of deleting it.
       </div>
     </section>
 
@@ -143,55 +143,51 @@
   <section class="guide-section" id="navigating">
     <h2>Navigating to the Content Editor</h2>
 
-    <p>Before you can add any interactive elements, you need to open your training module and reach the content editor. All of the tools in this guide are accessed from there.</p>
+    <p>All the tools in this guide start from the content editor.</p>
 
     <h3>Opening a Training Module</h3>
     <ol class="steps">
-      <li>Log in to Brightspace at your organization's URL.</li>
-      <li>From your dashboard, click the name of the training module you want to edit.</li>
-      <li>Click the <strong>Content</strong> tab in the top navigation of the module.</li>
+      <li>Log in to Brightspace.</li>
+      <li>On your dashboard, click the training module.</li>
+      <li>Click the <strong>Content</strong> tab in the module's top navigation.</li>
     </ol>
 
     <div class="screenshot">
       <div class="label">Screenshot: Your training module dashboard and the Content tab</div>
-      <div class="hint">Show the module home page with the top navigation bar, highlighting the Content tab.</div>
+      <div class="hint">Module home page with the top navigation bar; highlight the Content tab.</div>
     </div>
 
     <h3>Opening the Content Editor</h3>
     <ol class="steps">
-      <li>In the content area, click <strong>New</strong> to create a new content item, or click the title of an existing item and then click the edit (pencil) icon.</li>
-      <li>The <strong>Content Editor</strong> opens — this is the toolbar-driven editing area where you build and format content.</li>
-      <li>The toolbar at the top of the editor is where you'll find the Insert menu and the H5P tools covered in the next section.</li>
+      <li>Click <strong>New</strong> to create a content item, or open an existing item and click the edit (pencil) icon.</li>
+      <li>The <strong>Content Editor</strong> opens. Its toolbar holds the Insert menu and the H5P tools.</li>
     </ol>
 
     <div class="screenshot">
       <div class="label">Screenshot: The Content Editor open with the toolbar visible</div>
-      <div class="hint">Show the full editor interface — toolbar at top, editing canvas below. Highlight the Insert option in the toolbar.</div>
+      <div class="hint">Full editor: toolbar at top, editing canvas below. Highlight Insert.</div>
     </div>
 
     <div class="note">
-      The exact appearance of the toolbar may vary slightly depending on your organization's Brightspace configuration and version. If something looks different from a screenshot, look for a similar button or label nearby.
+      The toolbar may look slightly different depending on our Brightspace version and settings. If it doesn't match a screenshot, look for a similar button nearby.
     </div>
   </section>
 
   <!-- ─────────────────────────────────────────────
-       3. H5P — OVERVIEW
+       3. H5P: OVERVIEW
   ────────────────────────────────────────────── -->
   <section class="guide-section" id="h5p">
     <h2>H5P Interactive Content <span class="badge">Creator+</span></h2>
 
-    <p><strong>H5P</strong> is a library of ready-made interactive activities you can embed directly into your training content. With Creator+, your organization has access to H5P at no additional cost.</p>
+    <p><strong>H5P</strong> is a library of ready-made interactive activities you embed in content. It is included with Creator+ at no extra cost.</p>
 
-    <p>H5P activities are well-suited for legal skills training because they:</p>
+    <p>Why it suits legal skills training:</p>
     <ul>
-      <li>Let learners engage with material actively, not just read or watch passively</li>
-      <li>Allow practice and self-checking without any grade pressure</li>
-      <li>Can be retaken as many times as an learner wants</li>
-      <li>Work on phones, tablets, and computers</li>
-      <li>Are built once and reusable across multiple training modules</li>
+      <li>Learners practice and self-check with no grade pressure</li>
+      <li>Learners can retake activities as often as they want</li>
+      <li>Works on phones, tablets and computers</li>
+      <li>Build once, reuse across modules</li>
     </ul>
-
-    <p>The following H5P activity types are covered in this guide:</p>
 
     <div class="table-wrap">
       <table>
@@ -205,23 +201,23 @@
         <tbody>
           <tr>
             <td><strong>Interactive Video</strong></td>
-            <td>Answer questions embedded at points in a video</td>
+            <td>Answer questions at set points in a video</td>
             <td>Video walkthroughs of procedures</td>
           </tr>
           <tr>
             <td><strong>Image Hotspots</strong></td>
-            <td>Click labeled spots on an image to reveal information</td>
+            <td>Click spots on an image to reveal information</td>
             <td>Annotating forms, diagrams, documents</td>
           </tr>
           <tr>
             <td><strong>Flashcards</strong></td>
-            <td>Flip through digital cards to review terms</td>
+            <td>Flip cards to review terms</td>
             <td>Legal vocabulary, key concepts</td>
           </tr>
           <tr>
             <td><strong>Drag and Drop</strong></td>
-            <td>Drag items to correct zones on a background</td>
-            <td>Matching, sorting, categorizing exercises</td>
+            <td>Drag items to the right zones</td>
+            <td>Matching, sorting, categorizing</td>
           </tr>
           <tr>
             <td><strong>Course Presentation</strong></td>
@@ -230,7 +226,7 @@
           </tr>
           <tr>
             <td><strong>Accordion</strong></td>
-            <td>Expand and collapse content sections</td>
+            <td>Expand and collapse sections</td>
             <td>Reference material, FAQs, procedures</td>
           </tr>
         </tbody>
@@ -244,15 +240,14 @@
   <section class="guide-section" id="h5p-how-to-insert">
     <h2>How to Insert an H5P Activity</h2>
 
-    <p>All H5P activities are added to content items using the same starting steps. The steps below get you to the H5P activity library, where you choose which type to create.</p>
+    <p>Every H5P type starts with these steps.</p>
 
     <ol class="steps">
-      <li>Open a content item in the <strong>Content Editor</strong> (see previous section).</li>
-      <li>Click <strong>Insert</strong> in the editor toolbar.</li>
-      <li>Select <strong>Insert Stuff</strong> from the dropdown menu.</li>
-      <li>In the window that opens, look for <strong>H5P</strong> in the list of options and click it.</li>
-      <li>Click <strong>Create New</strong> to build a new activity, or <strong>Add Existing</strong> to reuse one you've already made.</li>
-      <li>Choose the H5P activity type you want from the list (each type is covered in the sections below).</li>
+      <li>Open a content item in the <strong>Content Editor</strong>.</li>
+      <li>Click <strong>Insert</strong> in the toolbar, then <strong>Insert Stuff</strong>.</li>
+      <li>Click <strong>H5P</strong> in the window that opens.</li>
+      <li>Click <strong>Create New</strong>, or <strong>Add Existing</strong> to reuse an activity.</li>
+      <li>Choose the activity type.</li>
     </ol>
 
     <div class="screenshot">
@@ -261,16 +256,16 @@
 
     <div class="screenshot">
       <div class="label">Screenshot: The Insert Stuff dialog window with the H5P option visible</div>
-      <div class="hint">Show the full dialog with H5P highlighted or circled.</div>
+      <div class="hint">Full dialog with H5P circled.</div>
     </div>
 
     <div class="screenshot sm">
       <div class="label">Screenshot: The H5P activity type selection list</div>
-      <div class="hint">Show the list of H5P types learners can choose from (Interactive Video, Flashcards, etc.).</div>
+      <div class="hint">List of H5P types (Interactive Video, Flashcards, etc.).</div>
     </div>
 
     <div class="tip">
-      H5P activities you create are saved to a reusable library. Once you build a flashcard deck or interactive video, you can add it to any training module without rebuilding it. Use <strong>Add Existing</strong> to reuse a saved activity.
+      H5P activities are saved to a reusable library. Use <strong>Add Existing</strong> to add one to any module without rebuilding it.
     </div>
   </section>
 
@@ -281,46 +276,46 @@
     <h2>H5P: Interactive Video <span class="badge">Creator+</span></h2>
 
     <h3>What It Is</h3>
-    <p>A video with questions, notes, or clickable markers embedded at specific moments in the timeline. When the video reaches that point, it pauses and the learner must respond before it continues.</p>
+    <p>A video with questions, notes or markers at set moments. At each point the video pauses until the learner responds.</p>
 
     <h3>When to Use It</h3>
-    <p>Any time you have a training video and want to make sure learners are actively following along — for example, a video walkthrough of a client intake procedure with comprehension checks at key points.</p>
+    <p>When you want learners to follow a video actively, e.g., a client intake walkthrough with checks at key points.</p>
 
     <h3>How to Build One</h3>
     <ol class="steps">
-      <li>Follow the H5P insertion steps above and select <strong>Interactive Video</strong> from the activity list.</li>
-      <li>Add your video by uploading a file, or by pasting a video URL (YouTube, Vimeo, or a direct video link).</li>
-      <li>Click the <strong>+</strong> button on the video timeline to add an interaction at any moment in the video.</li>
-      <li>Choose the type of interaction:
+      <li>Insert H5P and select <strong>Interactive Video</strong>.</li>
+      <li>Upload a video or paste a URL (YouTube, Vimeo or a direct link).</li>
+      <li>Click <strong>+</strong> on the timeline to add an interaction at any moment.</li>
+      <li>Choose the type:
         <ul>
-          <li><strong>Multiple Choice Question</strong> — pause the video and present a question</li>
-          <li><strong>Fill in the Blank</strong> — learners complete a sentence or key phrase</li>
-          <li><strong>Text Overlay</strong> — display a note, key point, or definition</li>
-          <li><strong>Bookmark</strong> — add a labeled navigation marker (like a chapter marker)</li>
+          <li><strong>Multiple Choice Question</strong>: pause and ask a question</li>
+          <li><strong>Fill in the Blank</strong>: learners complete a sentence or phrase</li>
+          <li><strong>Text Overlay</strong>: show a note, key point or definition</li>
+          <li><strong>Bookmark</strong>: a labeled chapter marker</li>
         </ul>
       </li>
-      <li>Fill in your question text and answer choices. Mark the correct answer if applicable.</li>
-      <li>Optionally add feedback text for correct and incorrect answers.</li>
-      <li>Click <strong>Save</strong> when finished.</li>
+      <li>Enter the question and answers, and mark the correct answer.</li>
+      <li>Optionally add feedback for correct and incorrect answers.</li>
+      <li>Click <strong>Save</strong>.</li>
     </ol>
 
     <div class="screenshot">
       <div class="label">Screenshot: The Interactive Video editor showing the video timeline with the + button</div>
-      <div class="hint">Show the timeline bar at the bottom of the video editor and the + button used to add interactions.</div>
+      <div class="hint">Timeline bar and the + button.</div>
     </div>
 
     <div class="screenshot">
-      <div class="label">Screenshot: The interaction editor — adding a multiple choice question at a specific timestamp</div>
-      <div class="hint">Show the question text field, answer options, and the correct-answer selector.</div>
+      <div class="label">Screenshot: The interaction editor, adding a multiple choice question at a specific timestamp</div>
+      <div class="hint">Question text, answer options and correct-answer selector.</div>
     </div>
 
     <div class="screenshot">
-      <div class="label">Screenshot: How the pause-and-question appears to an learner during playback</div>
-      <div class="hint">Show the video paused with the question overlay visible on screen.</div>
+      <div class="label">Screenshot: How the pause-and-question appears to a learner during playback</div>
+      <div class="hint">Paused video with the question overlay.</div>
     </div>
 
     <div class="tip">
-      Keep embedded questions short and focused — one key concept per pause point. Two or three questions spread across a 10-minute video is usually the right balance. More than that can feel like an exam rather than a training.
+      One concept per pause. Two or three questions in a 10-minute video is usually right; more starts to feel like an exam.
     </div>
   </section>
 
@@ -331,42 +326,41 @@
     <h2>H5P: Image Hotspots <span class="badge">Creator+</span></h2>
 
     <h3>What It Is</h3>
-    <p>An image with clickable marker spots that reveal information when an learner clicks them. Each hotspot can display a short explanation, a definition, a link, or an image.</p>
+    <p>An image with clickable markers. Each one reveals a short explanation, definition, link or image.</p>
 
     <h3>When to Use It</h3>
-    <p>Annotating documents, forms, or diagrams — for example, a sample client intake form where each section has a hotspot explaining what information goes there and why it matters, or a courtroom layout explaining where each party stands.</p>
+    <p>Annotating documents, forms or diagrams, e.g., a sample intake form with a hotspot on each section explaining what goes there and why, or a courtroom layout showing where each party stands.</p>
 
     <h3>How to Build One</h3>
     <ol class="steps">
-      <li>Follow the H5P insertion steps and select <strong>Image Hotspots</strong> from the activity list.</li>
-      <li>Upload your background image (e.g., a sample form, a workflow diagram, or a document page).</li>
-      <li>Click anywhere on the image to place a hotspot marker at that location.</li>
+      <li>Insert H5P and select <strong>Image Hotspots</strong>.</li>
+      <li>Upload the background image (sample form, diagram, document page).</li>
+      <li>Click the image to place a hotspot.</li>
       <li>For each hotspot, fill in:
         <ul>
-          <li><strong>Header</strong> — a short label (e.g., "Client Name Field")</li>
-          <li><strong>Content</strong> — the explanation text that appears when clicked</li>
+          <li><strong>Header</strong>: a short label (e.g., "Client Name Field")</li>
+          <li><strong>Content</strong>: the text shown on click</li>
         </ul>
       </li>
-      <li>Optionally change the hotspot icon style (circle, plus, etc.) and color.</li>
-      <li>Repeat for each spot you want to annotate on the image.</li>
-      <li>Click <strong>Save</strong> when finished.</li>
+      <li>Optionally change the icon style and color.</li>
+      <li>Repeat, then click <strong>Save</strong>.</li>
     </ol>
 
     <div class="screenshot">
       <div class="label">Screenshot: The Image Hotspots editor with a background image loaded and hotspot markers placed</div>
-      <div class="hint">Show the image with two or three hotspot icons placed on it.</div>
+      <div class="hint">Image with two or three hotspots.</div>
     </div>
 
     <div class="screenshot">
-      <div class="label">Screenshot: The hotspot configuration panel — header and content fields for one hotspot</div>
+      <div class="label">Screenshot: The hotspot configuration panel: header and content fields for one hotspot</div>
     </div>
 
     <div class="screenshot">
-      <div class="label">Screenshot: How the image looks to an learner — with a hotspot popup open showing the explanation</div>
+      <div class="label">Screenshot: How the image looks to a learner, with a hotspot popup open</div>
     </div>
 
     <div class="tip">
-      Use Image Hotspots to make reference documents interactive. A sample retainer agreement or fee waiver form becomes a learning tool when learners can click each section to understand what it means and why it's there.
+      A sample retainer agreement or fee waiver form becomes a learning tool when learners can click each section to see what it means.
     </div>
   </section>
 
@@ -377,25 +371,24 @@
     <h2>H5P: Flashcards <span class="badge">Creator+</span></h2>
 
     <h3>What It Is</h3>
-    <p>A digital flashcard deck. Each card shows a term, question, or prompt on the front. The learner clicks to flip the card and see the definition, answer, or explanation on the back.</p>
+    <p>A digital deck. The front shows a term or question; the learner clicks to flip to the answer.</p>
 
     <h3>When to Use It</h3>
-    <p>Building vocabulary (legal terms, Latin phrases, statute names), reviewing procedural steps, or any situation where quick recall is useful. A "Client Rights" deck or "Common Intake Forms" deck can be referenced any time during the training program.</p>
+    <p>Vocabulary (legal terms, Latin phrases, statute names), procedural steps, anything that needs quick recall. A "Client Rights" or "Common Intake Forms" deck can stay available for the whole program.</p>
 
     <h3>How to Build One</h3>
     <ol class="steps">
-      <li>Follow the H5P insertion steps and select <strong>Flashcards</strong> from the activity list.</li>
-      <li>Enter a title for the deck (e.g., "Housing Law — Key Terms").</li>
-      <li>Click <strong>Add Card</strong> to create the first card.</li>
+      <li>Insert H5P and select <strong>Flashcards</strong>.</li>
+      <li>Enter a deck title (e.g., "Housing Law: Key Terms").</li>
+      <li>Click <strong>Add Card</strong>.</li>
       <li>For each card, enter:
         <ul>
-          <li><strong>Front text</strong> — the term, question, or prompt learners see first</li>
-          <li><strong>Back text</strong> — the definition, answer, or full explanation</li>
-          <li>Optionally upload an image to either side of the card</li>
+          <li><strong>Front text</strong>: the term or question</li>
+          <li><strong>Back text</strong>: the definition or answer</li>
+          <li>Optionally an image on either side</li>
         </ul>
       </li>
-      <li>Click <strong>Add Card</strong> again to continue adding cards to the deck.</li>
-      <li>Click <strong>Save</strong> when the deck is complete.</li>
+      <li>Keep clicking <strong>Add Card</strong> for more cards, then <strong>Save</strong>.</li>
     </ol>
 
     <div class="screenshot">
@@ -403,11 +396,11 @@
     </div>
 
     <div class="screenshot">
-      <div class="label">Screenshot: How the flashcard deck looks to an learner — a card showing the front, and the flip animation</div>
+      <div class="label">Screenshot: How the flashcard deck looks to a learner: a card front, and the flip animation</div>
     </div>
 
     <div class="tip">
-      Flashcard decks are a great "just-in-time" resource. Consider creating one for every major training topic and making it available throughout the program — not just during the module where the terms are introduced — so learners can revisit it whenever they need a refresher.
+      Make a deck for each major topic and keep it available for the whole program, not just the module that introduces the terms.
     </div>
   </section>
 
@@ -418,37 +411,37 @@
     <h2>H5P: Drag and Drop <span class="badge">Creator+</span></h2>
 
     <h3>What It Is</h3>
-    <p>An activity where learners drag labeled items and drop them into the correct zones on a background image or grid. Immediate feedback is shown when the activity is submitted.</p>
+    <p>Learners drag labeled items into the correct zones on an image or grid, and get feedback when they submit.</p>
 
     <h3>When to Use It</h3>
-    <p>Matching and sorting exercises — for example: matching the steps of an eviction proceeding to the correct timeline stage, sorting different types of evidence into admissible vs. inadmissible categories, or matching legal terms to their definitions.</p>
+    <p>Matching and sorting, e.g., eviction steps to timeline stages, evidence into admissible vs. inadmissible, or terms to definitions.</p>
 
     <h3>How to Build One</h3>
     <ol class="steps">
-      <li>Follow the H5P insertion steps and select <strong>Drag and Drop</strong> from the activity list.</li>
-      <li>Upload a background image, or choose a blank grid layout.</li>
-      <li>Define <strong>Drop Zones</strong> — click and drag on the background to draw the rectangular areas where items can be dropped. Label each zone.</li>
-      <li>Add <strong>Draggable Items</strong> — these are the items learners will drag. Each item can be a text label or an image.</li>
-      <li>Connect each draggable item to its correct drop zone (this tells Brightspace what the right answer is).</li>
-      <li>Set feedback messages for correct and incorrect responses (optional but helpful).</li>
-      <li>Click <strong>Save</strong> when finished.</li>
+      <li>Insert H5P and select <strong>Drag and Drop</strong>.</li>
+      <li>Upload a background image or choose a blank grid.</li>
+      <li>Draw <strong>Drop Zones</strong> by clicking and dragging on the background. Label each zone.</li>
+      <li>Add <strong>Draggable Items</strong> (text or images).</li>
+      <li>Connect each item to its correct zone. This sets the right answer.</li>
+      <li>Optionally add feedback for correct and incorrect answers.</li>
+      <li>Click <strong>Save</strong>.</li>
     </ol>
 
     <div class="screenshot">
-      <div class="label">Screenshot: The Drag and Drop editor — background image with drop zones drawn on it</div>
-      <div class="hint">Show the editor with a background image and at least two labeled drop zones visible.</div>
+      <div class="label">Screenshot: The Drag and Drop editor: background image with drop zones drawn on it</div>
+      <div class="hint">At least two labeled drop zones.</div>
     </div>
 
     <div class="screenshot">
-      <div class="label">Screenshot: The draggable items panel — adding text labels that learners will drag</div>
+      <div class="label">Screenshot: The draggable items panel, adding text labels that learners will drag</div>
     </div>
 
     <div class="screenshot">
-      <div class="label">Screenshot: How the completed activity looks to an learner before submitting</div>
+      <div class="label">Screenshot: How the completed activity looks to a learner before submitting</div>
     </div>
 
     <div class="tip">
-      Keep draggable items manageable — 6 to 10 is a good range. A very large set can become overwhelming and shifts the cognitive load from understanding to memorization. If you have more items to cover, break them into two separate activities.
+      Use 6 to 10 items. Larger sets turn into memorization; split them into two activities instead.
     </div>
   </section>
 
@@ -459,20 +452,20 @@
     <h2>H5P: Course Presentation <span class="badge">Creator+</span></h2>
 
     <h3>What It Is</h3>
-    <p>A slide-based presentation where each slide can contain text, images, videos, and embedded interactive H5P elements. Learners click through the slides at their own pace.</p>
+    <p>Slides that can hold text, images, video and embedded H5P activities. Learners click through at their own pace.</p>
 
     <h3>When to Use It</h3>
-    <p>Building a structured mini-module within a training — for example, a 10-slide overview of the eviction defense process with comprehension checks embedded in specific slides. Course Presentations let you combine explanatory content and practice in a single, self-contained activity.</p>
+    <p>A structured mini-module that mixes explanation and practice, e.g., a 10-slide overview of eviction defense with checks on some slides.</p>
 
     <h3>How to Build One</h3>
     <ol class="steps">
-      <li>Follow the H5P insertion steps and select <strong>Course Presentation</strong> from the activity list.</li>
-      <li>Use the slide panel on the left to add, reorder, and delete slides.</li>
-      <li>For each slide, use the toolbar to add text, images, video, and links.</li>
-      <li>To embed an interactive element on a slide, click the <strong>+</strong> button and choose an H5P type (e.g., Multiple Choice, Drag and Drop).</li>
-      <li>In the <strong>Navigation</strong> settings, choose whether learners can skip ahead freely or must complete each slide before moving on.</li>
-      <li>Add a summary slide at the end with key takeaways from the presentation.</li>
-      <li>Click <strong>Save</strong> when finished.</li>
+      <li>Insert H5P and select <strong>Course Presentation</strong>.</li>
+      <li>Add, reorder and delete slides in the left panel.</li>
+      <li>Use the toolbar to add text, images, video and links to each slide.</li>
+      <li>To embed an activity, click <strong>+</strong> and choose an H5P type (e.g., Multiple Choice, Drag and Drop).</li>
+      <li>In <strong>Navigation</strong> settings, choose whether learners can skip ahead or must complete each slide first.</li>
+      <li>End with a summary slide.</li>
+      <li>Click <strong>Save</strong>.</li>
     </ol>
 
     <div class="screenshot">
@@ -488,7 +481,7 @@
     </div>
 
     <div class="tip">
-      A Course Presentation works like a self-paced mini-lesson. It's ideal when you want a training experience that's more structured than a single video or reading, but less complex than a full module. Aim for 8–15 slides — enough to cover a topic thoroughly without becoming a lengthy lecture.
+      Use it when a single video or reading is too thin but a full module is too much. Aim for 8&ndash;15 slides.
     </div>
   </section>
 
@@ -499,23 +492,22 @@
     <h2>H5P: Accordion <span class="badge">Creator+</span></h2>
 
     <h3>What It Is</h3>
-    <p>A list of expandable content sections. Each item has a clickable header — learners click it to expand and read the content beneath. Collapsed sections stay hidden until clicked, keeping the page clean and scannable.</p>
+    <p>A list of sections that expand when the learner clicks the header. Collapsed sections keep the page short and easy to scan.</p>
 
     <h3>When to Use It</h3>
-    <p>Reference material, FAQs, step-by-step procedures for complex tasks, or any content where you want to organize a lot of information without overwhelming the reader at once. An Accordion is excellent for a "Procedures Reference" panel that learners can revisit throughout training.</p>
+    <p>Reference material, FAQs or step-by-step procedures, e.g., a "Procedures Reference" panel learners come back to throughout training.</p>
 
     <h3>How to Build One</h3>
     <ol class="steps">
-      <li>Follow the H5P insertion steps and select <strong>Accordion</strong> from the activity list.</li>
-      <li>Click <strong>Add Item</strong> to create your first section.</li>
+      <li>Insert H5P and select <strong>Accordion</strong>.</li>
+      <li>Click <strong>Add Item</strong>.</li>
       <li>For each item, fill in:
         <ul>
-          <li><strong>Title</strong> — the clickable header learners see (keep it short and descriptive)</li>
-          <li><strong>Content</strong> — the text that appears when the section is expanded; can include bullet lists, links, and images</li>
+          <li><strong>Title</strong>: the short clickable header</li>
+          <li><strong>Content</strong>: the expanded text; can include lists, links and images</li>
         </ul>
       </li>
-      <li>Repeat for each section you want to include.</li>
-      <li>Click <strong>Save</strong> when finished.</li>
+      <li>Repeat, then click <strong>Save</strong>.</li>
     </ol>
 
     <div class="screenshot">
@@ -523,12 +515,12 @@
     </div>
 
     <div class="screenshot">
-      <div class="label">Screenshot: How the Accordion looks to an learner — all panels collapsed, then one panel open</div>
-      <div class="hint">Consider two side-by-side screenshots: all collapsed, then one expanded.</div>
+      <div class="label">Screenshot: How the Accordion looks to a learner: all panels collapsed, then one open</div>
+      <div class="hint">Two side-by-side shots: all collapsed, then one expanded.</div>
     </div>
 
     <div class="tip">
-      Write Accordion headings as questions or action phrases — "What documents does the client need to bring?" or "Steps to file a motion" — so learners can scan the headers and expand only what they need right now.
+      Write headings as questions or actions ("What documents does the client need to bring?", "Steps to file a motion") so learners can open only what they need.
     </div>
   </section>
 
@@ -536,21 +528,20 @@
        4. QUIZZES
   ────────────────────────────────────────────── -->
   <section class="guide-section" id="quizzes">
-    <h2>Quizzes — Knowledge Checks</h2>
+    <h2>Quizzes: Knowledge Checks</h2>
 
     <div class="note">
-      In Brightspace this tool is called <strong>Quizzes</strong>, but for legal training purposes think of them as <strong>knowledge checks</strong> — low-pressure activities that help learners confirm their understanding. They do not need to count toward any score.
+      Brightspace calls this tool <strong>Quizzes</strong>. For our trainings, treat them as <strong>knowledge checks</strong>: low-pressure checks that don't need to count toward a score.
     </div>
 
-    <p>Knowledge checks work well after a video or reading to help learners confirm they absorbed the key points, before a training topic to gauge starting knowledge, or at the end of a module as a self-assessment.</p>
+    <p>Use them after a video or reading, before a topic to gauge starting knowledge, or at the end of a module as a self-assessment.</p>
 
     <h3>Creating a Knowledge Check</h3>
     <ol class="steps">
-      <li>Click <strong>Tools</strong> in the top navigation of your training module.</li>
-      <li>Select <strong>Quizzes</strong> from the dropdown.</li>
+      <li>Click <strong>Tools</strong> → <strong>Quizzes</strong> in the module's top navigation.</li>
       <li>Click <strong>New Quiz</strong>.</li>
-      <li>Give the quiz a descriptive name (e.g., "Intake Procedure — Knowledge Check").</li>
-      <li>Click <strong>Add/Edit Questions</strong> to begin adding questions.</li>
+      <li>Name it (e.g., "Intake Procedure: Knowledge Check").</li>
+      <li>Click <strong>Add/Edit Questions</strong>.</li>
     </ol>
 
     <div class="screenshot">
@@ -570,7 +561,7 @@
         <tbody>
           <tr>
             <td><strong>Multiple Choice</strong></td>
-            <td>Testing knowledge of a specific fact or concept; one correct answer</td>
+            <td>One correct answer about a fact or concept</td>
           </tr>
           <tr>
             <td><strong>True / False</strong></td>
@@ -578,19 +569,19 @@
           </tr>
           <tr>
             <td><strong>Multi-Select</strong></td>
-            <td>Questions where more than one answer can be correct</td>
+            <td>More than one correct answer</td>
           </tr>
           <tr>
             <td><strong>Short Answer</strong></td>
-            <td>Open-ended reflection prompts; learner types a free response</td>
+            <td>Open-ended reflection; learner types a response</td>
           </tr>
           <tr>
             <td><strong>Matching</strong></td>
-            <td>Connecting terms to definitions, or steps to outcomes</td>
+            <td>Terms to definitions, steps to outcomes</td>
           </tr>
           <tr>
             <td><strong>Ordering</strong></td>
-            <td>Arranging steps or events in the correct sequence</td>
+            <td>Putting steps or events in sequence</td>
           </tr>
         </tbody>
       </table>
@@ -598,15 +589,15 @@
 
     <h3>Adding a Question</h3>
     <ol class="steps">
-      <li>Click <strong>New</strong> → <strong>New Question</strong> → choose your question type.</li>
-      <li>Type the question in the <strong>Question Text</strong> field.</li>
-      <li>Add answer options. For multiple choice, check the box next to the correct answer.</li>
-      <li>Optionally add feedback text for correct and incorrect answers — this is shown to learners immediately after they respond and is a valuable teaching moment.</li>
+      <li>Click <strong>New</strong> → <strong>New Question</strong> → choose the type.</li>
+      <li>Type the question in <strong>Question Text</strong>.</li>
+      <li>Add answers. For multiple choice, check the correct one.</li>
+      <li>Optionally add feedback for correct and incorrect answers. Learners see it right after answering, so it is a good teaching moment.</li>
       <li>Click <strong>Save</strong>.</li>
     </ol>
 
     <div class="screenshot">
-      <div class="label">Screenshot: The question editor for a multiple choice question — question text, answer options, and correct-answer checkbox</div>
+      <div class="label">Screenshot: The question editor for a multiple choice question: question text, answer options, and correct-answer checkbox</div>
     </div>
 
     <div class="screenshot sm">
@@ -615,9 +606,9 @@
 
     <h3>Setting the Quiz as Ungraded</h3>
     <ol class="steps">
-      <li>In the quiz settings, click the <strong>Assessment</strong> tab.</li>
-      <li>Under <strong>Grade Item</strong>, select <strong>[None]</strong> — this removes the quiz from the gradebook entirely.</li>
-      <li>Alternatively, set the quiz to automatically award full credit on submission so learners aren't penalized for their answers.</li>
+      <li>In quiz settings, open the <strong>Assessment</strong> tab.</li>
+      <li>Set <strong>Grade Item</strong> to <strong>[None]</strong>. This removes the quiz from the gradebook.</li>
+      <li>Or set the quiz to award full credit on submission so answers don't count against learners.</li>
     </ol>
 
     <div class="screenshot sm">
@@ -626,8 +617,8 @@
 
     <h3>Allowing Unlimited Retakes</h3>
     <ol class="steps">
-      <li>In the quiz settings, click the <strong>Attempts</strong> tab.</li>
-      <li>Set <strong>Attempts Allowed</strong> to <strong>Unlimited</strong> so learners can retake the check as many times as they want.</li>
+      <li>In quiz settings, open the <strong>Attempts</strong> tab.</li>
+      <li>Set <strong>Attempts Allowed</strong> to <strong>Unlimited</strong>.</li>
       <li>Click <strong>Save and Close</strong>.</li>
     </ol>
 
@@ -636,7 +627,7 @@
     </div>
 
     <div class="tip">
-      Even when a quiz is ungraded, Brightspace still records completion. You can see which learners finished the knowledge check without assigning any score — useful for tracking engagement and identifying who may need follow-up.
+      Brightspace still records completion for ungraded quizzes, so you can see who finished and who may need follow-up.
     </div>
   </section>
 
@@ -644,23 +635,23 @@
        5. SURVEYS
   ────────────────────────────────────────────── -->
   <section class="guide-section" id="surveys">
-    <h2>Surveys — Feedback and Reflection Tools</h2>
+    <h2>Surveys: Feedback and Reflection Tools</h2>
 
-    <p>Surveys let you collect input from learners in a way that is separate from the quiz tool. Responses are typically anonymous or confidential, making surveys better for honest feedback.</p>
+    <p>Surveys collect learner input separately from quizzes. Responses can be anonymous, which helps people give honest feedback.</p>
 
-    <h4>Survey vs. Quiz — What's the Difference?</h4>
+    <h4>Survey vs. Quiz</h4>
     <ul>
-      <li>Quizzes have right and wrong answers. Surveys do not.</li>
-      <li>Surveys are better suited for gathering opinions, training evaluations, pre-training needs assessments, and open reflection prompts.</li>
-      <li>Survey results can be kept anonymous so individual learners' responses stay private.</li>
+      <li>Quizzes have right and wrong answers. Surveys don't.</li>
+      <li>Use surveys for opinions, training evaluations, needs assessments and open reflection.</li>
+      <li>Results can be anonymous so individual answers stay private.</li>
     </ul>
 
     <h3>Creating a Survey</h3>
     <ol class="steps">
       <li>Click <strong>Tools</strong> → <strong>Surveys</strong>.</li>
       <li>Click <strong>New Survey</strong>.</li>
-      <li>Enter a name (e.g., "Training Feedback — Eviction Defense Module").</li>
-      <li>Click <strong>Add/Edit Questions</strong> to start adding questions.</li>
+      <li>Name it (e.g., "Training Feedback: Eviction Defense Module").</li>
+      <li>Click <strong>Add/Edit Questions</strong>.</li>
     </ol>
 
     <div class="screenshot">
@@ -680,7 +671,7 @@
         <tbody>
           <tr>
             <td><strong>Likert / Rating Scale</strong></td>
-            <td>"How confident do you feel about advising a client on [topic]?" (rate 1–5)</td>
+            <td>"How confident do you feel about advising a client on [topic]?" (rate 1&ndash;5)</td>
           </tr>
           <tr>
             <td><strong>Short Answer</strong></td>
@@ -704,9 +695,9 @@
 
     <h3>Enabling Anonymous Responses</h3>
     <ol class="steps">
-      <li>In the survey settings, find the <strong>Responses</strong> section.</li>
+      <li>In survey settings, find the <strong>Responses</strong> section.</li>
       <li>Check <strong>Allow anonymous responses</strong>.</li>
-      <li>With this enabled, you can view aggregated results but not individual learners' answers.</li>
+      <li>You will then see combined results, not individual answers.</li>
     </ol>
 
     <div class="screenshot sm">
@@ -714,7 +705,7 @@
     </div>
 
     <div class="tip">
-      A short 3-to-5 question survey at the end of each training module takes learners less than two minutes and gives you data to continuously improve your trainings. Consider a "confidence before and after" question on a 1–5 scale — it's a simple way to demonstrate training impact over time.
+      A 3-to-5 question survey at the end of each module takes under two minutes. A "confidence before and after" question on a 1&ndash;5 scale is a simple way to show training impact over time.
     </div>
   </section>
 
@@ -724,22 +715,22 @@
   <section class="guide-section" id="discussions">
     <h2>Discussions</h2>
 
-    <p>Discussions give learners a space to post responses, ask questions, and learn from each other's approaches. Discussions in Brightspace are organized into <strong>Forums</strong> (broad topic containers) and <strong>Topics</strong> (the specific threads where learners post).</p>
+    <p>Discussions let learners post responses, ask questions and learn from each other. They are organized into <strong>Forums</strong> and <strong>Topics</strong>.</p>
 
     <h4>Forum vs. Topic</h4>
     <ul>
-      <li>A <strong>Forum</strong> is like a folder — it groups related discussion topics together.
+      <li>A <strong>Forum</strong> is a folder that groups related topics.
         <br><em>Example forum: "Case Scenario Practice"</em></li>
-      <li>A <strong>Topic</strong> is the actual discussion thread where learners write their posts.
-        <br><em>Example topic: "Module 2 — How would you handle this client interview situation?"</em></li>
+      <li>A <strong>Topic</strong> is the thread where learners post.
+        <br><em>Example topic: "Module 2: How would you handle this client interview situation?"</em></li>
     </ul>
 
     <h3>Creating a Forum</h3>
     <ol class="steps">
       <li>Click <strong>Tools</strong> → <strong>Discussions</strong>.</li>
       <li>Click <strong>New</strong> → <strong>New Forum</strong>.</li>
-      <li>Enter a forum name and a brief description so learners understand its purpose.</li>
-      <li>Click <strong>Save and Add Topic</strong> to immediately create the first topic within this forum.</li>
+      <li>Enter a name and a short description of its purpose.</li>
+      <li>Click <strong>Save and Add Topic</strong> to create the first topic.</li>
     </ol>
 
     <div class="screenshot">
@@ -753,18 +744,18 @@
     <h3>Creating a Discussion Topic</h3>
     <ol class="steps">
       <li>Inside a forum, click <strong>New Topic</strong>.</li>
-      <li>Enter the topic title (short) and a <strong>description / prompt</strong> — this is the text learners see before they post. Make the prompt specific and scenario-based.</li>
-      <li>Under <strong>Options</strong>, consider enabling:
+      <li>Enter a short title and a <strong>description / prompt</strong> (what learners see before posting). Make the prompt specific and scenario-based.</li>
+      <li>Under <strong>Options</strong>, consider:
         <ul>
-          <li><strong>"Require a post before reading replies"</strong> — learners must submit their own response before seeing what others wrote; this encourages original thinking</li>
-          <li><strong>"Allow anonymous posts"</strong> — creates a safer space for sensitive questions</li>
+          <li><strong>"Require a post before reading replies"</strong>: learners post their own answer before seeing others', which encourages original thinking</li>
+          <li><strong>"Allow anonymous posts"</strong>: a safer space for sensitive questions</li>
         </ul>
       </li>
       <li>Click <strong>Save and Close</strong>.</li>
     </ol>
 
     <div class="screenshot">
-      <div class="label">Screenshot: The New Topic form — title, prompt/description, and the Options panel</div>
+      <div class="label">Screenshot: The New Topic form: title, prompt/description, and the Options panel</div>
     </div>
 
     <div class="screenshot sm">
@@ -773,10 +764,9 @@
 
     <h3>Linking a Discussion to Your Training Content</h3>
     <ol class="steps">
-      <li>Open your training module's content area.</li>
-      <li>Click <strong>Add Existing Activities</strong>.</li>
-      <li>Select <strong>Discussions</strong> and choose the topic you created.</li>
-      <li>This adds a direct link to the discussion thread from within the training flow, so learners don't need to hunt for it.</li>
+      <li>Open the module's content area.</li>
+      <li>Click <strong>Add Existing Activities</strong> → <strong>Discussions</strong> and choose the topic.</li>
+      <li>Learners now get a direct link to the thread inside the training flow.</li>
     </ol>
 
     <div class="screenshot sm">
@@ -785,14 +775,14 @@
 
     <h3>Facilitation Tips</h3>
     <ul>
-      <li>Post a short opening message in the thread to model the tone and depth you're looking for.</li>
-      <li>Set up email notifications so you're alerted when someone posts — this lets you respond quickly, which signals to learners that engagement is valued.</li>
-      <li>Respond to at least a few posts publicly to validate contributions and add nuance.</li>
-      <li>Use the <strong>Moderate Posts</strong> setting if you want to review posts before they're visible to others.</li>
+      <li>Post a short opening message to model the tone and depth you want.</li>
+      <li>Turn on email notifications so you can reply quickly.</li>
+      <li>Reply publicly to a few posts to acknowledge contributions and add nuance.</li>
+      <li>Use <strong>Moderate Posts</strong> to review posts before others see them.</li>
     </ul>
 
     <div class="tip">
-      A scenario-based discussion prompt — "Read this client intake situation and post what you would do first, and why" — is one of the most effective activities for legal skills training. It surfaces different approaches, creates peer learning, and gives you insight into where learners need more support.
+      Scenario prompts work well for legal skills training, e.g., "Read this client intake situation and post what you would do first, and why." They surface different approaches and show you where learners need more support.
     </div>
   </section>
 
@@ -802,13 +792,13 @@
   <section class="guide-section" id="assignments">
     <h2>Assignments and Reflections</h2>
 
-    <p>In Brightspace, the <strong>Assignments</strong> tool (also called the Assignment Dropbox) is where learners submit work. For legal training purposes, "work" usually means a reflection, a written response to a scenario, or a practice document — not homework in the traditional sense.</p>
+    <p>The <strong>Assignments</strong> tool (also called the Assignment Dropbox) is where learners submit work. For our trainings that usually means a reflection, a written response to a scenario, or a practice document.</p>
 
     <h3>Creating an Assignment</h3>
     <ol class="steps">
       <li>Click <strong>Tools</strong> → <strong>Assignments</strong>.</li>
       <li>Click <strong>New Assignment</strong>.</li>
-      <li>Enter an assignment name and write clear instructions in the description field. Tell learners exactly what you're asking them to submit and how long it should be.</li>
+      <li>Enter a name and clear instructions: what to submit and how long it should be.</li>
       <li>Choose a submission type (see table below).</li>
       <li>Click <strong>Save and Close</strong>.</li>
     </ol>
@@ -818,7 +808,7 @@
     </div>
 
     <div class="screenshot">
-      <div class="label">Screenshot: The assignment editor — name field, instructions area, and submission type options</div>
+      <div class="label">Screenshot: The assignment editor: name field, instructions area, and submission type options</div>
     </div>
 
     <h3>Submission Types</h3>
@@ -834,19 +824,19 @@
         <tbody>
           <tr>
             <td><strong>File Submission</strong></td>
-            <td>Learners upload a Word document, PDF, or other file — good for draft memos, sample client letters, or practice pleadings</td>
+            <td>Upload a Word doc, PDF or other file: draft memos, sample client letters, practice pleadings</td>
           </tr>
           <tr>
             <td><strong>Text Submission</strong></td>
-            <td>Learners type directly in the browser — good for short reflections or written responses</td>
+            <td>Type in the browser: short reflections or written responses</td>
           </tr>
           <tr>
             <td><strong>Video/Audio Recording</strong></td>
-            <td>Learners record themselves — good for oral skills practice, such as a mock client explanation</td>
+            <td>Oral skills practice, such as a mock client explanation</td>
           </tr>
           <tr>
             <td><strong>On Paper / Observed in Person</strong></td>
-            <td>Record that a live skill demonstration was observed — useful for in-person components of a blended training</td>
+            <td>Record that a live skill demonstration was observed (in-person parts of blended training)</td>
           </tr>
         </tbody>
       </table>
@@ -858,9 +848,9 @@
 
     <h3>Setting the Assignment as Ungraded</h3>
     <ol class="steps">
-      <li>In the assignment settings, find the <strong>Assessment</strong> section.</li>
-      <li>Set the <strong>Grade Item</strong> to <strong>[None]</strong>.</li>
-      <li>Learners can still submit, and you can still read their submissions — there's simply no score attached.</li>
+      <li>In assignment settings, find the <strong>Assessment</strong> section.</li>
+      <li>Set <strong>Grade Item</strong> to <strong>[None]</strong>.</li>
+      <li>Learners can still submit and you can still read submissions; there is just no score.</li>
     </ol>
 
     <div class="screenshot sm">
@@ -868,11 +858,11 @@
     </div>
 
     <h3>Adding a Rubric (Optional)</h3>
-    <p>Even without a grade, a rubric helps learners understand what a quality reflection or submission looks like — it becomes a self-assessment checklist rather than a grading tool.</p>
+    <p>Without a grade, a rubric works as a self-assessment checklist that shows learners what good work looks like.</p>
     <ol class="steps">
       <li>In the assignment editor, scroll to <strong>Evaluation and Feedback</strong>.</li>
       <li>Click <strong>Add Rubric</strong>.</li>
-      <li>Select an existing rubric or click <strong>Create Rubric</strong> to build one.</li>
+      <li>Select an existing rubric or click <strong>Create Rubric</strong>.</li>
     </ol>
 
     <div class="screenshot sm">
@@ -880,7 +870,7 @@
     </div>
 
     <div class="tip">
-      A simple completion reflection — two to three sentences about one thing they learned and one thing they'll do differently — is low-barrier and creates a meaningful record of training engagement. It also helps learners consolidate their learning at the end of a module.
+      A short completion reflection (two or three sentences: one thing learned, one thing they'll do differently) is easy for learners and leaves a useful record of engagement.
     </div>
   </section>
 
@@ -890,16 +880,14 @@
   <section class="guide-section" id="checklists">
     <h2>Checklists</h2>
 
-    <p>A Checklist in Brightspace is a to-do list that learners can check off as they complete training items. It helps them track their own progress and gives them a clear view of what's required.</p>
-
-    <p>Checklists work well for multi-part training programs, new staff onboarding, and any compliance or certification training where completion tracking matters.</p>
+    <p>A Checklist is a to-do list learners tick off as they finish training items, so they can see what's required and track their progress. Good for multi-part programs, new staff onboarding, and compliance or certification training.</p>
 
     <h3>Creating a Checklist</h3>
     <ol class="steps">
       <li>Click <strong>Tools</strong> → <strong>Checklists</strong>.</li>
       <li>Click <strong>New Checklist</strong>.</li>
-      <li>Enter a checklist name (e.g., "New Staff Onboarding — Training Checklist").</li>
-      <li>Optionally add a description explaining how to use the checklist.</li>
+      <li>Name it (e.g., "New Staff Onboarding: Training Checklist").</li>
+      <li>Optionally add a description of how to use it.</li>
     </ol>
 
     <div class="screenshot">
@@ -907,18 +895,18 @@
     </div>
 
     <h3>Adding Categories and Items</h3>
-    <p>Checklists are organized by optional <strong>Categories</strong> (section headers) and <strong>Items</strong> (individual tasks).</p>
+    <p>Checklists have optional <strong>Categories</strong> (section headers) and <strong>Items</strong> (tasks).</p>
     <ol class="steps">
-      <li>Click <strong>Add Category</strong> to create a section header (e.g., "Week 1 — Core Modules," "Required Readings").</li>
+      <li>Click <strong>Add Category</strong> (e.g., "Week 1: Core Modules," "Required Readings").</li>
       <li>Click <strong>Add Item</strong> under a category.</li>
       <li>For each item, enter:
         <ul>
           <li>The item name (e.g., "Watch: Client Interview Overview Video")</li>
           <li>An optional due date</li>
-          <li>An optional description or link for more context</li>
+          <li>An optional description or link</li>
         </ul>
       </li>
-      <li>Repeat for all items across all categories.</li>
+      <li>Repeat for all items.</li>
     </ol>
 
     <div class="screenshot">
@@ -930,30 +918,30 @@
     </div>
 
     <h3>Linking Items to Content (Auto-Completion)</h3>
-    <p>You can connect a checklist item directly to a Brightspace content item so it checks off automatically when the learner completes that activity.</p>
+    <p>A checklist item can be linked to a content item so it checks off automatically when the learner completes it.</p>
     <ol class="steps">
-      <li>When adding or editing a checklist item, look for the <strong>Linked Object</strong> or <strong>Completion</strong> option.</li>
-      <li>Select the corresponding content item, quiz, or activity.</li>
-      <li>When the learner completes that item in the module, the checklist updates automatically — no manual checking required.</li>
+      <li>When adding or editing an item, find the <strong>Linked Object</strong> or <strong>Completion</strong> option.</li>
+      <li>Select the content item, quiz or activity.</li>
+      <li>The checklist then updates on its own when the learner completes that item.</li>
     </ol>
 
     <div class="screenshot sm">
-      <div class="label">Screenshot: The Linked Object option in the checklist item settings — connecting the item to a content activity</div>
+      <div class="label">Screenshot: The Linked Object option in the checklist item settings, connecting the item to a content activity</div>
     </div>
 
     <h3>How Learners Use the Checklist</h3>
     <ol class="steps">
-      <li>Link the checklist from your training module's content area using <strong>Add Existing Activities</strong> → <strong>Checklists</strong>.</li>
-      <li>Learners see the checklist with empty checkboxes they can mark off manually, or items that check automatically if linked.</li>
-      <li>Progress is visible to both learners and trainers.</li>
+      <li>Link the checklist in the module's content area with <strong>Add Existing Activities</strong> → <strong>Checklists</strong>.</li>
+      <li>Learners tick items manually, or linked items check automatically.</li>
+      <li>Learners and trainers can both see progress.</li>
     </ol>
 
     <div class="screenshot">
-      <div class="label">Screenshot: How the checklist appears to an learner — checkboxes next to each item, some checked</div>
+      <div class="label">Screenshot: How the checklist appears to a learner: checkboxes next to each item, some checked</div>
     </div>
 
     <div class="tip">
-      Pin the checklist at the top of your training module's content area. Many learners find it helpful to see the full scope of a training before they start, so they can plan when to complete each part. It also reduces the anxiety of not knowing "how much is left."
+      Pin the checklist at the top of the module's content area so learners see the full scope before they start and know how much is left.
     </div>
   </section>
 
@@ -962,8 +950,6 @@
   ────────────────────────────────────────────── -->
   <section class="guide-section" id="quick-reference">
     <h2>Quick Reference</h2>
-
-    <p>Use this table to quickly identify which tool to use and where to find it.</p>
 
     <div class="table-wrap">
       <table>
@@ -977,27 +963,27 @@
         <tbody>
           <tr>
             <td><strong>H5P: Interactive Video</strong></td>
-            <td>Questions embedded inside training videos</td>
+            <td>Questions inside training videos</td>
             <td>Content Editor → Insert → Insert Stuff → H5P</td>
           </tr>
           <tr>
             <td><strong>H5P: Image Hotspots</strong></td>
-            <td>Annotating forms, documents, and diagrams</td>
+            <td>Annotating forms, documents, diagrams</td>
             <td>Content Editor → Insert → Insert Stuff → H5P</td>
           </tr>
           <tr>
             <td><strong>H5P: Flashcards</strong></td>
-            <td>Legal vocabulary, key concepts, terminology review</td>
+            <td>Legal vocabulary and key concepts</td>
             <td>Content Editor → Insert → Insert Stuff → H5P</td>
           </tr>
           <tr>
             <td><strong>H5P: Drag and Drop</strong></td>
-            <td>Matching, sorting, and categorizing exercises</td>
+            <td>Matching and sorting</td>
             <td>Content Editor → Insert → Insert Stuff → H5P</td>
           </tr>
           <tr>
             <td><strong>H5P: Course Presentation</strong></td>
-            <td>Self-paced slide-based mini-modules with embedded activities</td>
+            <td>Self-paced slide mini-modules with activities</td>
             <td>Content Editor → Insert → Insert Stuff → H5P</td>
           </tr>
           <tr>
@@ -1012,12 +998,12 @@
           </tr>
           <tr>
             <td><strong>Surveys</strong></td>
-            <td>Training feedback, evaluations, reflection prompts</td>
+            <td>Feedback, evaluations, reflection prompts</td>
             <td>Tools → Surveys</td>
           </tr>
           <tr>
             <td><strong>Discussions</strong></td>
-            <td>Scenario-based practice, peer learning, Q&amp;A</td>
+            <td>Scenario practice, peer learning, Q&amp;A</td>
             <td>Tools → Discussions</td>
           </tr>
           <tr>
@@ -1027,7 +1013,7 @@
           </tr>
           <tr>
             <td><strong>Checklists</strong></td>
-            <td>Tracking training completion, onboarding steps</td>
+            <td>Tracking completion, onboarding steps</td>
             <td>Tools → Checklists</td>
           </tr>
         </tbody>
@@ -1035,7 +1021,7 @@
     </div>
 
     <div class="note">
-      The exact navigation paths may vary slightly based on your organization's Brightspace configuration. If you can't find a tool at the path listed, look for it under Tools or the module's course navigation bar, or contact your Brightspace administrator.
+      Paths may vary with our Brightspace settings. If a tool isn't where listed, check Tools or the module's navigation bar, or ask your Brightspace administrator.
     </div>
   </section>
 

@@ -107,19 +107,19 @@
   <h1>What We're Building</h1>
   <p class="page-subtitle">System architecture for the Legal Aid Training Hub (formerly LACE Learning Hub).</p>
 
-  <p>November 2026: learner login works with real Brightspace OAuth on the test site, and the team site requires login on every page. The catalog and dashboards are still sample data; the production Brightspace site is not live. Next: service-user sync, real catalog and dashboard data, and the pre-pilot hardening list ahead of the spring 2027 pilot. A native app shell around the Hub is planned for April/May 2027. See <a href="november-2026-status.html">November 2026 Status</a>.</p>
+  <p>November 2026: learner login works with real Brightspace OAuth on the test site, and the team site requires login on every page. The catalog and dashboards still use sample data, and the production Brightspace site is not live. Next: service-user sync, real catalog and dashboard data, and pre-pilot hardening before the spring 2027 pilot. A native app shell around the Hub is planned for April/May 2027. See <a href="november-2026-status.html">November 2026 Status</a>.</p>
   <ul>
     <li>Phase 0: Built</li>
     <li>Phase 1: Login live, service-user sync next</li>
-    <li>Phase 2: Planned — after RLS applied</li>
-    <li>Phase 3: Before / during spring 2027 pilot</li>
+    <li>Phase 2: Planned, after RLS is applied</li>
+    <li>Phase 3: Before or during the spring 2027 pilot</li>
   </ul>
 
   <section class="guide-section" id="real-now">
     <h2>What is real now</h2>
     <p class="arch-meta">Proof path as of May 26, 2026. Login has since been verified on the test site (July 2026).</p>
     <p>
-      The architecture has moved from planning to a working local integration spike. The Learning Hub can read Supabase, complete Brightspace OAuth, call <code>whoami</code>, read one known Brightspace course, inspect its content outline, and sync that course into Supabase.
+      We now have a working local prototype. The Learning Hub can read Supabase, complete Brightspace OAuth, call <code>whoami</code>, read a known Brightspace course and its content outline, and sync that course into Supabase.
     </p>
     <ol class="proof-list">
       <li>
@@ -140,7 +140,7 @@
       </li>
       <li>
         <strong>Course metadata</strong><span class="status done">Working</span>
-        <p>Course <code>6703</code> is the validation course for metadata sync into <code>learning_items</code>.</p>
+        <p>Course <code>6703</code> is the test course for syncing metadata into <code>learning_items</code>.</p>
       </li>
     </ol>
   </section>
@@ -148,27 +148,27 @@
   <section class="guide-section" id="simple-flow">
     <h2>Simple flow: Brightspace to Learning Hub to Supabase</h2>
     <p>
-      Brightspace remains the course and learner-auth system of record. The Learning Hub reads selected Brightspace data through secure server-side API routes, then stores the pieces we need for the Learning Hub experience in the shared Supabase project. Supabase Auth is reserved for Brightspace Manager staff/admin access.
+      Brightspace stays the system of record for courses and learner login. The Learning Hub reads selected Brightspace data through server-side API routes and stores what it needs in the shared Supabase project. Supabase Auth is only for Brightspace Manager staff/admin access.
     </p>
     <ol class="arch-grid-3 flow-steps">
       <li class="home-panel">
         <h3>Brightspace</h3>
         <p class="arch-meta">System of record</p>
-        <p>Courses, modules, topics, enrollments, completion rules, and learner activity that Brightspace already manages.</p>
+        <p>Courses, modules, topics, enrollments, completion rules and learner activity.</p>
       </li>
       <li class="home-panel">
         <h3>Learning Hub</h3>
         <p class="arch-meta">Experience layer</p>
-        <p>Our custom front end and API layer. Learner sign-in should come through Brightspace; the Hub requests approved Brightspace data and presents learner, manager, and program/reporting views.</p>
+        <p>Our custom front end and API layer. Learners sign in through Brightspace. The Hub pulls approved Brightspace data and shows learner, manager and program/reporting views.</p>
       </li>
       <li class="home-panel">
         <h3>Supabase</h3>
         <p class="arch-meta">Custom data layer</p>
-        <p>Shared project for Learning Hub and Brightspace Manager data: synced catalog records, search behavior, feedback, future reporting support, and Manager staff/admin auth.</p>
+        <p>Shared by the Learning Hub and Brightspace Manager: synced catalog records, search behavior, feedback, later reporting, and Manager staff/admin login.</p>
       </li>
     </ol>
     <p>
-      Current proof: OAuth works and Brightspace course/content reads work. Validation focuses on syncing Course <code>6703</code> metadata into <code>learning_items</code> with production-ready terminology and route hardening.
+      Next validation step: sync Course <code>6703</code> metadata into <code>learning_items</code> with production-ready naming and hardened routes.
     </p>
   </section>
 
@@ -181,7 +181,7 @@
       <ul class="items">
         <li>
           <strong>Course Template Package</strong>
-          <p>Shared config, nav, styles — single source in course-config.js</p>
+          <p>Shared config, nav and styles, all from course-config.js</p>
           <p class="tags">brightspace-courses · No API</p>
         </li>
         <li>
@@ -208,7 +208,7 @@
       <ul class="items">
         <li>
           <strong>Brightspace API Auth</strong>
-          <p>3-legged OAuth works locally; production sync hardens around Service User/headless OAuth</p>
+          <p>3-legged OAuth works locally; production sync will use Service User/headless OAuth</p>
           <p class="tags">OAuth 2.0 · June</p>
         </li>
         <li>
@@ -223,7 +223,7 @@
         </li>
         <li>
           <strong>SSO / Auth</strong>
-          <p>Use Brightspace for Learning Hub learner auth; use Service User/headless OAuth for data harvesting. Supabase Auth belongs to Brightspace Manager staff/admin access</p>
+          <p>Learners log in through Brightspace; Service User/headless OAuth pulls data. Supabase Auth is for Brightspace Manager staff/admin only</p>
           <p class="tags">SSO · Service User</p>
         </li>
       </ul>
@@ -231,7 +231,7 @@
 
     <div class="phase">
       <h3>Your Own Data Layer</h3>
-      <p class="arch-meta">Phase 2 · Planned — after RLS applied</p>
+      <p class="arch-meta">Phase 2 · Planned, after RLS is applied</p>
       <ul class="items">
         <li>
           <strong>Supabase Backend</strong>
@@ -277,7 +277,7 @@
         </li>
         <li>
           <strong>Population Insights</strong>
-          <p>Who's completing, who isn't, and why — by learner segment</p>
+          <p>Who completes, who doesn't, and why, by learner segment</p>
           <p class="tags">Equity · Mission</p>
         </li>
       </ul>
@@ -341,7 +341,7 @@
   <section class="guide-section" id="api-decisions">
     <h2>Brightspace API integration decisions</h2>
     <p>
-      Outcome: <a href="api-integration-architecture.html">API Integration Decisions</a> confirms Brightspace as the system of record and the Learning Hub as the learner-facing discovery layer.
+      From <a href="api-integration-architecture.html">API Integration Decisions</a>: Brightspace is the system of record; the Learning Hub is the learner-facing discovery layer.
     </p>
     <div class="arch-grid-3">
       <div class="home-panel">
@@ -375,10 +375,10 @@
   </section>
 
   <section class="guide-section" id="hub-views">
-    <h2>LACE Learning Hub — one app, role-based views</h2>
+    <h2>LACE Learning Hub: one app, role-based views</h2>
     <p>
       Dashboards are built <strong>into LACE Learning Hub</strong>, not as separate Brightspace, Supabase, or Monday products.
-      A single API layer merges Brightspace + Supabase; each user sees only their role's screens.
+      One API layer merges Brightspace and Supabase; each user sees only their role's screens.
     </p>
 
     <div class="home-grid">
@@ -397,7 +397,7 @@
         <ul>
           <li>Team completion rates</li>
           <li>Gaps · last active</li>
-          <li>Scoped — not org-wide by default</li>
+          <li>Scoped, not org-wide by default</li>
         </ul>
       </div>
       <div class="home-panel">
