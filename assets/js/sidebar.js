@@ -381,9 +381,58 @@
     }, { passive: true });
   }
 
+  /* ── Stacked tables on small screens ──
+     On phones each row becomes a card (see .table-stack in styles.css).
+     Every cell gets its column header as data-label so the card can show
+     "Header: value" pairs. Tables without a header row are left alone. */
+  function initStackedTables() {
+    var tables = document.querySelectorAll('.table-wrap > table');
+    Array.prototype.forEach.call(tables, function (table) {
+      var headRow = table.tHead && table.tHead.rows[0];
+      if (!headRow) return;
+      var labels = Array.prototype.map.call(headRow.cells, function (th) {
+        return th.textContent.replace(/\s+/g, ' ').trim();
+      });
+      if (labels.length < 2) return;
+      Array.prototype.forEach.call(table.tBodies, function (tbody) {
+        Array.prototype.forEach.call(tbody.rows, function (row) {
+          var col = 0;
+          Array.prototype.forEach.call(row.cells, function (cell) {
+            if (labels[col] && !cell.hasAttribute('data-label')) cell.setAttribute('data-label', labels[col]);
+            col += cell.colSpan || 1;
+          });
+        });
+      });
+      table.parentNode.classList.add('table-stack');
+    });
+  }
+
+  /* Wide tables on desktop: show a soft edge on the side that has more
+     content, so it is clear the table scrolls. */
+  function initTableEdges() {
+    var wraps = Array.prototype.slice.call(document.querySelectorAll('.table-wrap'));
+    if (!wraps.length) return;
+    function edge(wrap) {
+      var max = wrap.scrollWidth - wrap.clientWidth;
+      wrap.classList.toggle('has-more-right', max > 1 && wrap.scrollLeft < max - 1);
+      wrap.classList.toggle('has-more-left', max > 1 && wrap.scrollLeft > 1);
+    }
+    wraps.forEach(function (wrap) {
+      edge(wrap);
+      wrap.addEventListener('scroll', function () { edge(wrap); }, { passive: true });
+    });
+    var t;
+    window.addEventListener('resize', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { wraps.forEach(edge); }, 150);
+    }, { passive: true });
+  }
+
   function boot() {
+    initStackedTables();
     init();
     initScrollRegions();
+    initTableEdges();
   }
 
   if (document.readyState === 'loading') {
