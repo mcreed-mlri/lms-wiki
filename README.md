@@ -8,6 +8,12 @@ This is the stable project memory: current status, open decisions, waiting items
 
 > **Naming (Nov 2026):** the learner platform is now the **Legal Aid Training Hub** ("Training Hub"). "LACE" remains the internal working name used in this wiki and in repo names. Related repos: `lms-discovery` (Training Hub), `brightspace-manager`, `pretrial-trial-skills`, `public-site`.
 
+## Which source wins
+
+The Training Hub repo (`lms-discovery`) is the authority for the Hub. Its code, docs, ADRs and the [Hub Design Overview](https://lms-discovery.vercel.app/wiki/) (served by the Hub at `/wiki/`, staff sign-in required) supersede this wiki. If a page here disagrees with them, follow `lms-discovery` and fix the wiki page. Brightspace stays the system of record for courses, enrollment and progress.
+
+Every page's sidebar ends with a **Training Hub** section (added by `assets/js/sidebar.js`) that links to the Design Overview and states this rule.
+
 ## Layout
 
 ```
