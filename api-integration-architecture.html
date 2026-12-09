@@ -56,16 +56,16 @@
 <main id="main">
 
   <h1>Brightspace Integration Architecture for the LACE Learning Hub</h1>
-  <p class="page-subtitle">Brightspace remains the official system of record. The LACE Learning Hub becomes a calmer, searchable learner-facing view that reads approved Brightspace data, stores searchable copies in Supabase, and sends learners back to Brightspace for official LMS activity.</p>
+  <p class="page-subtitle">Brightspace stays the official system of record. The LACE Learning Hub is a calmer, searchable view for learners: it reads approved Brightspace data, keeps searchable copies in Supabase, and sends learners back to Brightspace for official LMS activity.</p>
 
   <div class="note">
-    <strong>Source:</strong> summary of the Brightspace API meeting, a D2L API discussion with Ahmad and Amanda, captured June 2026. Implementation closeout wrap-up is extended to August 2026. Ahmad remains the technical contact for one-off Brightspace API questions after closeout.
+    <strong>Source:</strong> D2L API meeting with Ahmad and Amanda, June 2026. Implementation closeout is extended to August 2026. Ahmad stays the technical contact for one-off Brightspace API questions after closeout.
   </div>
 
   <section class="guide-section" id="core-decision">
     <h2>Build a read-mostly companion layer, not a replacement LMS.</h2>
-    <p>The D2L technical guidance confirmed that this architecture is supported: Brightspace can own courses, enrollments, completion, awards, and audit trails while the Learning Hub improves discovery, search, dashboards, and learner orientation.</p>
-    <p>For implementation, treat Supabase as an indexed cache and LACE-specific data layer. Do not let Supabase become the source of truth for official Brightspace records.</p>
+    <p>D2L confirmed this setup is supported: Brightspace owns courses, enrollments, completion, awards and audit trails, while the Learning Hub improves discovery, search, dashboards and learner orientation.</p>
+    <p>Treat Supabase as an indexed cache and LACE-specific data layer. Do not let it become the source of truth for official Brightspace records.</p>
   </section>
 
   <section class="guide-section" id="auth">
@@ -74,26 +74,26 @@
     <div class="home-grid">
       <div class="home-panel">
         <h3>Use a service account</h3>
-        <p>Create a dedicated Brightspace service user for background sync jobs and server-side API access. Do not bind the integration to Marlie's personal admin login.</p>
+        <p>Use it for background sync jobs and server-side API access. Do not tie the integration to Marlie's personal admin login.</p>
       </div>
       <div class="home-panel">
         <h3>Keep API calls server-side</h3>
-        <p>The Learning Hub should call Brightspace from trusted server routes or scheduled jobs. Learner browsers should not hold Brightspace integration secrets.</p>
+        <p>The Learning Hub calls Brightspace from trusted server routes or scheduled jobs. Integration secrets never go to learner browsers.</p>
       </div>
     </div>
   </section>
 
   <section class="guide-section" id="permissions">
     <h2>Scopes, Roles, and Org Unit Access</h2>
-    <p>Required scopes and permissions depend on the Brightspace endpoints used. The operating pattern is broad during testing, then least privilege before production.</p>
+    <p>Scopes and permissions depend on which endpoints we use. Pattern: broad access during testing, least privilege before production.</p>
     <ol class="steps">
       <li>Start with enough test access to validate org units, course offerings, content structure, users, and optional awards/completion reads.</li>
-      <li>Record the exact endpoints used by the Learning Hub.</li>
+      <li>Record the exact endpoints the Learning Hub uses.</li>
       <li>Before launch, remove unused scopes and role permissions.</li>
-      <li>Place the service user high enough in the Brightspace org structure that access cascades to the needed child org units and course offerings.</li>
+      <li>Place the service user high enough in the org structure that access cascades down to the child org units and course offerings it needs.</li>
     </ol>
     <div class="note">
-      <p><strong>Important inheritance note:</strong> D2L guidance confirmed that service user access at an upper org unit should cascade down, assuming the role and permissions are correct.</p>
+      <p><strong>Inheritance note:</strong> D2L confirmed that service user access at an upper org unit should cascade down, if the role and permissions are correct.</p>
     </div>
   </section>
 
@@ -112,12 +112,12 @@
         <tr>
           <td><strong>Brightspace APIs</strong></td>
           <td>Learner-facing search, catalog browsing, near-real-time sync, course structure, module/topic content, selected learner state.</td>
-          <td>Use APIs for the actual Learning Hub experience and scheduled refresh jobs.</td>
+          <td>Use for the Learning Hub itself and scheduled refresh jobs.</td>
         </tr>
         <tr>
           <td><strong>Brightspace Data Hub / datasets</strong></td>
-          <td>Reporting, analytics, historical exports, warehouse-style analysis, and large initial extracts.</td>
-          <td>Use Data Hub for initial bulk load and analytics/reporting. Differential updates are daily; full updates are weekly.</td>
+          <td>Reporting, analytics, historical exports and large initial extracts.</td>
+          <td>Use for the initial bulk load and reporting. Differential updates are daily; full updates are weekly.</td>
         </tr>
       </tbody>
     </table>
@@ -126,7 +126,7 @@
 
   <section class="guide-section" id="apis">
     <h2>API Areas for Version 1</h2>
-    <p>Keep the first implementation narrow. The first useful Learning Hub does not need every Brightspace object.</p>
+    <p>Keep version 1 narrow. It does not need every Brightspace object.</p>
     <div class="home-grid">
       <div class="home-panel">
         <h3>Org Units</h3>
@@ -138,11 +138,11 @@
       </div>
       <div class="home-panel">
         <h3>Content</h3>
-        <p>Module and topic structure so the Hub can preview what a course contains and improve discovery.</p>
+        <p>Module and topic structure, so the Hub can preview what a course contains.</p>
       </div>
       <div class="home-panel">
         <h3>Users, Awards, Completion</h3>
-        <p>Use users only where needed for personalization. Add awards/completion if v1 needs badges, certificates, or progress views. Avoid grade-heavy design unless MLRI needs it.</p>
+        <p>Use users only for personalization. Add awards/completion if v1 needs badges, certificates or progress views. Avoid grade-heavy design unless MLRI needs it.</p>
       </div>
     </div>
   </section>
@@ -151,23 +151,23 @@
     <h2>Sync Strategy</h2>
     <ol class="steps">
       <li>Run an initial bulk load, likely from Data Hub, to seed the local catalog and capture Brightspace internal IDs.</li>
-      <li>Store Brightspace IDs on Supabase records so future syncs compare stable identifiers instead of names or URLs.</li>
+      <li>Store Brightspace IDs on Supabase records so future syncs match on stable IDs, not names or URLs.</li>
       <li>Run scheduled incremental syncs for catalog, course, org unit, and content metadata.</li>
-      <li>Run nightly reconciliation to detect items that changed, disappeared from active views, or moved lifecycle state.</li>
-      <li>Only use more frequent syncs for data that must be fresh, such as awards or completion updates.</li>
+      <li>Run nightly reconciliation to catch items that changed, dropped out of active views, or changed lifecycle state.</li>
+      <li>Sync more often only for data that must be fresh, such as awards or completion.</li>
     </ol>
     <div class="note">
-      <p><strong>Practical cadence:</strong> nightly catalog/content refresh is enough for most discovery data. Completion or award data can refresh more frequently, around every 15-16 minutes, if the learner experience requires it.</p>
+      <p><strong>Practical cadence:</strong> nightly catalog/content refresh covers most discovery data. Completion or award data can refresh about every 15-16 minutes if learners need it.</p>
     </div>
   </section>
 
   <section class="guide-section" id="lifecycle">
     <h2>Course Lifecycle and Versioning</h2>
-    <p>Do not hard-delete local learning records just because a Brightspace course is no longer active. Course-like org units can be archived/restored; users are different and should be handled carefully if deleted.</p>
+    <p>Do not hard-delete local learning records just because a Brightspace course is no longer active. Course-like org units can be archived and restored. Users are different: handle deleted users carefully.</p>
     <div class="home-grid">
       <div class="home-panel">
         <h3>Local statuses</h3>
-        <p>Use statuses such as <code>active</code>, <code>archived</code>, <code>retired</code>, and <code>hidden_from_learners</code> to preserve history while controlling learner visibility.</p>
+        <p>Use statuses such as <code>active</code>, <code>archived</code>, <code>retired</code>, and <code>hidden_from_learners</code> to keep history while controlling what learners see.</p>
       </div>
       <div class="home-panel">
         <h3>Evergreen courses</h3>
@@ -182,7 +182,7 @@
       <li>Create the dedicated Brightspace service user and assign the right role at the right upper org unit.</li>
       <li>Confirm the production OAuth/app setup and document the owner for app registration, keys, JWKS, and rotation.</li>
       <li>Sync one known course offering end to end: org unit ID, course metadata, content outline, status, and launch URL.</li>
-      <li>Map synced fields into <code>learning_items</code> and related Supabase tables.</li>
+      <li>Map synced fields to <code>learning_items</code> and related Supabase tables.</li>
       <li>Build the nightly reconciliation job and log sync outcomes.</li>
       <li>Review endpoint usage and reduce scopes/permissions before production.</li>
     </ol>

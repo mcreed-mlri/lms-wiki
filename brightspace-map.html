@@ -10,12 +10,12 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#1E3A5F">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10151C">
-  <meta name="description" content="An interactive, expandable map of the Brightspace platform structure: organizational hierarchy, content and file management, users and permissions, developer and integration tools, and course design.">
+  <meta name="description" content="An expandable map of how Brightspace is structured: org hierarchy, content and files, users and permissions, integration tools, and course design.">
   <link rel="canonical" href="https://mcreed-mlri.github.io/lms-wiki/brightspace-map.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LACE Platform Wiki">
   <meta property="og:title" content="Brightspace Platform Map">
-  <meta property="og:description" content="An interactive, expandable map of how Brightspace is structured — built to replace the dense static diagram.">
+  <meta property="og:description" content="An interactive, expandable map of how Brightspace is structured. Replaces the old static diagram.">
   <meta property="og:url" content="https://mcreed-mlri.github.io/lms-wiki/brightspace-map.html">
   <meta property="og:image" content="https://mcreed-mlri.github.io/lms-wiki/assets/icons/icon.svg">
   <meta name="twitter:card" content="summary">
@@ -61,19 +61,19 @@
 <main id="main">
 
   <h1>Brightspace Platform Map</h1>
-  <p class="page-subtitle">A friendlier, click-to-explore version of how Brightspace is put together. Open a branch to see what lives inside it — nothing here is required reading top to bottom.</p>
+  <p class="page-subtitle">How Brightspace is put together. Open a branch to see what is inside it; no need to read top to bottom.</p>
 
   <section class="guide-section" id="overview">
     <h2>How to Read This Map</h2>
 
-    <p>Brightspace has a lot of moving parts, but they group into <strong>five branches</strong>. Start collapsed, open only the branch you care about, and each item carries a one-line plain-language explanation. This is for orientation — the <a href="team-wiki.html#org-hierarchy">Team Wiki</a> remains the source of truth for LACE's actual setup and naming.</p>
+    <p>Brightspace's parts group into <strong>five branches</strong>. Open the one you need; each item has a one-line explanation. This page is for orientation. The <a href="team-wiki.html#org-hierarchy">Team Wiki</a> is the source of truth for LACE's actual setup and naming.</p>
 
     <div class="tip">
-      <strong>One thing to keep straight:</strong> "Org" here means the Brightspace <em>course</em> structure — the site tree where courses live — not MLRI's staff org chart.
+      <strong>One thing to keep straight:</strong> "Org" here means the Brightspace <em>course</em> structure (the site tree where courses live), not MLRI's staff org chart.
     </div>
 
     <div class="note">
-      <strong>Vocabulary note:</strong> Brightspace's official default org-unit types are Organization, Department, Semester, Course Template, Course Offering, Group, and Section. LACE labels such as <em>Training Area</em> and <em>Program</em> are planning/catalog labels that may be implemented as Departments, custom org-unit types, or Learning Hub-side categories.
+      <strong>Vocabulary note:</strong> Brightspace's default org-unit types are Organization, Department, Semester, Course Template, Course Offering, Group, and Section. LACE labels like <em>Training Area</em> and <em>Program</em> are planning/catalog labels. They may end up as Departments, custom org-unit types, or Learning Hub categories.
     </div>
 
     <div class="bs-tree-controls">
@@ -96,12 +96,12 @@
         </summary>
         <div class="bs-body">
           <ul class="bs-leaves">
-            <li><strong>Org</strong> &mdash; the top-level site instance (MLRI).</li>
-            <li><strong>Training Area</strong> &mdash; broad catalog category, e.g. Legal Skills or Substantive Law.</li>
-            <li><strong>Program</strong> &mdash; a group of related course templates, e.g. Housing Law.</li>
-            <li><strong>Course Template</strong> &mdash; the version container that holds all runs of a course.</li>
-            <li><strong>Course Offering</strong> &mdash; the active, learner-facing course; enroll learners here.</li>
-            <li><strong>Section</strong> &mdash; optional subdivision for cohorts or scheduled runs.</li>
+            <li><strong>Org</strong>: the top-level site instance (MLRI).</li>
+            <li><strong>Training Area</strong>: broad catalog category, e.g. Legal Skills or Substantive Law.</li>
+            <li><strong>Program</strong>: a group of related course templates, e.g. Housing Law.</li>
+            <li><strong>Course Template</strong>: the version container that holds all runs of a course.</li>
+            <li><strong>Course Offering</strong>: the active, learner-facing course; enroll learners here.</li>
+            <li><strong>Section</strong>: optional subdivision for cohorts or scheduled runs.</li>
           </ul>
         </div>
       </details>
@@ -118,7 +118,7 @@
         </summary>
         <div class="bs-body">
           <ul class="bs-leaves">
-            <li><strong>Storage Layer</strong> &mdash; Manage Files, where the raw files actually live.</li>
+            <li><strong>Storage Layer</strong>: Manage Files, where the raw files actually live.</li>
           </ul>
           <details class="bs-group">
             <summary>
@@ -127,10 +127,10 @@
               <span class="bs-gloss">the outline that points at stored files</span>
             </summary>
             <ul class="bs-leaves">
-              <li><strong>Course Builder</strong> &mdash; maps outline nodes to files.</li>
-              <li><strong>Modules</strong> &mdash; unit-level organization of the outline.</li>
-              <li><strong>Topics</strong> &mdash; the individual content items learners open.</li>
-              <li><strong>HTML Templates</strong> &mdash; responsive web design for custom pages (LACE's default course model).</li>
+              <li><strong>Course Builder</strong>: maps outline nodes to files.</li>
+              <li><strong>Modules</strong>: unit-level organization of the outline.</li>
+              <li><strong>Topics</strong>: the individual content items learners open.</li>
+              <li><strong>HTML Templates</strong>: responsive web design for custom pages (LACE's default course model).</li>
             </ul>
           </details>
           <p class="bs-aside"><em>Retiring a page? Clean up both the stored file and the Content / Course Builder node that references it.</em></p>
@@ -155,9 +155,9 @@
               <span class="bs-gloss">who someone is and which courses they belong to</span>
             </summary>
             <ul class="bs-leaves">
-              <li><strong>User Attributes</strong> &mdash; profile metadata (useful for routing and reporting, with a controlled naming plan).</li>
-              <li><strong>Learning Groups</strong> &mdash; automation rules for grouping users.</li>
-              <li><strong>Classlist</strong> &mdash; the participants enrolled in a Course Offering.</li>
+              <li><strong>User Attributes</strong>: profile metadata (useful for routing and reporting, with a controlled naming plan).</li>
+              <li><strong>Learning Groups</strong>: automation rules for grouping users.</li>
+              <li><strong>Classlist</strong>: the participants enrolled in a Course Offering.</li>
             </ul>
           </details>
           <details class="bs-group">
@@ -167,10 +167,10 @@
               <span class="bs-gloss">what each kind of user is allowed to do</span>
             </summary>
             <ul class="bs-leaves">
-              <li><strong>Learner</strong> &mdash; standard access; takes the training.</li>
-              <li><strong>Instructor</strong> &mdash; course authoring and content editing.</li>
-              <li><strong>Manager</strong> &mdash; progress reporting and oversight.</li>
-              <li><strong>Administrator</strong> &mdash; full org-level access.</li>
+              <li><strong>Learner</strong>: standard access; takes the training.</li>
+              <li><strong>Instructor</strong>: course authoring and content editing.</li>
+              <li><strong>Manager</strong>: progress reporting and oversight.</li>
+              <li><strong>Administrator</strong>: full org-level access.</li>
             </ul>
           </details>
         </div>
@@ -182,7 +182,7 @@
           <span class="bs-caret" aria-hidden="true">&#8250;</span>
           <span>
             <span class="bs-title">Developer &amp; Integration Layer</span>
-            <span class="bs-gloss">Integration plumbing &mdash; used for LACE Learning Hub sync, external tools, service-user access, and approved API reads.</span>
+            <span class="bs-gloss">Integration plumbing: used for LACE Learning Hub sync, external tools, service-user access, and approved API reads.</span>
           </span>
           <span class="bs-count">6 items</span>
         </summary>
@@ -194,9 +194,9 @@
               <span class="bs-gloss">how external apps are registered and authorized</span>
             </summary>
             <ul class="bs-leaves">
-              <li><strong>Manage Extensibility</strong> &mdash; register apps that talk to Brightspace.</li>
-              <li><strong>OAuth 2.0</strong> &mdash; the security framework for that access.</li>
-              <li><strong>Authorization Scopes</strong> &mdash; the specific permissions an app is granted.</li>
+              <li><strong>Manage Extensibility</strong>: register apps that talk to Brightspace.</li>
+              <li><strong>OAuth 2.0</strong>: the security framework for that access.</li>
+              <li><strong>Authorization Scopes</strong>: the specific permissions an app is granted.</li>
             </ul>
           </details>
           <details class="bs-group">
@@ -206,9 +206,9 @@
               <span class="bs-gloss">the ways external tools and code connect in</span>
             </summary>
             <ul class="bs-leaves">
-              <li><strong>LTI Advantage</strong> &mdash; the standard for plugging in external tools.</li>
-              <li><strong>Integration Hub</strong> &mdash; deployment of those tools.</li>
-              <li><strong>Valence SDKs</strong> &mdash; API libraries (Java, Python) for custom code.</li>
+              <li><strong>LTI Advantage</strong>: the standard for plugging in external tools.</li>
+              <li><strong>Integration Hub</strong>: deployment of those tools.</li>
+              <li><strong>Valence SDKs</strong>: API libraries (Java, Python) for custom code.</li>
             </ul>
           </details>
         </div>
@@ -220,29 +220,29 @@
           <span class="bs-caret" aria-hidden="true">&#8250;</span>
           <span>
             <span class="bs-title">Course Design &amp; Navigation</span>
-            <span class="bs-gloss">Tools that shape the learner path. For LACE, custom HTML stays the default &mdash; reach for these only when they solve a specific need.</span>
+            <span class="bs-gloss">Tools that shape the learner path. For LACE, custom HTML stays the default; use these only when they solve a specific need.</span>
           </span>
           <span class="bs-count">4 items</span>
         </summary>
         <div class="bs-body">
           <ul class="bs-leaves">
-            <li><strong>Visual Table of Contents (TOC)</strong> &mdash; a visual index of the course outline.</li>
-            <li><strong>Creator+</strong> &mdash; dynamic interactive elements (H5P and more). See the <a href="brightspace-interactive-guide.html">Native Tools Reference</a>.</li>
-            <li><strong>Intelligent Agents</strong> &mdash; activity-based automation and nudges.</li>
-            <li><strong>Release Conditions</strong> &mdash; staged content paths that unlock as learners progress.</li>
+            <li><strong>Visual Table of Contents (TOC)</strong>: a visual index of the course outline.</li>
+            <li><strong>Creator+</strong>: dynamic interactive elements (H5P and more). See the <a href="brightspace-interactive-guide.html">Native Tools Reference</a>.</li>
+            <li><strong>Intelligent Agents</strong>: activity-based automation and nudges.</li>
+            <li><strong>Release Conditions</strong>: staged content paths that unlock as learners progress.</li>
           </ul>
         </div>
       </details>
 
     </div>
 
-    <p class="last-updated"><em>This map replaces the earlier static diagram. For LACE's real-world translation of each branch, see the <a href="team-wiki.html#brightspace-map">Team Wiki reference table</a>.</em></p>
+    <p class="last-updated"><em>Replaces the earlier static diagram. For how each branch applies to LACE, see the <a href="team-wiki.html#brightspace-map">Team Wiki reference table</a>.</em></p>
   </section>
 
 </main>
 
 <script>
-  /* Expand / collapse all + scroll-spy. Progressive enhancement —
+  /* Expand / collapse all + scroll-spy. Progressive enhancement:
      the tree is fully usable without this script. */
   (function () {
     var tree = document.getElementById('bs-full-tree');
