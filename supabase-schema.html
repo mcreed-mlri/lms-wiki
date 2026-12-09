@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Supabase Schema &mdash; LACE Platform</title>
+  <title>Supabase Schema - LACE Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -56,13 +56,13 @@
 
 <main id="main">
   <h1>Supabase Database Schema</h1>
-  <p class="page-subtitle">Planned table structure for the LACE Learning Hub's custom data layer, what each table owns, and what to stay conscious of as we build.</p>
+  <p class="page-subtitle">Planned tables for the LACE Learning Hub's custom data layer, what each one owns, and what to watch as we build.</p>
 
   <!-- CALLOUT BANNER -->
   <div class="sv-callout-banner">
     <div class="sv-callout-content">
       <h3>Interactive Schema Visualizer</h3>
-      <p>Explore our database structure using the interactive ER diagram. Inspect table details, check foreign key relationships, and generate copy-pasteable SQL scripts for DDL and Row-Level Security policies.</p>
+      <p>An interactive diagram of the tables and their foreign keys. It also generates copy-paste SQL for the tables and Row-Level Security policies.</p>
     </div>
     <a href="supabase-visualizer.html" class="sv-callout-btn">
       Open Visualizer &rarr;
@@ -74,13 +74,13 @@
     <h2>What this page covers</h2>
 
     <div class="intro-card">
-      <p>This is a planning document. Supabase is connected and one table (<code>learning_items</code>) is live in early form. The RLS hardening migration is written and pending application to production. The rest of the schema is designed but not yet built. Status labels on each section show where things stand. A unified setup script containing all table DDL and RLS policies is compiled in <a href="scripts/setup-supabase-schema.sql">scripts/setup-supabase-schema.sql</a> for easy database initialization.</p>
+      <p>Planning document. One table (<code>learning_items</code>) is live in early form. The RLS hardening migration is written but not yet applied to production. The rest is designed, not built. All table DDL and RLS policies are in <a href="scripts/setup-supabase-schema.sql">scripts/setup-supabase-schema.sql</a>.</p>
     </div>
 
-    <p>The LACE platform uses one shared Supabase project as its <strong>custom data layer</strong> across the Learning Hub and Brightspace Manager. Brightspace stays the system of record for learner authentication, courses, enrollments, completions, and grades. Supabase fills the gaps: staff/admin auth for Brightspace Manager, extended operational data, catalog records synced from Brightspace, engagement events, and learner feedback.</p>
+    <p>The Learning Hub and Brightspace Manager share one Supabase project as their <strong>custom data layer</strong>. Brightspace stays the system of record for learner login, courses, enrollments, completions and grades. Supabase holds everything else: staff/admin login for Brightspace Manager, a synced course catalog, engagement events and learner feedback.</p>
 
     <div class="note">
-      <strong>Current auth boundary:</strong> Supabase Auth is for <strong>Brightspace Manager</strong>, the staff/admin command center. Training Hub learner authentication comes from Brightspace (live on the test site since July 2026; a signed session cookie, not Supabase Auth). Both apps can still use the same Supabase project for shared data and backend services.
+      <strong>Current auth boundary:</strong> Supabase Auth is only for <strong>Brightspace Manager</strong> (the staff/admin app). Training Hub learners log in through Brightspace (live on the test site since July 2026, using a signed session cookie, not Supabase Auth).
     </div>
 
     <div class="table-wrap">
@@ -96,27 +96,27 @@
           </tr>
           <tr>
             <td><code>profiles</code></td>
-            <td>Extended user attributes beyond what Brightspace stores</td>
+            <td>User attributes Brightspace doesn't store</td>
             <td><span class="status proposed">Proposed</span></td>
           </tr>
           <tr>
             <td><code>events</code></td>
-            <td>Custom engagement analytics (search, navigation, time-on-page)</td>
+            <td>Engagement analytics (search, navigation, time-on-page)</td>
             <td><span class="status proposed">Proposed</span></td>
           </tr>
           <tr>
             <td><code>feedback</code></td>
-            <td>Learner ratings, content flags, and abandonment reasons from the in-hub micro-surveys</td>
+            <td>Ratings, content flags and abandonment reasons from in-hub micro-surveys</td>
             <td><span class="status proposed">Proposed</span></td>
           </tr>
           <tr>
             <td><code>survey_responses</code></td>
-            <td>Landing zone for Brightspace survey exports and 30/60-day follow-up surveys</td>
+            <td>Brightspace survey exports and 30/60-day follow-up surveys</td>
             <td><span class="status proposed">Proposed</span></td>
           </tr>
           <tr>
             <td><code>org_rosters</code></td>
-            <td>Hand-maintained target-population headcounts &mdash; the reach denominator</td>
+            <td>Hand-maintained target-population headcounts (the reach denominator)</td>
             <td><span class="status proposed">Proposed</span></td>
           </tr>
         </tbody>
@@ -124,17 +124,17 @@
     </div>
 
     <div class="note">
-      <strong>Metric definitions live elsewhere:</strong> every number the dashboards report is defined once (numerator, denominator, window) in <code>Brightspace-Manager/docs/planning/metrics-framework.md</code>. This page owns the tables; that file owns what gets computed from them.
+      <strong>Metric definitions live elsewhere:</strong> every dashboard number is defined once (numerator, denominator, window) in <code>Brightspace-Manager/docs/planning/metrics-framework.md</code>. This page owns the tables; that file owns what is computed from them.
     </div>
   </section>
 
   <!-- WHAT BELONGS WHERE -->
   <section class="guide-section" id="what-belongs-where">
     <h2>What belongs where</h2>
-    <p>The most important design question is not "what columns should a table have" but "does this even belong in Supabase or does Brightspace already own it?" Getting this boundary wrong means duplicating data, building sync logic you don't need, or storing something in the wrong system.</p>
+    <p>The first question for any data: does Brightspace already own it? Getting this wrong means duplicate data and sync code we don't need.</p>
 
     <div class="tip">
-      <strong>Rule of thumb:</strong> If Brightspace already tracks it authoritatively and you can read it via the API, don't store it in Supabase. Only sync what you need to shape or extend for the Learning Hub experience.
+      <strong>Rule of thumb:</strong> If Brightspace already tracks it authoritatively and we can read it through the API, don't store it in Supabase. Only sync what the Learning Hub needs to shape or extend.
     </div>
 
     <div class="table-wrap">
@@ -146,46 +146,46 @@
           <tr>
             <td>Course title, description, org unit ID</td>
             <td>Brightspace (synced to <code>learning_items</code>)</td>
-            <td>We need this in Supabase for search and catalog display without hitting the BS API on every page load</td>
+            <td>Needed for search and catalog display without calling the BS API on every page load</td>
           </tr>
           <tr>
             <td>Enrollments</td>
             <td>Brightspace only (for now)</td>
-            <td>BS is authoritative; read via API at request time. Only pull into Supabase if reporting latency becomes a real problem</td>
+            <td>BS is authoritative; read via API at request time. Copy into Supabase only if reporting latency becomes a real problem</td>
           </tr>
           <tr>
             <td>Completions and grades</td>
             <td>Brightspace only (for now)</td>
-            <td>Same reasoning. Don't duplicate unless there is a concrete reason</td>
+            <td>Same reasoning. Don't duplicate without a concrete reason</td>
           </tr>
           <tr>
             <td>User identity / login</td>
             <td>Brightspace for Learning Hub; Supabase Auth for Brightspace Manager</td>
-            <td>Training Hub learner login comes from Brightspace (live on the test site since July 2026). Brightspace Manager can use Supabase Auth for staff/admin access, with <code>profiles</code> or a manager-specific user table extending roles and permissions.</td>
+            <td>See the auth boundary above. Staff roles and permissions go in <code>profiles</code> or a manager-specific user table.</td>
           </tr>
           <tr>
             <td>What a user searched for</td>
             <td>Supabase <code>events</code></td>
-            <td>Brightspace does not capture this; it is purely Learning Hub behavior</td>
+            <td>Brightspace doesn't capture this; it only happens in the Learning Hub</td>
           </tr>
           <tr>
             <td>Content ratings and flags</td>
             <td>Supabase <code>feedback</code></td>
-            <td>Custom signal; Brightspace has no equivalent</td>
+            <td>Brightspace has no equivalent</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="note">
-      <strong>Open question:</strong> We do not yet know the full scope of what the Brightspace API can return reliably for our use cases. Before building sync logic for enrollments or completions, confirm what the API gives us and whether a real-time read is fast enough. Current integration status is tracked on <a href="mlri-architecture.html">LACE Architecture</a>.
+      <strong>Open question:</strong> before building sync for enrollments or completions, confirm what the Brightspace API reliably returns and whether a real-time read is fast enough. Integration status is on <a href="mlri-architecture.html">LACE Architecture</a>.
     </div>
   </section>
 
   <!-- LEARNING ITEMS -->
   <section class="guide-section" id="learning-items">
     <h2>learning_items <span class="status in-progress">Live (early)</span></h2>
-    <p>The catalog table. One row per Brightspace course offering. Synced by the Learning Hub's server-side sync route, not written directly by users. This is what catalog search and discovery pages query instead of hitting the Brightspace API on every request.</p>
+    <p>The catalog: one row per Brightspace course offering, written only by the Learning Hub's server-side sync route. Search and discovery pages read from here instead of calling the Brightspace API.</p>
 
     <div class="table-wrap">
       <table>
@@ -194,14 +194,14 @@
         </thead>
         <tbody>
           <tr><td><code>id</code></td><td><code>uuid</code></td><td>Supabase default primary key</td></tr>
-          <tr><td><code>bs_org_unit_id</code></td><td><code>bigint</code></td><td>Brightspace Org Unit ID; the stable foreign key back to BS. Used as the upsert key on sync</td></tr>
-          <tr><td><code>title</code></td><td><code>text</code></td><td>Course title from BS; used in search and catalog display</td></tr>
+          <tr><td><code>bs_org_unit_id</code></td><td><code>bigint</code></td><td>Brightspace Org Unit ID; the stable link back to BS and the upsert key on sync</td></tr>
+          <tr><td><code>title</code></td><td><code>text</code></td><td>Course title from BS</td></tr>
           <tr><td><code>description</code></td><td><code>text</code></td><td>Course description from BS; nullable</td></tr>
-          <tr><td><code>url</code></td><td><code>text</code></td><td>Learner-facing Brightspace URL for the course</td></tr>
-          <tr><td><code>topic_count</code></td><td><code>int</code></td><td>Number of content topics synced from BS structure; nullable until we confirm the API gives it reliably</td></tr>
+          <tr><td><code>url</code></td><td><code>text</code></td><td>Learner-facing Brightspace URL</td></tr>
+          <tr><td><code>topic_count</code></td><td><code>int</code></td><td>Number of content topics from the BS course structure; nullable until we confirm the API returns it reliably</td></tr>
           <tr><td><code>status</code></td><td><code>text</code></td><td><code>active</code>, <code>draft</code>, or <code>archived</code>; controls catalog visibility</td></tr>
-          <tr><td><code>synced_at</code></td><td><code>timestamptz</code></td><td>Last time this row was refreshed from BS</td></tr>
-          <tr><td><code>created_at</code></td><td><code>timestamptz</code></td><td>Auto-set by Supabase on first insert</td></tr>
+          <tr><td><code>synced_at</code></td><td><code>timestamptz</code></td><td>Last refresh from BS</td></tr>
+          <tr><td><code>created_at</code></td><td><code>timestamptz</code></td><td>Auto-set on first insert</td></tr>
         </tbody>
       </table>
     </div>
@@ -210,17 +210,17 @@
     <ul>
       <li>Read: any authenticated user (public catalog)</li>
       <li>Write: service role only, from the server-side sync route</li>
-      <li>No browser code should ever insert or update a catalog row directly</li>
+      <li>Browser code must never insert or update a catalog row</li>
     </ul>
   </section>
 
   <!-- PROFILES -->
   <section class="guide-section" id="profiles">
     <h2>profiles <span class="status proposed">Proposed</span></h2>
-    <p>Extended user data that Brightspace does not hold. For Brightspace Manager, staff/admin profile rows can be keyed to Supabase Auth users. For the Learning Hub, learner profile rows should link back to Brightspace identity instead of creating a separate learner login in Supabase.</p>
+    <p>User data Brightspace doesn't hold. Brightspace Manager staff/admin rows can be keyed to Supabase Auth users. Learning Hub learner rows link back to the Brightspace identity; don't create a separate learner login in Supabase.</p>
 
     <div class="note">
-      <strong>Design dependency:</strong> The Learning Group routing rules and user type matrix being worked out in <a href="user-attributes.html">User Attributes</a> map directly onto columns in this table. Build both in parallel rather than treating them as separate problems.
+      <strong>Design dependency:</strong> The Learning Group routing rules and user type matrix in <a href="user-attributes.html">User Attributes</a> map directly onto columns here. Design the two together.
     </div>
 
     <div class="table-wrap">
@@ -230,30 +230,30 @@
         </thead>
         <tbody>
           <tr><td><code>id</code></td><td><code>uuid</code></td><td>Matches <code>auth.users.id</code> exactly; not a separate key</td></tr>
-          <tr><td><code>bs_user_id</code></td><td><code>bigint</code></td><td>Brightspace user ID; links this profile to a BS learner record</td></tr>
-          <tr><td><code>email</code></td><td><code>text</code></td><td>Denormalized from Auth for convenience; keep it in sync with <code>auth.users</code></td></tr>
+          <tr><td><code>bs_user_id</code></td><td><code>bigint</code></td><td>Brightspace user ID; links the profile to a BS learner record</td></tr>
+          <tr><td><code>email</code></td><td><code>text</code></td><td>Copied from Auth for convenience; keep in sync with <code>auth.users</code></td></tr>
           <tr><td><code>org</code></td><td><code>text</code></td><td>Organization name (e.g., "Greater Boston Legal Services")</td></tr>
           <tr><td><code>license_status</code></td><td><code>text</code></td><td><code>licensed_attorney</code>, <code>paralegal</code>, <code>law_student</code>, <code>other_advocate</code></td></tr>
-          <tr><td><code>learning_group</code></td><td><code>text</code></td><td>Routing group assignment; drives what catalog content a user sees</td></tr>
+          <tr><td><code>learning_group</code></td><td><code>text</code></td><td>Routing group; drives which catalog content a user sees</td></tr>
           <tr><td><code>role</code></td><td><code>text</code></td><td>App role: <code>learner</code>, <code>manager</code>, or <code>admin</code></td></tr>
           <tr><td><code>updated_at</code></td><td><code>timestamptz</code></td><td>Last profile update</td></tr>
-          <tr><td><code>created_at</code></td><td><code>timestamptz</code></td><td>Auto-set by Supabase</td></tr>
+          <tr><td><code>created_at</code></td><td><code>timestamptz</code></td><td>Auto-set</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3>Access pattern</h3>
     <ul>
-      <li>A user can read and update their own row only (RLS: <code>auth.uid() = id</code>)</li>
-      <li>Admins can read all rows via a service role or an explicit admin policy</li>
-      <li><code>role</code> and <code>learning_group</code> should not be user-writable; set them via a controlled server-side function or the admin panel only</li>
+      <li>Users can read and update only their own row (RLS: <code>auth.uid() = id</code>)</li>
+      <li>Admins read all rows via the service role or an explicit admin policy</li>
+      <li>Users cannot write <code>role</code> or <code>learning_group</code>; set them only through a controlled server-side function or the admin panel</li>
     </ul>
   </section>
 
   <!-- EVENTS -->
   <section class="guide-section" id="events">
     <h2>events <span class="status proposed">Proposed</span></h2>
-    <p>Custom engagement analytics. Every meaningful action a learner takes in the Learning Hub that Brightspace does not capture: searches, catalog clicks, navigation paths, time-on-page, drop-off points. This is what eventually feeds the program evaluation and equity reporting phases.</p>
+    <p>Learner actions in the Learning Hub that Brightspace doesn't capture: searches, catalog clicks, navigation paths, time-on-page, drop-off points. Later feeds program evaluation and equity reporting.</p>
 
     <div class="table-wrap">
       <table>
@@ -262,35 +262,35 @@
         </thead>
         <tbody>
           <tr><td><code>id</code></td><td><code>uuid</code></td><td>Auto-generated</td></tr>
-          <tr><td><code>user_id</code></td><td><code>uuid</code></td><td>FK to <code>profiles.id</code>; nullable if you want anonymous event capture</td></tr>
-          <tr><td><code>event_type</code></td><td><code>text</code></td><td>Hub events: <code>search</code>, <code>catalog_click</code>, <code>course_start</code>, <code>page_exit</code>. Course-wrapper beacon events: <code>page_view</code>, <code>video_progress</code>, <code>session_heartbeat</code>. The full allowlist (with per-type allowed metadata keys) lives in <code>learning-hub/docs/planning/supabase-analytics.sql</code></td></tr>
+          <tr><td><code>user_id</code></td><td><code>uuid</code></td><td>FK to <code>profiles.id</code>; nullable to allow anonymous events</td></tr>
+          <tr><td><code>event_type</code></td><td><code>text</code></td><td>Hub events: <code>search</code>, <code>catalog_click</code>, <code>course_start</code>, <code>page_exit</code>. Course-wrapper beacon events: <code>page_view</code>, <code>video_progress</code>, <code>session_heartbeat</code>. The full allowlist (with allowed metadata keys per type) is in <code>learning-hub/docs/planning/supabase-analytics.sql</code></td></tr>
           <tr><td><code>item_id</code></td><td><code>uuid</code></td><td>FK to <code>learning_items.id</code>; nullable for non-course events like search</td></tr>
-          <tr><td><code>metadata</code></td><td><code>jsonb</code></td><td>Flexible payload: search query, time spent, clicked URL, etc. See the warning below before using this</td></tr>
+          <tr><td><code>metadata</code></td><td><code>jsonb</code></td><td>Flexible payload: search query, time spent, clicked URL, etc. Read the warning below first</td></tr>
           <tr><td><code>created_at</code></td><td><code>timestamptz</code></td><td>When the event fired</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="warning">
-      <strong>Be careful with the metadata column.</strong> JSONB is flexible, but anything stored here carries the same privacy obligations as any other column. Do not put names, email addresses, or anything beyond the user's <code>user_id</code> in the event payload. Before writing events from the frontend, agree on a list of allowed event types and their allowed metadata keys, and enforce those in the server-side route.
+      <strong>Be careful with the metadata column.</strong> It carries the same privacy obligations as any other column. Never put names, email addresses or any identifier other than <code>user_id</code> in the payload. Agree on allowed event types and metadata keys before the frontend writes events, and enforce them in the server-side route.
     </div>
 
     <div class="note">
-      <strong>Beacon events arrive anonymous.</strong> The course-wrapper beacon (in <code>brightspace-courses</code> templates) runs inside Brightspace, where the learner has no Supabase identity &mdash; those rows carry <code>item_id</code> and topic-level metadata only, with <code>user_id</code> null. Do not add <code>bs_user_id</code> to beacon payloads without legal sign-off on the user-attributes matrix.
+      <strong>Beacon events arrive anonymous.</strong> The course-wrapper beacon (in <code>brightspace-courses</code> templates) runs inside Brightspace, where the learner has no Supabase identity. Those rows carry only <code>item_id</code> and topic-level metadata, with <code>user_id</code> null. Do not add <code>bs_user_id</code> to beacon payloads without legal sign-off on the user-attributes matrix.
     </div>
 
     <h3>Access pattern</h3>
     <ul>
       <li>Insert: any authenticated user, for their own <code>user_id</code> only</li>
-      <li>Read: own rows for learners; all rows for admin and program staff</li>
-      <li>Events are append-only; no update or delete from the browser</li>
+      <li>Read: learners see their own rows; admin and program staff see all</li>
+      <li>Append-only: no update or delete from the browser</li>
     </ul>
   </section>
 
   <!-- FEEDBACK -->
   <section class="guide-section" id="feedback">
     <h2>feedback <span class="status proposed">Proposed</span></h2>
-    <p>Learner-generated signals about content quality and fit: ratings, flags, abandonment reasons, and short-form usefulness notes. This feeds the content effectiveness views in the program reporting phase. Two Learning Hub micro-surveys write here: the <strong>post-completion rating card</strong> ("How useful was this course?" 1&ndash;5 + optional comment) and the <strong>stalled-course nudge</strong> (course idle 14+ days &rarr; "Still working on this?" with a reason picker).</p>
+    <p>Ratings, flags, abandonment reasons and short comments. Feeds content-effectiveness reporting. Two Learning Hub micro-surveys write here: the <strong>post-completion rating card</strong> ("How useful was this course?" 1&ndash;5 + optional comment) and the <strong>stalled-course nudge</strong> (course idle 14+ days &rarr; "Still working on this?" with a reason picker).</p>
 
     <div class="table-wrap">
       <table>
@@ -301,9 +301,9 @@
           <tr><td><code>id</code></td><td><code>uuid</code></td><td>Auto-generated</td></tr>
           <tr><td><code>user_id</code></td><td><code>uuid</code></td><td>FK to <code>profiles.id</code></td></tr>
           <tr><td><code>item_id</code></td><td><code>uuid</code></td><td>FK to <code>learning_items.id</code></td></tr>
-          <tr><td><code>rating</code></td><td><code>int</code></td><td>1&ndash;5 scale; nullable if the user only submits a flag</td></tr>
+          <tr><td><code>rating</code></td><td><code>int</code></td><td>1&ndash;5; nullable if the user only submits a flag</td></tr>
           <tr><td><code>flag</code></td><td><code>text</code></td><td>Content-quality flags: <code>outdated</code>, <code>unclear</code>, <code>not_relevant</code>. Abandonment reasons from the stalled-course nudge: <code>too_busy</code>, <code>too_long</code>, <code>need_help</code>. Nullable</td></tr>
-          <tr><td><code>notes</code></td><td><code>text</code></td><td>Short free-text comment; nullable. Keep this short-form, not a full review system</td></tr>
+          <tr><td><code>notes</code></td><td><code>text</code></td><td>Short free-text comment; nullable. Not a full review system</td></tr>
           <tr><td><code>created_at</code></td><td><code>timestamptz</code></td><td>Auto-set</td></tr>
         </tbody>
       </table>
@@ -311,17 +311,17 @@
 
     <h3>Access pattern</h3>
     <ul>
-      <li>One row per user per item; enforce with a unique constraint on <code>(user_id, item_id)</code></li>
-      <li>User can insert or update their own row; no delete (preserve the signal)</li>
-      <li>Aggregate views (average rating, flag counts) should be computed server-side rather than exposing raw rows to all users</li>
-      <li><code>need_help</code> rows are a support request, not just a metric &mdash; surface them in the Brightspace Manager needs-attention feed for human follow-up</li>
+      <li>One row per user per item, enforced by a unique constraint on <code>(user_id, item_id)</code></li>
+      <li>Users can insert or update their own row; no delete (keeps the signal)</li>
+      <li>Compute aggregates (average rating, flag counts) server-side; don't expose raw rows to all users</li>
+      <li><code>need_help</code> rows are support requests, not just a metric: surface them in the Brightspace Manager needs-attention feed for human follow-up</li>
     </ul>
   </section>
 
   <!-- SURVEY RESPONSES -->
   <section class="guide-section" id="survey-responses">
     <h2>survey_responses <span class="status proposed">Proposed</span></h2>
-    <p>The landing zone for every survey answer, regardless of where the survey ran: Brightspace-native surveys (exported per survey close), 30/60-day application follow-ups (email link), and any future in-hub instrument. One row per answered question. With no graded assignments on the platform, this table carries the Learning (L2) and Application (L3) layers of the metrics framework.</p>
+    <p>Every survey answer, one row per question: Brightspace surveys (exported when each closes), 30/60-day follow-ups (email link) and any future in-hub survey. With no graded assignments on the platform, this table carries the Learning (L2) and Application (L3) layers of the metrics framework.</p>
 
     <div class="table-wrap">
       <table>
@@ -330,13 +330,13 @@
         </thead>
         <tbody>
           <tr><td><code>id</code></td><td><code>uuid</code></td><td>Auto-generated</td></tr>
-          <tr><td><code>survey_key</code></td><td><code>text</code></td><td>Instrument identifier, e.g. <code>end_of_course_v1</code>, <code>followup_30d_v1</code>. Versioned keys &mdash; changing a question means a new key, never silently rewording</td></tr>
+          <tr><td><code>survey_key</code></td><td><code>text</code></td><td>Survey identifier, e.g. <code>end_of_course_v1</code>, <code>followup_30d_v1</code>. Keys are versioned: changing a question means a new key, never a silent rewording</td></tr>
           <tr><td><code>question_key</code></td><td><code>text</code></td><td>e.g. <code>worth_my_time</code>, <code>confidence_post</code>, <code>applied_in_practice</code>. Maps to <code>Brightspace-Manager/docs/planning/survey-instruments.md</code></td></tr>
-          <tr><td><code>user_id</code></td><td><code>uuid</code></td><td>FK to <code>profiles.id</code>; nullable &mdash; anonymous Brightspace surveys export without identity, and that anonymity must survive the import</td></tr>
-          <tr><td><code>item_id</code></td><td><code>uuid</code></td><td>FK to <code>learning_items.id</code>; which course the survey was about</td></tr>
+          <tr><td><code>user_id</code></td><td><code>uuid</code></td><td>FK to <code>profiles.id</code>; nullable. Anonymous Brightspace surveys export without identity, and that anonymity must survive the import</td></tr>
+          <tr><td><code>item_id</code></td><td><code>uuid</code></td><td>FK to <code>learning_items.id</code>; the course the survey was about</td></tr>
           <tr><td><code>response_value</code></td><td><code>text</code></td><td>The raw answer as text</td></tr>
-          <tr><td><code>response_numeric</code></td><td><code>int</code></td><td>1&ndash;5; duplicated from <code>response_value</code> for scale items so aggregates never parse strings. Nullable for free-text answers</td></tr>
-          <tr><td><code>kirkpatrick_level</code></td><td><code>smallint</code></td><td>1 = reaction, 2 = learning, 3 = application; lets dashboards group without knowing every question</td></tr>
+          <tr><td><code>response_numeric</code></td><td><code>int</code></td><td>1&ndash;5; copied from <code>response_value</code> for scale items so aggregates never parse strings. Nullable for free-text answers</td></tr>
+          <tr><td><code>kirkpatrick_level</code></td><td><code>smallint</code></td><td>1 = reaction, 2 = learning, 3 = application; lets dashboards group answers without knowing every question</td></tr>
           <tr><td><code>source</code></td><td><code>text</code></td><td><code>brightspace_export</code>, <code>followup_email</code>, or <code>in_hub</code></td></tr>
           <tr><td><code>collected_at</code></td><td><code>timestamptz</code></td><td>When the learner answered (from the export), not when we imported it</td></tr>
           <tr><td><code>created_at</code></td><td><code>timestamptz</code></td><td>Import time</td></tr>
@@ -346,16 +346,16 @@
 
     <h3>Access pattern</h3>
     <ul>
-      <li>Write: service role only (import scripts and server routes); learners never write raw survey rows directly</li>
+      <li>Write: service role only (import scripts and server routes); learners never write raw survey rows</li>
       <li>Read: service role / admin only. Aggregates are computed server-side and must apply the minimum group-size rule (suppress cells with n &lt; 5)</li>
-      <li>Report Application (L3) numbers with their n &mdash; response rates will be low and a bare percentage would mislead</li>
+      <li>Always report Application (L3) numbers with their n. Response rates will be low and a bare percentage would mislead</li>
     </ul>
   </section>
 
   <!-- ORG ROSTERS -->
   <section class="guide-section" id="org-rosters">
     <h2>org_rosters <span class="status proposed">Proposed</span></h2>
-    <p>The reach denominator. "74 active learners" is meaningless without knowing whether the target population is 90 or 900. This table holds target-population headcounts per organization and role, maintained <strong>by hand</strong> from program contact lists &mdash; a quarterly update, not a sync. Keep history (a new row per refresh, never overwrite) so reach trends stay honest.</p>
+    <p>The reach denominator: "74 active learners" means little without knowing if the target is 90 or 900. Headcounts per organization and role, updated <strong>by hand</strong> each quarter from program contact lists (not a sync). Add a new row per refresh, never overwrite, so reach trends stay honest.</p>
 
     <div class="table-wrap">
       <table>
@@ -364,7 +364,7 @@
         </thead>
         <tbody>
           <tr><td><code>id</code></td><td><code>uuid</code></td><td>Auto-generated</td></tr>
-          <tr><td><code>org</code></td><td><code>text</code></td><td>Organization name; must match the vocabulary used in <code>profiles.org</code></td></tr>
+          <tr><td><code>org</code></td><td><code>text</code></td><td>Organization name; must use the same names as <code>profiles.org</code></td></tr>
           <tr><td><code>role</code></td><td><code>text</code></td><td>Mirrors <code>profiles.license_status</code>: <code>licensed_attorney</code>, <code>paralegal</code>, <code>law_student</code>, <code>other_advocate</code></td></tr>
           <tr><td><code>headcount</code></td><td><code>int</code></td><td>How many people in this org/role could be using LACE</td></tr>
           <tr><td><code>as_of</code></td><td><code>date</code></td><td>Snapshot date; unique with <code>(org, role)</code></td></tr>
@@ -383,18 +383,18 @@
   <!-- RLS -->
   <section class="guide-section" id="rls">
     <h2>Row-level security (RLS)</h2>
-    <p>Supabase enables RLS by default, but it does nothing until you write policies. A table with RLS enabled and no policies returns zero rows to everyone, which will look like silent bugs in your frontend. The pattern to follow:</p>
+    <p>RLS does nothing until you write policies. A table with RLS on and no policies returns zero rows to everyone, which looks like a silent frontend bug.</p>
 
     <ol class="steps">
-      <li><strong>Enable RLS on every table</strong> as soon as you create it, before adding any data.</li>
-      <li><strong>Write a SELECT policy for authenticated users first.</strong> For user-scoped tables use <code>auth.uid() = user_id</code>. For the catalog (<code>learning_items</code>) any logged-in user should see all rows, so the condition is just <code>true</code> for authenticated.</li>
-      <li><strong>Write INSERT and UPDATE policies separately.</strong> SELECT access and write access are different grants; do not assume one covers the other.</li>
-      <li><strong>Use the service role for admin operations</strong> like the Brightspace sync that writes to <code>learning_items</code>. The service role bypasses RLS, so it belongs only in server-side API routes, never in browser code.</li>
-      <li><strong>Test policies in the Supabase dashboard</strong> by running queries under a specific user role in the SQL editor before shipping any feature that touches new tables.</li>
+      <li><strong>Enable RLS on every table</strong> as soon as you create it, before adding data.</li>
+      <li><strong>Write a SELECT policy for authenticated users first.</strong> For user-scoped tables use <code>auth.uid() = user_id</code>. Any logged-in user can see the whole catalog (<code>learning_items</code>), so its condition is just <code>true</code> for authenticated.</li>
+      <li><strong>Write INSERT and UPDATE policies separately.</strong> Read access and write access are separate grants; one does not cover the other.</li>
+      <li><strong>Use the service role for admin operations</strong> such as the Brightspace sync that writes to <code>learning_items</code>. The service role bypasses RLS, so it belongs only in server-side API routes, never in browser code.</li>
+      <li><strong>Test policies in the Supabase dashboard</strong> by running queries as a specific user role in the SQL editor before shipping any feature that touches a new table.</li>
     </ol>
 
     <div class="danger">
-      <strong>The service role key bypasses RLS entirely.</strong> It must never appear in frontend code or be committed to version control. It belongs only in server-side environment variables (<code>.env.local</code>, Vercel secrets, etc.). Treat it the same as a database root password.
+      <strong>The service role key bypasses RLS entirely.</strong> Never put it in frontend code or commit it to version control. It belongs only in server-side environment variables (<code>.env.local</code>, Vercel secrets, etc.). Treat it like a database root password and rotate it immediately if it is ever exposed.
     </div>
 
     <h3>Policy summary</h3>
@@ -442,26 +442,24 @@
   <!-- NAMING -->
   <section class="guide-section" id="naming">
     <h2>Naming conventions</h2>
-    <p>Consistent naming prevents confusion once you have multiple tables with foreign keys that cross between Supabase IDs and Brightspace IDs.</p>
-
-    <ul>
+        <ul>
       <li><strong>Table names:</strong> lowercase <code>snake_case</code>, plural. <code>learning_items</code>, not <code>LearningItem</code> or <code>learning_item</code>.</li>
       <li><strong>Column names:</strong> lowercase <code>snake_case</code>, singular. <code>license_status</code>, not <code>licenseStatus</code>.</li>
-      <li><strong>Brightspace foreign keys:</strong> prefix with <code>bs_</code> to make the source obvious. <code>bs_org_unit_id</code>, <code>bs_user_id</code>.</li>
-      <li><strong>Timestamps:</strong> always <code>timestamptz</code> (timezone-aware), never plain <code>timestamp</code>. Name them <code>created_at</code> and <code>updated_at</code> consistently across every table.</li>
-      <li><strong>Status and type values:</strong> use lowercase strings with underscores, not integers or abbreviations. <code>active</code> not <code>1</code>; <code>licensed_attorney</code> not <code>LA</code>.</li>
+      <li><strong>Brightspace foreign keys:</strong> prefix with <code>bs_</code> so the source is obvious. <code>bs_org_unit_id</code>, <code>bs_user_id</code>.</li>
+      <li><strong>Timestamps:</strong> always <code>timestamptz</code> (timezone-aware), never plain <code>timestamp</code>. Name them <code>created_at</code> and <code>updated_at</code> on every table.</li>
+      <li><strong>Status and type values:</strong> lowercase strings with underscores, not integers or abbreviations. <code>active</code> not <code>1</code>; <code>licensed_attorney</code> not <code>LA</code>.</li>
       <li><strong>Boolean columns:</strong> prefix with <code>is_</code> or <code>has_</code>. <code>is_published</code>, not <code>published</code>.</li>
     </ul>
 
     <div class="note">
-      <strong>Changing names later is painful.</strong> RLS policies, API routes, and frontend queries all reference column names directly. Decide on the right name before data is in the table.
+      <strong>Renaming later is painful.</strong> RLS policies, API routes and frontend queries all reference column names directly. Pick the right name before data goes in.
     </div>
   </section>
 
   <!-- BRIGHTSPACE SYNC -->
   <section class="guide-section" id="bs-sync">
     <h2>Brightspace sync</h2>
-    <p>The sync relationship is one-directional: Brightspace is always the source; Supabase is a downstream copy of the pieces the Learning Hub needs. We never write back to Brightspace from Supabase.</p>
+    <p>Sync runs one way: Brightspace is the source and Supabase holds a copy of what the Learning Hub needs. We never write back to Brightspace.</p>
 
     <div class="table-wrap">
       <table>
@@ -470,54 +468,53 @@
         </thead>
         <tbody>
           <tr>
-            <td>Who initiates sync?</td>
-            <td>The Learning Hub's server-side sync route, triggered manually or on a schedule. Not the browser.</td>
+            <td>Who starts a sync?</td>
+            <td>The Learning Hub's server-side sync route, run manually or on a schedule. Never the browser.</td>
           </tr>
           <tr>
             <td>What happens when a course changes in BS?</td>
-            <td>The sync route upserts the matching <code>learning_items</code> row, keying on <code>bs_org_unit_id</code>.</td>
+            <td>The sync route upserts the matching <code>learning_items</code> row, keyed on <code>bs_org_unit_id</code>.</td>
           </tr>
           <tr>
             <td>What if a course is archived in BS?</td>
-            <td>Set <code>status = 'archived'</code> in <code>learning_items</code> rather than deleting the row. This preserves the event and feedback history for that course.</td>
+            <td>Set <code>status = 'archived'</code> in <code>learning_items</code>; don't delete the row. This keeps the course's event and feedback history.</td>
           </tr>
           <tr>
             <td>User identity sync?</td>
-            <td>Store <code>bs_user_id</code> on Learning Hub-facing profile or event records when a Brightspace learner needs to be linked to Supabase data. Do not sync the full Brightspace user object. Supabase Auth identities are for Brightspace Manager staff/admin access.</td>
+            <td>Store <code>bs_user_id</code> on Learning Hub profile or event records when a learner must be linked to Supabase data. Don't sync the full Brightspace user object.</td>
           </tr>
           <tr>
             <td>Completions and enrollments?</td>
-            <td>Read from the BS API at request time for now. Only pull into Supabase if performance or reporting requirements demand it later.</td>
+            <td>Read from the BS API at request time for now. Copy into Supabase later only if performance or reporting needs demand it.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="warning">
-      <strong>Do not build ahead of the sync.</strong> Course 6703 is the current validation target. Get one course syncing cleanly end-to-end before designing a bulk sync pipeline. The schema above is ready when you get there, but adding complexity before you need it will slow you down.
+      <strong>Do not build ahead of the sync.</strong> Course 6703 is the current validation target. Get one course syncing cleanly end-to-end before designing a bulk sync pipeline.
     </div>
   </section>
 
   <!-- FERPA -->
   <section class="guide-section" id="ferpa">
     <h2>FERPA and privacy</h2>
-    <p>Learning records for identifiable students are FERPA-protected. Any data in Supabase that can be tied back to a specific person's educational activity falls under this obligation. That includes the <code>profiles</code>, <code>events</code>, and <code>feedback</code> tables.</p>
+    <p>Learning records for identifiable students are FERPA-protected. Any Supabase data that can be tied to a specific person's educational activity is covered, including the <code>profiles</code>, <code>events</code> and <code>feedback</code> tables.</p>
 
     <div class="danger">
-      <strong>Core obligation:</strong> FERPA-protected records may not be disclosed to third parties without consent. Your Supabase project settings, API keys, and RLS policies are part of your compliance posture, not just a technical detail.
+      <strong>Core obligation:</strong> FERPA-protected records may not be disclosed to third parties without consent. Supabase settings, API keys and RLS policies are part of compliance.
     </div>
 
-    <h3>Things to stay conscious of</h3>
+    <h3>Things to watch</h3>
     <ul>
-      <li><strong>Collect minimum necessary data.</strong> If there is no clear use case for a column, do not add it. Columns are easy to add later; removing them after data exists in production is harder.</li>
-      <li><strong>The events metadata column is a risk surface.</strong> It is easy to accidentally log a user's name, email, or full search query. Define allowed keys and enforce them in the API route before writing anything to the table.</li>
-      <li><strong>Small groups break anonymity.</strong> A "team completion rate" for a team of two people effectively discloses individual records. Design any reporting views with minimum group-size thresholds when that phase comes.</li>
-      <li><strong>The service role has full access.</strong> Treat the service role key with the same care as a database root password. Rotate it immediately if it is ever exposed.</li>
-      <li><strong>Get legal sign-off before the profiles table goes live.</strong> The user types and access matrix in <a href="team-wiki.html#legal-signoffs">Team Wiki &mdash; Legal Sign-offs</a> needs to be resolved before we start storing extended user attributes.</li>
+      <li><strong>Collect only the data we need.</strong> No clear use for a column means don't add it. Adding a column later is easy; removing one once production data exists is harder.</li>
+      <li><strong>The events metadata column is a risk.</strong> It's easy to log a name, email or full search query by accident (see the <a href="#events">events</a> warning).</li>
+      <li><strong>Small groups break anonymity.</strong> A "team completion rate" for a team of two effectively discloses individual records. Build minimum group-size thresholds into reporting views when that phase comes.</li>
+      <li><strong>Get legal sign-off before the profiles table goes live.</strong> The user types and access matrix in <a href="team-wiki.html#legal-signoffs">Team Wiki: Legal Sign-offs</a> must be resolved before we store extended user attributes.</li>
     </ul>
 
     <div class="note">
-      <strong>FERPA applies to students in educational institutions, not necessarily all users.</strong> Our platform will serve a mix of licensed attorneys, paralegals, law students, and other advocates. Until legal has reviewed this mix, treat all user learning records as protected.
+      <strong>FERPA applies to students in educational institutions, not necessarily all users.</strong> Our users are a mix of licensed attorneys, paralegals, law students and other advocates. Until legal has reviewed this mix, treat all user learning records as protected.
     </div>
   </section>
 
