@@ -44,7 +44,6 @@
     <a href="#marlie-program-timeline">My Timeline</a>
 
     <span class="section-label">Platform Build</span>
-    <a href="#marlies-roadmap">Roadmap</a>
     <a href="#marlie-phase-0">Phase 0: Wrapper</a>
     <a href="#brightspace-native-fallback">Brightspace Native Fallback</a>
     <a href="#lace-hub-dashboard">LACE Learning Hub</a>
@@ -60,7 +59,7 @@
 
     <span class="section-label">Related Docs</span>
     <a href="index.html" class="external">Home</a>
-    <a href="november-2026-status.html" class="external">November 2026 Status</a>
+    <a href="november-2026-status.html" class="external">Current Status</a>
     <a href="team-wiki.html" class="external">Team Wiki</a>
     <a href="brightspace-interactive-guide.html" class="external">Brightspace Native Tools Reference</a>
     <a href="brightspace-map.html" class="external">Brightspace Map</a>
@@ -85,7 +84,7 @@
     </div>
 
     <div class="note">
-      <strong>Current status:</strong> <a href="november-2026-status.html">November 2026 Status</a>.
+      <strong>Current status:</strong> <a href="november-2026-status.html">Current Status</a>.
     </div>
 
     <div class="table-wrap">
@@ -109,13 +108,13 @@
           <tr>
             <td><strong>Brightspace API</strong></td>
             <td>Learner login works end-to-end on the test site (OAuth → session → <code>/api/me</code>, token refresh). Production site not live yet. Brightspace Manager still uses a personal refresh-token chain; the service-user flow is next.</td>
-            <td>Register the service user (client credentials), then validate metadata sync into <code>learning_items</code>. Monday: "Brightspace API integration established", due Jan 15, 2027 (Waiting/paused).</td>
+            <td>Register the service user (client credentials), then validate metadata sync into <code>learning_items</code>. Monday: "Brightspace API integration established" (was due Jan 15, 2027; date to be set, since work on the Hub slows until about March or April).</td>
             <td><span class="status in-progress">In progress</span></td>
           </tr>
           <tr>
             <td><strong>Legal Aid Training Hub</strong> (formerly LACE Learning Hub)</td>
             <td>Redesigned in November with the design firm: team site (login on every page) and demo site (new learner, returning learner, supervisor views). Catalog and dashboards still use sample data.</td>
-            <td>Work through the pre-pilot production-readiness list; swap in real catalog and <code>/api/me/dashboard</code> data. Monday: "Training Hub experience developed and launched", due Jan 22, 2027.</td>
+            <td>Work through the pre-pilot production-readiness list; swap in real catalog and <code>/api/me/dashboard</code> data. Monday: "Training Hub experience developed and launched" (was due Jan 22, 2027; date to be set).</td>
             <td><span class="status in-progress">In progress</span></td>
           </tr>
           <tr>
@@ -140,10 +139,10 @@
       </table>
     </div>
 
-    <p style="color: var(--muted); font-size: 0.85rem; margin-top: 2rem;"><em>Last updated: 2026-12-09</em></p>
+    <p style="color: var(--muted); font-size: 0.85rem; margin-top: 2rem;"><em>Last updated: 2026-12-14</em></p>
 
     <div class="tip">
-      <strong>November 2026 status.</strong> Pilot moved to <strong>spring 2027</strong> (decided October 2026), with expert research (CTA) for Pretrial and Trial Skills first. Platform renamed <strong>Legal Aid Training Hub</strong> (Nov 17). Monday.com due dates reset Oct 21 to January to March 2027. Native iPhone and Android app planned for April/May 2027.
+      <strong>November 2026 status.</strong> Pilot moved to <strong>spring 2027</strong> (decided October 2026), with expert research (CTA) for Pretrial and Trial Skills first. Platform renamed <strong>Legal Aid Training Hub</strong> (Nov 17). Monday.com due dates reset Oct 21 to January to March 2027. Native iPhone and Android app planned; dates to be set.
     </div>
   </section>
 
@@ -286,281 +285,22 @@
           <tr><th>When</th><th>Focus</th><th>Status</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Now &middot; Nov&ndash;Dec 2026</strong></td><td>Training Hub redesign with the design firm; native app accounts and sign-in answer; pre-pilot hardening.</td><td><span class="status in-progress">In progress</span></td></tr>
+          <tr><td><strong>Now &middot; Nov&ndash;Dec 2026</strong></td><td>Training Hub redesign with the design firm; pre-pilot hardening.</td><td><span class="status in-progress">In progress</span></td></tr>
           <tr><td><strong>Ongoing</strong></td><td>LMS user attributes and data requirements (due Feb 5, 2027).</td><td><span class="status in-progress">Working on it</span></td></tr>
           <tr><td><strong>Ongoing</strong></td><td>Reporting and analytics framework (due Mar 5, 2027); internal LMS team FAQ and admin guide (due Jan 22, 2027); backup and disaster recovery plan (due Mar 19, 2027).</td><td><span class="status in-progress">Working on it</span></td></tr>
           <tr><td><strong>Waiting</strong></td><td>Approved branding across LMS systems (due Mar 12, 2027), H5P and Course Studio workflow (due Feb 19), direct-entry Brightspace fallback (due Jan 22). Waiting on the center name and design guide.</td><td><span class="status blocked">Waiting/paused</span></td></tr>
-          <tr><td><strong>Jan 15, 2027</strong></td><td>Brightspace API integration established; learner data privacy and access controls.</td><td><span class="status not-started">Waiting, not started</span></td></tr>
-          <tr><td><strong>Jan 22, 2027</strong></td><td>Training Hub experience developed and launched.</td><td><span class="status blocked">Waiting/paused</span></td></tr>
+          <tr><td><strong>To be set (was Jan 15)</strong></td><td>Brightspace API integration established; learner data privacy and access controls.</td><td><span class="status not-started">Waiting, not started</span></td></tr>
+          <tr><td><strong>To be set (was Jan 22)</strong></td><td>Training Hub experience developed and launched.</td><td><span class="status blocked">Waiting/paused</span></td></tr>
           <tr><td><strong>Feb 5, 2027</strong></td><td>UPL access matrix sign-off; LMS roles and access model finalized.</td><td><span class="status not-started">Not started</span></td></tr>
           <tr><td><strong>Feb 12&ndash;19, 2027</strong></td><td>Browser, device and mobile testing; completion criteria definition; learner outreach email templates.</td><td><span class="status not-started">Not started</span></td></tr>
           <tr><td><strong>Mar 5&ndash;19, 2027</strong></td><td>Brightspace platform configuration; Brightspace Manager and admin tools ready; accessibility standards and audit; data structure; environments and release process; policies and governance.</td><td><span class="status not-started">Not started</span></td></tr>
-          <tr><td><strong>Spring 2027</strong></td><td>Training Hub pilot (attorneys first). Native app launch targeted for May 2027.</td><td><span class="status not-started">Not started</span></td></tr>
+          <tr><td><strong>Spring 2027</strong></td><td>Training Hub pilot (attorneys first). Native app accounts and sign-in answer (moved from December). Native app launch date to be set.</td><td><span class="status not-started">Not started</span></td></tr>
           <tr><td><strong>Jun 18, 2027</strong></td><td>Post-launch maintenance and support ownership plan.</td><td><span class="status not-started">Not started</span></td></tr>
         </tbody>
       </table>
     </div>
 
     <p style="color: var(--muted); font-size: 0.85rem;"><em>Synced from the Monday.com LMS board on 2026-11-25 (due dates reset Oct 21, 2026).</em></p>
-  </section>
-
-  <section class="guide-section" id="marlies-roadmap">
-    <h2>Platform Roadmap & Timeline</h2>
-
-    <div class="warning">
-      <strong>July 2026 snapshot.</strong> This board predates the October move of the pilot to spring 2027 and has not been redrawn. For current dates use <a href="#marlie-program-timeline">My Timeline</a> or <a href="november-2026-status.html#dates">November 2026 Status &rarr; Dates</a>.
-    </div>
-
-    <div class="note">
-      <strong>Two tracks:</strong> the wrapper delivers the in-course experience now; LACE Learning Hub adds API-backed dashboards, data and reporting over time.
-    </div>
-
-    <div class="roadmap-container">
-      <div class="roadmap-modes">
-        <button type="button" class="roadmap-mode-btn active" id="btn-timeline-view">Interactive Timeline Map</button>
-        <button type="button" class="roadmap-mode-btn" id="btn-cards-view">Explore Phase Cards</button>
-      </div>
-
-      <!-- Mode 1: Gantt-style Timeline Map -->
-      <div class="roadmap-timeline-scroll" id="view-timeline">
-        <div class="roadmap-timeline-map">
-          <!-- Headers -->
-          <div class="timeline-header-cell">Track</div>
-          <div class="timeline-header-cell">May 2026</div>
-          <div class="timeline-header-cell">June 2026</div>
-          <div class="timeline-header-cell">July 2026</div>
-          <div class="timeline-header-cell">August 2026</div>
-          <div class="timeline-header-cell">Sept 2026-Feb 2027</div>
-
-          <!-- Track A: Learner Experience -->
-          <div class="timeline-row">
-            <div class="timeline-track-title">
-              LACE Experience
-              <span>HTML Wrapper & UI</span>
-            </div>
-            <!-- May -->
-            <div class="timeline-cell">
-              <a href="#marlie-phase-0" class="timeline-block done">
-                <span class="timeline-block-phase">Phase 0</span>
-                <span class="timeline-block-title">Wrapper Template</span>
-                <span class="timeline-block-desc">Custom course templates, LACE nav chrome.</span>
-                <span class="timeline-block-status">Complete</span>
-              </a>
-            </div>
-            <!-- June -->
-            <div class="timeline-cell">
-              <a href="#marlie-phase-0" class="timeline-block done">
-                <span class="timeline-block-phase">Phase 0</span>
-                <span class="timeline-block-title">LMS Wrapper Pilot</span>
-                <span class="timeline-block-desc">Demo 6698 deploy, Content outline links.</span>
-                <span class="timeline-block-status">Done</span>
-              </a>
-            </div>
-            <!-- July -->
-            <div class="timeline-cell">
-              <a href="#lace-hub-dashboard" class="timeline-block active">
-                <span class="timeline-block-phase">Phase 1-2</span>
-                <span class="timeline-block-title">Outreach Prep</span>
-                <span class="timeline-block-desc">Learner outreach and templates.</span>
-                <span class="timeline-block-status">Active</span>
-              </a>
-            </div>
-            <!-- August -->
-            <div class="timeline-cell">
-              <a href="#lace-hub-dashboard" class="timeline-block planned">
-                <span class="timeline-block-phase">Phase 2-3</span>
-                <span class="timeline-block-title">Learner Portal</span>
-                <span class="timeline-block-desc">V1 Learning Hub dashboard.</span>
-                <span class="timeline-block-status">Next</span>
-              </a>
-            </div>
-            <!-- Sept-Feb -->
-            <div class="timeline-cell">
-              <a href="#lace-hub-dashboard" class="timeline-block tba">
-                <span class="timeline-block-phase">Phase 3</span>
-                <span class="timeline-block-title">Expansion</span>
-                <span class="timeline-block-desc">Pilot feedback & dashboard additions.</span>
-                <span class="timeline-block-status">TBA</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Track B: Data & API Integration -->
-          <div class="timeline-row">
-            <div class="timeline-track-title">
-              Integration & Data
-              <span>Valence API & Supabase</span>
-            </div>
-            <!-- May -->
-            <div class="timeline-cell">
-              <a href="#marlie-phase-1" class="timeline-block done">
-                <span class="timeline-block-phase">Phase 1</span>
-                <span class="timeline-block-title">Initial Auth Setup</span>
-                <span class="timeline-block-desc">OAuth registered, basic whoami test.</span>
-                <span class="timeline-block-status">Complete</span>
-              </a>
-            </div>
-            <!-- June -->
-            <div class="timeline-cell">
-              <a href="#marlie-phase-1" class="timeline-block done">
-                <span class="timeline-block-phase">Phase 1</span>
-                <span class="timeline-block-title">API & Sync</span>
-                <span class="timeline-block-desc">Learner login live end-to-end; service-user sync pending.</span>
-                <span class="timeline-block-status">Done</span>
-              </a>
-            </div>
-            <!-- July -->
-            <div class="timeline-cell">
-              <a href="#marlie-phase-2" class="timeline-block active">
-                <span class="timeline-block-phase">Phase 2</span>
-                <span class="timeline-block-title">Custom Data Layer</span>
-                <span class="timeline-block-desc">Supabase RLS deployment, catalog sync, activity tracking.</span>
-                <span class="timeline-block-status">Active</span>
-              </a>
-            </div>
-            <!-- August -->
-            <div class="timeline-cell">
-              <a href="#marlie-phase-3" class="timeline-block active">
-                <span class="timeline-block-phase">Phase 3</span>
-                <span class="timeline-block-title">Reporting Engine</span>
-                <span class="timeline-block-desc">Manager/staff summaries, equity analysis.</span>
-                <span class="timeline-block-status">Active</span>
-              </a>
-            </div>
-            <!-- Sept-Feb -->
-            <div class="timeline-cell">
-              <a href="#marlie-phase-3" class="timeline-block tba">
-                <span class="timeline-block-phase">Phase 3</span>
-                <span class="timeline-block-title">Scale & Analytics</span>
-                <span class="timeline-block-desc">Prediction tracking & pilot support.</span>
-                <span class="timeline-block-status">TBA</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mode 2: Detailed Phase Cards -->
-      <div class="roadmap-phase-cards" id="view-cards" style="display: none;">
-        <!-- Phase 0 -->
-        <a href="#marlie-phase-0" class="roadmap-phase-card">
-          <div class="phase-card-header">
-            <span class="phase-number-badge">Phase 0</span>
-            <span class="phase-status-pill done">Largely complete</span>
-          </div>
-          <div class="phase-card-header-title">
-            <h3>In-Course HTML Wrappers</h3>
-          </div>
-          <div class="phase-card-content">
-            <p>Prove the custom experience inside Brightspace using Clean View.</p>
-            <ul class="phase-deliverables">
-              <li>Course-Template files built</li>
-              <li>Shared course-nav.js & course-style.css</li>
-              <li>Clean View wrapper launch patterns</li>
-              <li>Local dev vs LMS production modes</li>
-            </ul>
-            <div class="phase-tags">
-              <span class="phase-tag">Brightspace</span>
-              <span class="phase-tag">HTML5/CSS3</span>
-              <span class="phase-tag">JS Navigation</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Phase 1 -->
-        <a href="#marlie-phase-1" class="roadmap-phase-card active">
-          <div class="phase-card-header">
-            <span class="phase-number-badge">Phase 1</span>
-            <span class="phase-status-pill active">In progress</span>
-          </div>
-          <div class="phase-card-header-title">
-            <h3>Connect to Brightspace</h3>
-          </div>
-          <div class="phase-card-content">
-            <p>Connect LACE Learning Hub to the D2L Valence API with secure auth.</p>
-            <ul class="phase-deliverables">
-              <li>Headless OAuth & Service User setup</li>
-              <li>JWKS / public key hosting</li>
-              <li>Course 6703 metadata sync</li>
-              <li>Attributes & groups definition freeze</li>
-            </ul>
-            <div class="phase-tags">
-              <span class="phase-tag">Valence API</span>
-              <span class="phase-tag">OAuth 2.0 / LTI 1.3</span>
-              <span class="phase-tag">Node.js</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Phase 2 -->
-        <a href="#marlie-phase-2" class="roadmap-phase-card planned">
-          <div class="phase-card-header">
-            <span class="phase-number-badge">Phase 2</span>
-            <span class="phase-status-pill planned">Planned</span>
-          </div>
-          <div class="phase-card-header-title">
-            <h3>Custom Data Layer</h3>
-          </div>
-          <div class="phase-card-content">
-            <p>Supabase holds our own engagement data, catalog items and logs.</p>
-            <ul class="phase-deliverables">
-              <li>Connect Supabase database</li>
-              <li>Define engagement & events tables</li>
-              <li>Search and discovery indexes</li>
-              <li>Feedback forms & activity streams</li>
-            </ul>
-            <div class="phase-tags">
-              <span class="phase-tag">Supabase</span>
-              <span class="phase-tag">PostgreSQL</span>
-              <span class="phase-tag">Activity Streams</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Phase 3 -->
-        <a href="#marlie-phase-3" class="roadmap-phase-card active">
-          <div class="phase-card-header">
-            <span class="phase-number-badge">Phase 3</span>
-            <span class="phase-status-pill active">In progress</span>
-          </div>
-          <div class="phase-card-header-title">
-            <h3>Reporting & Evaluation</h3>
-          </div>
-          <div class="phase-card-content">
-            <p>Dashboard metrics for program coordinators, managers and staff.</p>
-            <ul class="phase-deliverables">
-              <li>Manager/staff dashboards</li>
-              <li>Equity Analysis tracking</li>
-              <li>Predictor models & completion logs</li>
-              <li>Automatic update notices</li>
-            </ul>
-            <div class="phase-tags">
-              <span class="phase-tag">Dashboards</span>
-              <span class="phase-tag">Analytics</span>
-              <span class="phase-tag">Equity Metrics</span>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-
-    <h3>System Model</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Layer</th><th>Role</th><th>Source of Truth</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Brightspace</strong></td><td>Courses, enrollments, completions, grades, access, email triggers.</td><td>LMS records.</td></tr>
-          <tr><td><strong>Custom HTML wrapper</strong></td><td>LACE learner experience inside a Brightspace Course Offering.</td><td>Course files and <code>course-config.js</code>.</td></tr>
-          <tr><td><strong>LACE Learning Hub</strong></td><td>Dashboards, course discovery and resume, learner notices, simple staff summaries.</td><td>API response per role/view.</td></tr>
-          <tr><td><strong>Brightspace Manager</strong></td><td>Admin command center and course builder: courses, sync, diagnostics, files, integrity checks, publishing.</td><td>Actions against Brightspace plus LACE-owned draft/course metadata.</td></tr>
-          <tr><td><strong>Supabase</strong></td><td>Search, engagement, feedback, synced LMS data, and Learning Hub-owned records in the <code>learning_items</code> schema.</td><td>Custom data layer.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p style="color: var(--muted); font-size: 0.9rem;">End-to-end flow: <a href="mlri-architecture.html">architecture overview</a>. Which data lives where: <a href="supabase-schema.html#what-belongs-where">Supabase schema</a>.</p>
   </section>
 
   <section class="guide-section" id="marlie-phase-0">
@@ -585,7 +325,7 @@
           <tr><td><strong><code>course-config.js</code></strong></td><td>Single source for title, modules, topics, file paths, LMS URLs and deploy mode.</td></tr>
           <tr><td><strong><code>course-nav.js</code></strong></td><td>Course menu, previous/next, topic state.</td></tr>
           <tr><td><strong><code>course-style.css</code></strong></td><td>Shared LACE visual system for course pages.</td></tr>
-          <tr><td><strong>Architecture B tracking</strong></td><td>Local dev uses files; LMS production uses official Brightspace topic URLs, so Brightspace records each trackable chunk as an official visit/completion for compliance and CLE reports.</td></tr>
+          <tr><td><strong>Architecture B tracking</strong></td><td>Local dev uses files; LMS production uses official Brightspace topic URLs, so Brightspace records each trackable chunk as an official visit/completion for compliance reports.</td></tr>
         </tbody>
       </table>
     </div>
@@ -605,7 +345,7 @@
       <li>Learner clicks the LACE launch link.</li>
       <li>Wrapper opens in clean view (<code>d2l_body_type=3</code>).</li>
       <li>Learner moves through LACE navigation.</li>
-      <li>Brightspace records official topic visits/completions, which can feed Jurisdictional CLE reporting.</li>
+      <li>Brightspace records official topic visits/completions, which can feed compliance reporting.</li>
     </ol>
 
     <p><strong>Not Phase 0:</strong> OAuth, API-backed checkmarks, cross-course dashboard data, manager reporting, custom catalog sync. Those start in Phases 1 and 2.</p>
@@ -724,7 +464,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
 
     <h3>MVP API Shape</h3>
     <p>Phase 1 minimum: one endpoint, such as <code>/api/me/dashboard</code>, returning the learner's identity, enrolled courses, completion status, last activity and Brightspace deep links.</p>
-    <p><strong>Production link rule:</strong> dashboard and wrapper links point to official Brightspace topic URLs, not local files, so learner activity stays visible to Brightspace compliance and CLE reporting.</p>
+    <p><strong>Production link rule:</strong> dashboard and wrapper links point to official Brightspace topic URLs, not local files, so learner activity stays visible to Brightspace compliance reporting.</p>
 
     <h3>Dashboard Open Questions</h3>
     <ul class="task-list">
@@ -810,7 +550,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
     <h3>Brightspace Meeting Notes</h3>
     <ul>
       <li><strong>Brightspace test site:</strong> the MLRI test tenant is live at <a href="https://mlritest.brightspace.com/d2l/login" target="_blank" rel="noopener">mlritest.brightspace.com</a>. Use it for API testing, native homepage cleanup, wrapper uploads, sequence viewer, roles, enrollments and completion criteria.</li>
-      <li><strong>Vanity URL / custom domain:</strong> D2L needs the vanity URL before they can provide DNS records. <em>Update July 2026: extended to August 2026 with trainings and other wrap-up items.</em> Cutover checklist: <code>c:\dev\INTEGRATION-PLAYBOOK.md</code>.</li>
+      <li><strong>Vanity URL / custom domain:</strong> D2L needs the vanity URL before they can provide DNS records. Cutover checklist: <code>c:\dev\INTEGRATION-PLAYBOOK.md</code>.</li>
       <li><strong>SSL option 1:</strong> preferred unless IT objects. D2L manages the certificate and renewal through AWS Certificate Manager; IT adds the D2L-provided validation CNAME for automatic renewal.</li>
       <li><strong>SSL option 2:</strong> only if MLRI already has a valid wildcard certificate and will send D2L the certificate and private key, then own renewals and replacement before expiry.</li>
       <li><strong>API specialist follow-up:</strong> D2L is working to bring in an implementation specialist for Service User, Client Credentials/JWKS, API version, endpoint and scope questions.</li>
@@ -869,7 +609,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
       <li><strong>Grade writeback:</strong> Learning Hub assessments and scenario exercises post scores to the Brightspace gradebook.</li>
       <li><strong>Badge and award issuance:</strong> automatically issue credentials or completion badges when a learner finishes a Learning Hub pathway, visible in their Brightspace profile.</li>
       <li><strong>Content creation pipelines:</strong> push policy updates or templated content to many courses at once (SOPs, compliance content).</li>
-      <li><strong>Targeted announcements:</strong> combine enrollment data with announcement write access for role-specific messages (e.g. nursing staff who haven't completed a required course by a deadline).</li>
+      <li><strong>Targeted announcements:</strong> combine enrollment data with announcement write access for role-specific messages (e.g. advocates who haven't completed a required course by a deadline).</li>
       <li><strong>Competency and outcome tracking:</strong> map Learning Hub activities to Brightspace learning outcomes to track staff development beyond course completion.</li>
     </ul>
 
@@ -881,7 +621,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
   <section class="guide-section" id="marlie-phase-2">
     <h2>Phase 2: Own Data Layer <span class="status not-started">Not started</span></h2>
 
-    <p>Brightspace stays the system of record for compliance data (enrollments, visits, completions, certificates, CLE reporting). Supabase is the LACE experience layer: search queries, click paths, UX feedback, reporting tables/views and content-improvement signals.</p>
+    <p>Brightspace stays the system of record for compliance data (enrollments, visits, completions, certificates). Supabase is the LACE experience layer: search queries, click paths, UX feedback, reporting tables/views and content-improvement signals.</p>
 
     <div class="table-wrap">
       <table>
@@ -902,7 +642,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
     <h2>Phase 3: Reporting &amp; Evaluation <span class="status in-progress">In progress</span></h2>
 
     <div class="note">
-      <strong>Definition underway:</strong> pilot success criteria, key LMS metrics and the end-of-course survey are being scoped on the Monday Data &amp; Evaluation board. The dashboard build starts during the August wrap-up.
+      <strong>Definition underway:</strong> pilot success criteria, key LMS metrics and the end-of-course survey are being scoped on the Monday Data &amp; Evaluation board.
     </div>
 
     <div class="table-wrap">
@@ -963,8 +703,8 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
           <tr id="vanity-url">
             <td><strong>Vanity URL / custom domain</strong></td>
             <td>What should the learner-facing domain be, and who owns it?</td>
-            <td>Send D2L the vanity URL so they can return DNS records (extended to August 2026). Preferred SSL: D2L-managed AWS Certificate Manager renewal, unless MLRI IT requires an existing wildcard certificate. Blocked on the official org/platform name.</td>
-            <td><span class="status blocked">Needs URL · due Aug 2026</span></td>
+            <td>Send D2L the vanity URL so they can return DNS records. Preferred SSL: D2L-managed AWS Certificate Manager renewal, unless MLRI IT requires an existing wildcard certificate. Blocked on the official org/platform name.</td>
+            <td><span class="status blocked">Waiting on the center name</span></td>
           </tr>
           <tr id="brightspace-test-site">
             <td><strong>Brightspace test site</strong></td>
@@ -1054,27 +794,6 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('DOMContentLoaded', onScroll);
 
-    // Roadmap view toggles
-    const btnTimeline = document.getElementById('btn-timeline-view');
-    const btnCards = document.getElementById('btn-cards-view');
-    const viewTimeline = document.getElementById('view-timeline');
-    const viewCards = document.getElementById('view-cards');
-
-    if (btnTimeline && btnCards && viewTimeline && viewCards) {
-      btnTimeline.addEventListener('click', function() {
-        btnTimeline.classList.add('active');
-        btnCards.classList.remove('active');
-        viewTimeline.style.display = 'block';
-        viewCards.style.display = 'none';
-      });
-
-      btnCards.addEventListener('click', function() {
-        btnTimeline.classList.remove('active');
-        btnCards.classList.add('active');
-        viewTimeline.style.display = 'none';
-        viewCards.style.display = 'grid';
-      });
-    }
   })();
 </script>
 
