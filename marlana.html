@@ -325,7 +325,7 @@
           <tr><td><strong><code>course-config.js</code></strong></td><td>Single source for title, modules, topics, file paths, LMS URLs and deploy mode.</td></tr>
           <tr><td><strong><code>course-nav.js</code></strong></td><td>Course menu, previous/next, topic state.</td></tr>
           <tr><td><strong><code>course-style.css</code></strong></td><td>Shared LACE visual system for course pages.</td></tr>
-          <tr><td><strong>Architecture B tracking</strong></td><td>Local dev uses files; LMS production uses official Brightspace topic URLs, so Brightspace records each trackable chunk as an official visit/completion for compliance and CLE reports.</td></tr>
+          <tr><td><strong>Architecture B tracking</strong></td><td>Local dev uses files; LMS production uses official Brightspace topic URLs, so Brightspace records each trackable chunk as an official visit/completion for compliance reports.</td></tr>
         </tbody>
       </table>
     </div>
@@ -345,7 +345,7 @@
       <li>Learner clicks the LACE launch link.</li>
       <li>Wrapper opens in clean view (<code>d2l_body_type=3</code>).</li>
       <li>Learner moves through LACE navigation.</li>
-      <li>Brightspace records official topic visits/completions, which can feed Jurisdictional CLE reporting.</li>
+      <li>Brightspace records official topic visits/completions, which can feed compliance reporting.</li>
     </ol>
 
     <p><strong>Not Phase 0:</strong> OAuth, API-backed checkmarks, cross-course dashboard data, manager reporting, custom catalog sync. Those start in Phases 1 and 2.</p>
@@ -464,7 +464,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
 
     <h3>MVP API Shape</h3>
     <p>Phase 1 minimum: one endpoint, such as <code>/api/me/dashboard</code>, returning the learner's identity, enrolled courses, completion status, last activity and Brightspace deep links.</p>
-    <p><strong>Production link rule:</strong> dashboard and wrapper links point to official Brightspace topic URLs, not local files, so learner activity stays visible to Brightspace compliance and CLE reporting.</p>
+    <p><strong>Production link rule:</strong> dashboard and wrapper links point to official Brightspace topic URLs, not local files, so learner activity stays visible to Brightspace compliance reporting.</p>
 
     <h3>Dashboard Open Questions</h3>
     <ul class="task-list">
@@ -621,7 +621,7 @@ Contact support, accessibility help, and Brightspace/Pulse guidance if needed.
   <section class="guide-section" id="marlie-phase-2">
     <h2>Phase 2: Own Data Layer <span class="status not-started">Not started</span></h2>
 
-    <p>Brightspace stays the system of record for compliance data (enrollments, visits, completions, certificates, CLE reporting). Supabase is the LACE experience layer: search queries, click paths, UX feedback, reporting tables/views and content-improvement signals.</p>
+    <p>Brightspace stays the system of record for compliance data (enrollments, visits, completions, certificates). Supabase is the LACE experience layer: search queries, click paths, UX feedback, reporting tables/views and content-improvement signals.</p>
 
     <div class="table-wrap">
       <table>
