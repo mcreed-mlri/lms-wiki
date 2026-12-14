@@ -37,8 +37,6 @@ platform-wiki/
 | [`index.html`](index.html) | Platform home: landing hub that links to every reference page, plus the current status/phase dashboard | Anyone arriving at the site |
 | [`november-2026-status.html`](november-2026-status.html) | **Current status (Nov 2026):** spring 2027 pilot, Legal Aid Training Hub name, what shipped since July, the four workstreams, native app plan, pre-pilot checklist, open decisions | Everyone on the team |
 | [`team-wiki.html`](team-wiki.html) | Team wiki: project status, custom HTML course model, org structure, compliance, policies, decisions, glossary, quick tasks | Internal LACE staff (ED, program managers, admin) |
-| [`august-2026-priority-tasks.html`](august-2026-priority-tasks.html) | **Historical.** August 2026 D2L wrap-up worklist; follow-up lives on the November status page | LACE implementation team |
-| [`june-2026-priority-tasks.html`](june-2026-priority-tasks.html) | **Historical.** June 2026 priority task list: production hardening, routing policy, accessibility, completion criteria, and Intelligent Agent recipes | LACE implementation team |
 | [`curriculum-map.html`](curriculum-map.html) | Interactive sticky-note wall of the curriculum (digitized June 30, 2026) | Anyone planning content |
 | [`marlana.html`](marlana.html) | Marlie's workspace: executive scan for the wrapper, LACE Learning Hub dashboard plan, Brightspace Manager command center/course builder, data/reporting roadmap, open decisions | Marlie; future technical hires |
 | [`brightspace-interactive-guide.html`](brightspace-interactive-guide.html) | Secondary reference for optional Brightspace-native tools (Creator+, H5P, quizzes, discussions, assignments) when custom HTML is not the best fit | Marlie; admins evaluating native-tool options |
@@ -62,7 +60,7 @@ The Team Wiki intentionally links only to core team references. Optional native-
 
 - `index.html` is the platform home: a landing hub that links to every page and surfaces the current status/phase dashboard. It is the GitHub Pages front page.
 - `team-wiki.html` (Team Wiki) is what LACE staff read. It documents how things are organized and what's been decided.
-- `november-2026-status.html` is the current status page. `august-2026-priority-tasks.html` and `june-2026-priority-tasks.html` are historical records.
+- `november-2026-status.html` is the current status page.
 - `marlana.html` (Workspace) is Marlie's working space: technical roadmap, LACE Learning Hub dashboard plan, Brightspace Manager command center/course builder, open questions, and phase-level task tracking. Open decisions live here until they resolve, then move to the Team Wiki's Decision Log.
 - LACE course content is built as custom HTML files inside a shared wrapper. Brightspace provides LMS infrastructure: hosting, enrollment, access, completion records, notices, and reporting.
 - Obsidian notes in [`../notes/`](../notes/) are the workbench for priorities, meetings, drafts, and scratch thinking. Promote stable sections into this wiki; don't maintain parallel full copies elsewhere.
@@ -72,7 +70,6 @@ The Team Wiki intentionally links only to core team references. Optional native-
 - Current project status and phase roadmap: `index.html`, `november-2026-status.html` and `marlana.html`
 - Waiting items and open decisions: `marlana.html`
 - Resolved decisions, glossary, SOPs, and team-facing rules: `team-wiki.html`
-- Historical worklists: `june-2026-priority-tasks.html`, `august-2026-priority-tasks.html`
 - System architecture: `mlri-architecture.html`
 
 ## Editing
